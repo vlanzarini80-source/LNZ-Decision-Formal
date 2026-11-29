@@ -24,7 +24,7 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 def accepted(rc, log):
     if rc != 0 or "sorry" in log.lower():
         return False
-    m = re.findall(r"'lnz_candidate' depends on axioms: \\[([^\\]]*)\\]", log)
+    m = re.findall(r"'lnz_candidate' depends on axioms: \[([^]]*)\]", log)
     if len(m) == 1:
         return set(x.strip() for x in m[0].split(",") if x.strip()) <= allowed
     return not m and "'lnz_candidate' does not depend on any axioms" in log
