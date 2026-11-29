@@ -1,0 +1,51 @@
+name: LNZ Signed Mathematical Trial
+on:
+  workflow_dispatch:
+    inputs:
+      request_json:
+        description: Bounded Lean proof request
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  signed-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.ref == 'refs/heads/research/lnz-portable-core'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - env:
+          LNZ_PERSISTENT_KEY: ${{ secrets.LNZ_SIGNING_PRIVATE_KEY }}
+          LNZ_REQUEST_JSON: ${{ inputs.request_json }}
+        run: |
+          set -euo pipefail
+          export LNZ_WORKER_COMMIT=543677c0b72e9653704eb5affdbd7d06410c5ba2
+          git fetch origin "$LNZ_WORKER_COMMIT"
+          git archive "$LNZ_WORKER_COMMIT" worker | tar -x
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o lean.tar.zst
+          tar --zstd -xf lean.tar.zst
+          export LNZ_LEAN_DIST="$PWD/lean-4.24.0-linux"
+          docker pull ubuntu:24.04
+          export LNZ_IMAGE_ID="$(docker image inspect ubuntu:24.04 --format '{{.Id}}')"
+          export LNZ_LEAN_WORKER_TOKEN="$(python3 -c 'import secrets;print(secrets.token_hex(32))')"
+          export LNZ_SIGNING_KEY="$(mktemp)"
+          trap 'rm -f "$LNZ_SIGNING_KEY"' EXIT
+          chmod 600 "$LNZ_SIGNING_KEY"
+          test -n "$LNZ_PERSISTENT_KEY" || { echo "Missing configured signing key"; exit 1; }
+          printf '%s\n' "$LNZ_PERSISTENT_KEY" > "$LNZ_SIGNING_KEY"
+          unset LNZ_PERSISTENT_KEY
+          openssl pkey -in "$LNZ_SIGNING_KEY" -check -noout
+          openssl pkey -in "$LNZ_SIGNING_KEY" -pubout -out worker-public.pem
+          printf '%s' "$LNZ_REQUEST_JSON" | PYTHONPATH="$PWD/worker" python3 signed-worker/signed_dynamic_execution.py > signed-trial.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-trial-evidence
+          path: |
+            signed-trial.json
+            worker-public.pem
+          retention-days: 30
