@@ -32,12 +32,12 @@ def extract_dependencies(log,names):
     seen=set()
     for line in log.splitlines():
         if "LNZ_DEP_" not in line: continue
-        m=re.fullmatch(r".*info: LNZ_DEP_NODE (\w+)",line)
+        m=re.fullmatch(r"(?:[^\n]+: info: )?LNZ_DEP_NODE (\w+)",line)
         if m:
             n=m[1]
             if n not in allowed or n in seen: raise ValueError("node report")
             seen.add(n);continue
-        m=re.fullmatch(r".*info: LNZ_DEP_EDGE (\w+) (\w+)",line)
+        m=re.fullmatch(r"(?:[^\n]+: info: )?LNZ_DEP_EDGE (\w+) (\w+)",line)
         if not m: raise ValueError("report format")
         n,d=m.groups()
         if n not in allowed or d not in allowed or d in graph[n]: raise ValueError("edge report")
