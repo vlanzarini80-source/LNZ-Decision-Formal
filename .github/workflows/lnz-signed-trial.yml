@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: '22'
       - env:
+          LNZ_PERSISTENT_KEY: ${{ secrets.LNZ_SIGNING_PRIVATE_KEY }}
           LNZ_REQUEST_JSON: ${{ inputs.request_json }}
         run: |
           set -euo pipefail
@@ -33,7 +34,10 @@ jobs:
           export LNZ_SIGNING_KEY="$(mktemp)"
           trap 'rm -f "$LNZ_SIGNING_KEY"' EXIT
           chmod 600 "$LNZ_SIGNING_KEY"
-          openssl genpkey -algorithm ED25519 -out "$LNZ_SIGNING_KEY"
+          test -n "$LNZ_PERSISTENT_KEY" || { echo "Missing configured signing key"; exit 1; }
+          printf '%s\n' "$LNZ_PERSISTENT_KEY" > "$LNZ_SIGNING_KEY"
+          unset LNZ_PERSISTENT_KEY
+          openssl pkey -in "$LNZ_SIGNING_KEY" -check -noout
           openssl pkey -in "$LNZ_SIGNING_KEY" -pubout -out worker-public.pem
           printf '%s' "$LNZ_REQUEST_JSON" | PYTHONPATH="$PWD/worker" python3 signed-worker/signed_dynamic_execution.py > signed-trial.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
