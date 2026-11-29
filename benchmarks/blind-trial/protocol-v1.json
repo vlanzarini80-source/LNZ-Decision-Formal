@@ -1,0 +1,47 @@
+{
+  "protocol": "LNZ-BLIND-1",
+  "status": "PREREGISTERED_NOT_EXECUTED",
+  "targetSelection": {
+    "afterProtocolCommit": true,
+    "independentSelector": true,
+    "excludeDevelopmentFixtures": true,
+    "freezeManifestBeforeProviderCalls": true,
+    "solutionsWithheld": true
+  },
+  "arms": [
+    {
+      "id": "baseline",
+      "strategy": "direct AI proof with Lean diagnostics"
+    },
+    {
+      "id": "lnz",
+      "strategy": "adaptive search with verified lemma composition and Lean diagnostics"
+    }
+  ],
+  "shared": {
+    "model": "same exact provider model",
+    "lean": "4.24.0",
+    "providerCallsPerTarget": 4,
+    "verifierCallsPerTarget": 4,
+    "wallSecondsPerTarget": 900,
+    "tokenBudget": "equal and frozen before execution",
+    "targetOrder": "same frozen manifest"
+  },
+  "metrics": [
+    "root acceptance fraction",
+    "verified used lemmas",
+    "repair after genuine Lean rejection",
+    "false acceptance",
+    "provider tokens",
+    "elapsed time",
+    "all failures"
+  ],
+  "rules": [
+    "no expected proofs or coefficients in provider input",
+    "no sorry/admit",
+    "no replacement of failed targets",
+    "no certification from ephemeral keys",
+    "report infrastructure failures separately and in overall denominator",
+    "no superiority claim from pilot alone"
+  ]
+}
