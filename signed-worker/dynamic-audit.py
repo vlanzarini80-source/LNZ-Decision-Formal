@@ -60,8 +60,13 @@ try:
         evidence.append(dict(control="container configuration fixture",host=h,user=x["Config"]["User"]));save()
         check(h["NetworkMode"]=="none" and h["ReadonlyRootfs"] and "ALL" in h["CapDrop"] and h["Memory"]==2147483648 and x["Config"]["User"]=="65534:65534","isolation fixture")
     finally: subprocess.run(["docker","rm","-f",name],capture_output=True)
-    rc,log=executor("import Lean\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n#eval (List.range 100000000).length\n",1)
+    # Trusted fixture: bounded memory, deliberately longer than the wall deadline.
+    # First compile/run a short sleep to validate the fixture itself.
+    rc,log=executor("import Lean\n#eval IO.sleep 10\n",30)
+    evidence.append(dict(control="sleep preflight",exitCode=rc,log=log));save()
+    check(rc==0,("sleep preflight",rc,log))
+    rc,log=executor("import Lean\n#eval IO.sleep 30000\n",2)
     evidence.append(dict(control="timeout fixture",exitCode=rc,log=log));save()
-    check(rc==124,"timeout")
+    check(rc==124 and log=="timeout",("timeout",rc,log))
     print("DYNAMIC_REAL_LEAN_AUDIT_PASS")
 finally: save()
