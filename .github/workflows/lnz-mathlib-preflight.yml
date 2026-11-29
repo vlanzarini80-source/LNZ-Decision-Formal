@@ -33,6 +33,7 @@ jobs:
           export LNZ_IMAGE_ID="$(docker image inspect ubuntu:24.04 --format '{{.Id}}')"
           export LNZ_LEAN_DIST=/tmp/lean-4.24.0-linux
           python3 preflight.py
+          python3 signed_audit.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -42,3 +43,7 @@ jobs:
             experiments/mathlib-worker/manifest.sha256
             experiments/mathlib-worker/lean-path.txt
             experiments/mathlib-worker/preflight-results.json
+            experiments/mathlib-worker/signed-audit-results.json
+            experiments/mathlib-worker/signed-mathlib-request.json
+            experiments/mathlib-worker/signed-mathlib-receipt.json
+            experiments/mathlib-worker/mathlib-worker-public.pem
