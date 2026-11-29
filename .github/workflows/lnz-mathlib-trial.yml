@@ -1,0 +1,53 @@
+name: LNZ Mathlib autonomous trial
+on:
+  workflow_dispatch:
+    inputs:
+      request_json:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/research/lnz-mathlib-worker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Resolve pinned dependencies
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
+          lake env printenv LEAN_PATH > lean-path.txt
+          sha256sum lake-manifest.json > manifest.sha256
+      - name: Signed dynamic execution
+        env:
+          LNZ_REQUEST_JSON: ${{ inputs.request_json }}
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          docker pull ubuntu:24.04
+          export LNZ_IMAGE_ID="$(docker image inspect ubuntu:24.04 --format '{{.Id}}')"
+          export LNZ_LEAN_DIST=/tmp/lean-4.24.0-linux
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          chmod 600 "$key"
+          openssl genpkey -algorithm ED25519 -out "$key"
+          export LNZ_SIGNING_KEY="$key"
+          openssl pkey -in "$key" -pubout -out worker-public.pem
+          printf '%s' "$LNZ_REQUEST_JSON" | python3 signed_trial.py > signed-trial.json
+          test -s signed-trial.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mathlib-trial-evidence
+          path: |
+            experiments/mathlib-worker/signed-trial.json
+            experiments/mathlib-worker/worker-public.pem
+          if-no-files-found: error
