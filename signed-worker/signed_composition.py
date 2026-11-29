@@ -6,9 +6,11 @@ from dependency_extract import inspection_suffix,extract_dependencies,compare_pl
 from lemma_registry import sha
 from real_bridge import executor
 
-def execute(registry,statement,proof,graph,timeout=60):
+def execute(registry,statement,proof,graph,timeout=60,request_id=None):
     if type(timeout) is not int or not 1<=timeout<=120: raise ValueError("timeout")
-    event=dict(protocol="LNZ-COMPOSITION-1",requestId=str(uuid.uuid4()),statement=statement,proof=proof,proposedGraph=graph,certified=False,status="UNAVAILABLE")
+    if request_id is None: request_id=str(uuid.uuid4())
+    if str(uuid.UUID(request_id))!=request_id: raise ValueError("request id")
+    event=dict(protocol="LNZ-COMPOSITION-1",requestId=request_id,statement=statement,proof=proof,proposedGraph=graph,certified=False,status="UNAVAILABLE")
     try:
         source,manifest=prepare_registered_composition(registry,statement,proof,graph)
         names=[d["name"] for d in manifest["declarations"]]
