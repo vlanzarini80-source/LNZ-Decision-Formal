@@ -38,6 +38,7 @@ jobs:
           PYTHONPATH="$PWD/worker" python3 signed-worker/dynamic-audit.py
           node --experimental-strip-types signed-worker/lemma-research-audit.mts
           PYTHONPATH="$PWD/worker" python3 signed-worker/composition-audit.py
+          PYTHONPATH="$PWD/worker" python3 signed-worker/signed-composition-audit.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -50,4 +51,5 @@ jobs:
             dynamic-audit-evidence.json
             lemma-research-evidence.json
             composition-audit-evidence.json
+            signed-composition-evidence.json
           retention-days: 30
