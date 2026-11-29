@@ -21,7 +21,7 @@ def digest(s):
 def build(context_id, statement, proof):
     if context_id not in CONTEXTS:
         raise ValueError("context")
-    if not isinstance(statement,str) or not 1 <= len(statement) <= 12000 or not re.fullmatch(r"[\w {}():,.+\-*/^=<>≤≥≠∀∃→↔∧∨¬∣∑ℕℤℝ×∈]+",statement):
+    if not isinstance(statement,str) or not 1 <= len(statement) <= 12000 or not re.fullmatch(r"[\w {}():,.+\-*/%^=<>≤≥≠∀∃→↔∧∨¬∣∑ℕℤℝ×∈]+",statement):
         raise ValueError("statement grammar")
     if BLOCK.search(statement) or any(x in statement for x in (":=", "--", "/-", "-/")):
         raise ValueError("statement delimiter")
