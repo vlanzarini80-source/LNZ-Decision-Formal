@@ -29,11 +29,11 @@ def accepted(rc, log):
         return set(x.strip() for x in m[0].split(",") if x.strip()) <= allowed
     return not m and "'lnz_candidate' does not depend on any axioms" in log
 
-def execute(body):
+def execute(body, complete=False):
     name = "lnz-mathlib-" + uuid.uuid4().hex
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "Candidate.lean"
-        source.write_text("import Mathlib\nset_option autoImplicit false\n" + body + "\n#print axioms lnz_candidate\n")
+        source.write_text(body if complete else "import Mathlib\nset_option autoImplicit false\n" + body + "\n#print axioms lnz_candidate\n", encoding="utf8")
         source.chmod(0o644)
         cmd = ["docker", "run", "--pull=never", "--rm", "--name", name,
                "--network", "none", "--read-only", "--cap-drop", "ALL",
@@ -69,3 +69,28 @@ for label, body, expected in cases:
     if actual != expected or rc in (124, 125, 126, 127, 137):
         raise SystemExit("CONTROL_FAILED: " + label)
 print("MATHLIB_PREFLIGHT_PASS")
+
+from dynamic_source import build, digest
+dynamic_cases = [
+    ("dynamic_ring", "base", "(x : ℤ) : x + x = 2*x", "by\n  ring", True),
+    ("dynamic_tree", "tree", "(t : T) : t.size = t.size", "by\n  rfl", True),
+    ("dynamic_recurrence", "recurrence", "(n : ℕ) : a n = a n", "by\n  rfl", True),
+    ("dynamic_false", "base", ": (1 : Nat) = 2", "by\n  rfl", False),
+]
+for label, context, statement, proof, expected in dynamic_cases:
+    source, hashes = build(context, statement, proof)
+    assert hashes["sourceHash"] == digest(source)
+    rc, log = execute(source, complete=True)
+    actual = accepted(rc, log)
+    results.append(dict(label=label, exitCode=rc, log=log, accepted=actual, expected=expected, hashes=hashes))
+    Path("preflight-results.json").write_text(json.dumps(results, indent=2))
+    print(label, rc, actual, log, flush=True)
+    if actual != expected or (not expected and (rc != 1 or "error:" not in log)):
+        raise SystemExit("DYNAMIC_CONTROL_FAILED: " + label)
+for proof in ["by\n  sorry", "by\n  native_decide", "by\n  rfl\naxiom injected : False"]:
+    try:
+        build("base", ": False", proof)
+    except ValueError:
+        continue
+    raise SystemExit("FORBIDDEN_PROOF_ACCEPTED")
+print("MATHLIB_DYNAMIC_PREFLIGHT_PASS")
