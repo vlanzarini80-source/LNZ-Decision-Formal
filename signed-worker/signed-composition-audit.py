@@ -41,7 +41,7 @@ try:
             e=json.loads(result["payload"])
             check(verify(result),"signature")
             check(not verify(dict(result,payload=result["payload"]+" ")),"tamper")
-            check(e["requestId"]==rid and e["status"]==expected,label)
+            check(e["requestId"]==rid and e["status"]==expected,(label,e["status"],e.get("error"),e.get("exitCode"),e.get("log")))
         check(reg.db.execute("SELECT count(*) FROM attempts").fetchone()[0]==7,"persistent attempts")
         reg.close()
     print("SIGNED_COMPOSITION_REAL_LEAN_PASS")
