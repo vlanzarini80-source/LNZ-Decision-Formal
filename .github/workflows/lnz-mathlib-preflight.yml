@@ -1,0 +1,44 @@
+name: LNZ Mathlib isolated preflight
+on:
+  push:
+    branches: [research/lnz-mathlib-worker]
+    paths:
+      - 'experiments/mathlib-worker/**'
+      - '.github/workflows/lnz-mathlib-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Resolve pinned dependencies
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
+          lake env printenv LEAN_PATH > lean-path.txt
+          sha256sum lake-manifest.json > manifest.sha256
+      - name: Offline sandbox controls
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          docker pull ubuntu:24.04
+          export LNZ_IMAGE_ID="$(docker image inspect ubuntu:24.04 --format '{{.Id}}')"
+          export LNZ_LEAN_DIST=/tmp/lean-4.24.0-linux
+          python3 preflight.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mathlib-preflight-evidence
+          path: |
+            experiments/mathlib-worker/lake-manifest.json
+            experiments/mathlib-worker/manifest.sha256
+            experiments/mathlib-worker/lean-path.txt
+            experiments/mathlib-worker/preflight-results.json
