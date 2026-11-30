@@ -1,0 +1,35 @@
+name: LNZ Watchdog Authentication
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authentication and replay checks
+        env:
+          WATCHDOG_SECRET: ${{ secrets.LNZ_WATCHDOG_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os, time, uuid, hmac, hashlib, urllib.request, urllib.error
+          secret = os.environ["WATCHDOG_SECRET"].encode()
+          assert len(secret) >= 32
+          url = "https://lnz-engine.floot.app/_api/lnz_watchdog"
+          def send(stamp, nonce, valid, expected):
+              signature = hmac.new(secret, f"lnz-watchdog-v1:{stamp}:{nonce}".encode(), hashlib.sha256).hexdigest() if valid else "0"*64
+              req = urllib.request.Request(url, data=b"", method="POST", headers={"x-lnz-time":str(stamp),"x-lnz-nonce":nonce,"x-lnz-signature":signature})
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      status = r.status
+              except urllib.error.HTTPError as e:
+                  status = e.code
+              print(f"HTTP {status}, expected {expected}", flush=True)
+              assert status == expected
+          now = lambda: int(time.time()*1000)
+          send(now(), str(uuid.uuid4()), False, 401)
+          send(now()-300000, str(uuid.uuid4()), True, 401)
+          stamp, nonce = now(), str(uuid.uuid4())
+          send(stamp, nonce, True, 200)
+          send(stamp, nonce, True, 409)
+          PY
