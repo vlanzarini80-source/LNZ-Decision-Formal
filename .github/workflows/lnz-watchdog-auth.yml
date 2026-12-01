@@ -1,6 +1,9 @@
 name: LNZ Watchdog Authentication
 on:
   workflow_dispatch:
+  push:
+    branches: [research/lnz-watchdog]
+    paths: ['.github/workflows/lnz-watchdog-auth.yml']
 permissions: {}
 jobs:
   auth:
@@ -22,6 +25,11 @@ jobs:
               try:
                   with urllib.request.urlopen(req, timeout=90) as r:
                       status = r.status
+                      if expected == 200:
+                          import json
+                          body = json.load(r)
+                          assert body['results'] == [{'status':'AUTH_TEST_ONLY'}]
+                          print('AUTH_TEST_ONLY nonce='+nonce, flush=True)
               except urllib.error.HTTPError as e:
                   status = e.code
               print(f"HTTP {status}, expected {expected}", flush=True)
