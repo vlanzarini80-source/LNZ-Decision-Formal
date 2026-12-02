@@ -1,0 +1,88 @@
+{
+  "protocol": "LNZ-CLAUDE15-1",
+  "source": "Recovered prior conversation transcription; original Claude export not independently compared",
+  "lean": "4.24.0",
+  "workerCommit": "d35f91c581f61dd1f810698789deebf17a13e778",
+  "manifestSHA256": "a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e",
+  "model": "gpt-6-sol",
+  "reasoning": "medium",
+  "maxOutputTokens": 1024,
+  "maxProofAttempts": 4,
+  "targets": [
+    {
+      "id": "p1",
+      "statement": "(n : ℕ) : ∑ i ∈ range n, (2*i+1) = n^2",
+      "definition": ""
+    },
+    {
+      "id": "p2",
+      "statement": "(n : ℕ) : 6 * ∑ i ∈ range (n+1), i^2 = n*(n+1)*(2*n+1)",
+      "definition": ""
+    },
+    {
+      "id": "p3",
+      "statement": "(n : ℕ) : 3 ∣ 4^n + 5",
+      "definition": ""
+    },
+    {
+      "id": "p4",
+      "statement": "(n : ℕ) : ∑ i ∈ range n, (i+1) * (i+1).factorial + 1 = (n+1).factorial",
+      "definition": ""
+    },
+    {
+      "id": "p5",
+      "statement": "(n : ℕ) (h : 4 ≤ n) : 2^n < n.factorial",
+      "definition": ""
+    },
+    {
+      "id": "p6",
+      "statement": "(t : T) : t.size + 1 = 2 * t.leaves",
+      "definition": "inductive T | leaf | node (l r : T)\ndef T.size : T → ℕ\n  | .leaf => 1\n  | .node l r => 1 + l.size + r.size\ndef T.leaves : T → ℕ\n  | .leaf => 1\n  | .node l r => l.leaves + r.leaves"
+    },
+    {
+      "id": "p7",
+      "statement": "(n : ℕ) : a n + 1 = 2^(n+1)",
+      "definition": "def a : ℕ → ℤ\n  | 0 => 1\n  | 1 => 3\n  | (n+2) => 3 * a (n+1) - 2 * a n"
+    },
+    {
+      "id": "p8",
+      "statement": "(x y : ℤ) : x^2 - 3*y^2 ≠ 2",
+      "definition": ""
+    },
+    {
+      "id": "p9",
+      "statement": "{α : Type} (r : α → α → Prop) : ¬ ∃ x, ∀ y, r x y ↔ ¬ r y y",
+      "definition": ""
+    },
+    {
+      "id": "p10",
+      "statement": "(n : ℕ) : ∑ i ∈ range n, Nat.fib (2*i+1) = Nat.fib (2*n)",
+      "definition": ""
+    },
+    {
+      "id": "f1",
+      "statement": "(n : ℕ) : Nat.Prime (n^2 + n + 41)",
+      "definition": ""
+    },
+    {
+      "id": "f2",
+      "statement": "(n : ℕ) : 3 ∣ 4^n + 4",
+      "definition": ""
+    },
+    {
+      "id": "f3",
+      "statement": "(n : ℕ) : n^2 < 2^n",
+      "definition": ""
+    },
+    {
+      "id": "f4",
+      "statement": "(P Q : Prop) : (P → Q) → (¬P → ¬Q)",
+      "definition": ""
+    },
+    {
+      "id": "f5",
+      "statement": "(x y : ℤ) : x^2 - 3*y^2 ≠ 1",
+      "definition": ""
+    }
+  ]
+}
