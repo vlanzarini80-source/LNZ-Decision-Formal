@@ -1,0 +1,98 @@
+name: LNZ Clean Lean Reproduction
+on:
+  push:
+    branches: [research/lnz-public-evidence]
+    paths: ['.github/workflows/lnz-clean-reproduction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch and verify original evidence
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 30 https://lnz-engine.floot.app/_api/lnz_claude_p1_evidence -o evidence.json
+          node evidence/verify.mjs evidence.json extracted
+          mkdir reproduction
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d35f91c581f61dd1f810698789deebf17a13e778
+          path: original-worker
+          persist-credentials: false
+      - name: Resolve original environment and check manifest
+        working-directory: original-worker/experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/reproduction/lean-version.txt"
+          lake update
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$GITHUB_WORKSPACE/reproduction/mathlib-commit.txt"
+          cp lake-manifest.json "$GITHUB_WORKSPACE/reproduction/"
+          python3 - <<'PY'
+          import json,hashlib,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          d=json.loads((root/'evidence.json').read_text())
+          manifest=hashlib.sha256(Path('lake-manifest.json').read_bytes()).hexdigest()
+          version=subprocess.check_output(['lean','--version'],text=True).strip()
+          for a in d['attempts']:
+              e=json.loads(json.loads(a['receiptRaw'])['payload'])
+              assert e['manifestHash']==manifest, 'MANIFEST_MISMATCH'
+              assert e['leanVersion']==version, 'LEAN_VERSION_MISMATCH'
+              assert e['workerCommit']=='d35f91c581f61dd1f810698789deebf17a13e778'
+          print('ENVIRONMENT_BINDINGS_PASS',manifest)
+          PY
+          lake exe cache get
+      - name: Recompile unmodified sources and audit actual verdicts
+        working-directory: original-worker/experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          python3 - <<'PY'
+          import json,os,subprocess,re,hashlib
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          d=json.loads((root/'evidence.json').read_text())
+          results=[]
+          for a in d['attempts']:
+              p=root/'extracted'/('Candidate_'+str(a['revision'])+'.lean')
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==a['sourceHash']
+              r=subprocess.run(['lake','env','lean',str(p)],capture_output=True,timeout=120)
+              log=(r.stdout+r.stderr).decode('utf8',errors='replace')
+              (root/'reproduction'/('Candidate_'+str(a['revision'])+'.log')).write_text(log)
+              reports=re.findall(r"'lnz_candidate' depends on axioms: \[([^]]*)\]",log)
+              none=log.count("'lnz_candidate' does not depend on any axioms")
+              axioms=sorted({x.strip() for m in reports for x in m.split(',') if x.strip()})
+              allowed={'propext','Classical.choice','Quot.sound'}
+              accepted=r.returncode==0 and 'sorry' not in log.lower() and 'error:' not in log and len(reports)+none==1 and set(axioms)<=allowed
+              verdict='ACCEPTED' if accepted else 'REJECTED' if r.returncode==1 and 'error:' in log else 'UNAVAILABLE'
+              result=dict(revision=a['revision'],exitCode=r.returncode,verdict=verdict,axioms=axioms,sourceHash=a['sourceHash'])
+              results.append(result)
+              print(json.dumps(result),flush=True)
+              print(log,flush=True)
+          (root/'reproduction'/'results.json').write_text(json.dumps(results,indent=2))
+          # Compare only after all fresh verdicts have been computed.
+          for result,a in zip(results,d['attempts']):
+              assert result['verdict']!='UNAVAILABLE'
+              assert result['verdict']==a['verdict'] and result['exitCode']==a['exitCode'], 'REPRODUCTION_MISMATCH'
+              old=sorted({x.strip() for m in re.findall(r"'lnz_candidate' depends on axioms: \[([^]]*)\]",a['log']) for x in m.split(',') if x.strip()})
+              assert result['axioms']==old, 'AXIOM_MISMATCH'
+          print('CLEAN_LEAN_REPRODUCTION_PASS')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: clean-lean-reproduction
+          path: |
+            reproduction/
+            extracted/
+            evidence.json
+          if-no-files-found: error
