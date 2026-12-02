@@ -1,0 +1,77 @@
+name: LNZ Alternative Kernel Pilot
+on:
+  push:
+    branches: [research/lnz-public-evidence]
+    paths: ['.github/workflows/lnz-alternative-kernel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch and bind public sources
+        run: |
+          set -euo pipefail
+          mkdir results
+          curl -fsSL --max-time 30 https://lnz-engine.floot.app/_api/lnz_claude_p1_evidence -o evidence.json
+          node evidence/verify.mjs evidence.json extracted
+      - name: Build pinned exporter and independent Rust checker
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          git clone https://github.com/leanprover/lean4export.git /tmp/exporter
+          git -C /tmp/exporter checkout --detach f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd
+          (cd /tmp/exporter && lake build)
+          git clone https://github.com/ammkrn/nanoda_lib.git /tmp/nanoda
+          git -C /tmp/nanoda checkout --detach 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          (cd /tmp/nanoda && cargo build --locked --release)
+      - name: Compile and export original accepted declaration
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          lake update
+          python3 - <<'PY'
+          import json,hashlib,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          d=json.loads((root/'evidence.json').read_text())
+          manifest=hashlib.sha256(Path('lake-manifest.json').read_bytes()).hexdigest()
+          for a in d['attempts']:
+              e=json.loads(json.loads(a['receiptRaw'])['payload'])
+              assert e['manifestHash']==manifest
+              assert e['leanVersion']==subprocess.check_output(['lean','--version'],text=True).strip()
+          PY
+          lake exe cache get
+          cp "$GITHUB_WORKSPACE/extracted/Candidate_3.lean" Candidate.lean
+          lake env lean -o Candidate.olean Candidate.lean | tee "$GITHUB_WORKSPACE/results/lean.log"
+          export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
+          /tmp/exporter/.lake/build/bin/lean4export Candidate -- lnz_candidate > "$GITHUB_WORKSPACE/results/proof.ndjson"
+          test -s "$GITHUB_WORKSPACE/results/proof.ndjson"
+          sha256sum Candidate.lean "$GITHUB_WORKSPACE/results/proof.ndjson" > "$GITHUB_WORKSPACE/results/hashes.txt"
+      - name: Alternative kernel check
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('results/proof.ndjson').resolve()
+          Path('results/nanoda.json').write_text(json.dumps(dict(export_file_path=str(p),num_threads=1,permitted_axioms=['propext','Classical.choice','Quot.sound'],unpermitted_axiom_hard_error=True,nat_extension=True,string_extension=True,unsafe_permit_all_axioms=False,pp_declars=['lnz_candidate'],pp_to_stdout=True,print_success_message=True)))
+          PY
+          /tmp/nanoda/target/release/nanoda_bin results/nanoda.json 2>&1 | tee results/nanoda.log
+          echo ALTERNATIVE_KERNEL_PROCESS_EXIT_ZERO
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: alternative-kernel-pilot
+          path: |
+            results/
+            evidence.json
+            extracted/
