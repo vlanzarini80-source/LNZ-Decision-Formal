@@ -1,0 +1,26 @@
+name: LNZ Public Evidence Verification
+on:
+  push:
+    branches: [research/lnz-public-evidence]
+    paths: ['evidence/**', '.github/workflows/lnz-public-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public evidence and verify
+        run: |
+          set -euo pipefail
+          node --version
+          curl --fail --silent --show-error --max-time 30 https://lnz-engine.floot.app/_api/lnz_claude_p1_evidence -o evidence.json
+          node evidence/verify.mjs evidence.json extracted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-evidence-verification
+          path: |
+            evidence.json
+            extracted/
