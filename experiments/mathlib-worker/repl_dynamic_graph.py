@@ -78,7 +78,9 @@ def worker(mode):
                 x=dict(id=name,deps=deps,source=source,previous=prev);prev=digest(x)
                 append(journal,dict(payload=x,sha256=prev,signature=sign(canon(x))))
         # Inspect actual kernel proof expressions, not tactic text.
-        pairs=", ".join("(`"+n+", ["+", ".join("`"+d for d in deps)+"])" for n,deps,s in nodes)\n        names=", ".join("`"+n for n,d,s in nodes)\n        env=ask("""open Lean Elab Command in
+        pairs=", ".join("(`"+n+", ["+", ".join("`"+d for d in deps)+"])" for n,deps,s in nodes)
+        names=", ".join("`"+n for n,d,s in nodes)
+        env=ask("""open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   for (name, deps) in ["""+pairs+"""] do
