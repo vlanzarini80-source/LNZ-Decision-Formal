@@ -1,8 +1,8 @@
-name: LNZ REPL 02 paired benchmark
+name: LNZ REPL 02b paired benchmark RSS correction
 on:
   push:
     branches: [research/lnz-repl-01]
-    paths: ['.github/workflows/lnz-repl-01.yml']
+    paths: ['.github/workflows/lnz-repl-01.yml', 'experiments/mathlib-worker/repl_benchmark.py']
   workflow_dispatch:
 permissions:
   contents: read
