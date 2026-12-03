@@ -142,4 +142,4 @@ for label in ["source","dependency","hash","order","truncate","rehash","signatur
     else:raise AssertionError("tamper accepted: "+label)
 rc=launch("recover",head);event(recovery_exit=rc);assert rc==0
 event(result="REPL07_DYNAMIC_GRAPH_PASS",head=head)
-print("REPL06_GRAPH_RECOVERY_PASS")
+print("REPL07_DYNAMIC_GRAPH_PASS")
