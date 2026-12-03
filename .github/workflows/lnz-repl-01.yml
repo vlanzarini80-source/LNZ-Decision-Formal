@@ -25,6 +25,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/repl.git "$RUNNER_TEMP/repl"
           cd "$RUNNER_TEMP/repl"
+          test "$(git rev-parse HEAD)" = 8fff8552292860d349b459d6a811e6915671dc0d
           git rev-parse HEAD > "$RUNNER_TEMP/lnz-evidence/repl-commit.txt"
           git archive HEAD | sha256sum > "$RUNNER_TEMP/lnz-evidence/repl-source.sha256"
           cp LICENSE lean-toolchain lakefile.toml "$RUNNER_TEMP/lnz-evidence/"
@@ -42,6 +43,7 @@ jobs:
         run: |
           set -euxo pipefail
           cd experiments/mathlib-worker
+          timeout 420 lake update
           sha256sum lake-manifest.json | tee "$RUNNER_TEMP/lnz-evidence/manifest.sha256"
           test "$(sha256sum lake-manifest.json | cut -d' ' -f1)" = a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e
           timeout 420 lake exe cache get
