@@ -57,6 +57,16 @@ def persistent(order,rep):
         except subprocess.TimeoutExpired: p.kill();p.wait()
         rows.append(dict(mode="persistent_total_cpu",rep=rep,cpu_seconds=usage()-cpu,peak_rss_kib=int((out/f"persistent-{rep}.rss").read_text().splitlines()[-1]),exit_code=p.returncode));save()
         assert p.returncode==0
+# Preflight: preserve original sources and verdicts before timing repetitions.
+import shutil
+out.mkdir(exist_ok=True)
+for name,statement,tactic in cases:
+    cmd="theorem lnz_candidate "+statement+" := by "+tactic
+    (out/f"original-{name}.lean").write_text("import Mathlib\n"+cmd+"\n#print axioms lnz_candidate\n")
+    cold(name,cmd,-1)
+shutil.copyfile(out/"benchmark.json",out/"preflight.json")
+rows.clear()
+save()
 for rep in range(3):
     order=[(n,"theorem lnz_candidate "+s+" := by "+t) for n,s,t in cases]
     random.Random(20261203+rep).shuffle(order)
@@ -67,5 +77,8 @@ for rep in range(3):
 for rep in range(3):
     for name,_,_ in cases:
         pair=[r for r in rows if r.get("case")==name and r["rep"]==rep]
-        assert len(pair)==2 and all(r["verdict"]==("REJECTED" if name.startswith("bad_") else "ACCEPTED") for r in pair),pair
-print("REPL02_CONTROLS_PASS")
+        assert len(pair)==2 and pair[0]["source_sha256"]==pair[1]["source_sha256"],pair
+        assert pair[0]["verdict"]==pair[1]["verdict"] and pair[0]["verdict"]!="UNCLASSIFIED",pair
+        if name.startswith("bad_"): assert all(r["verdict"]=="REJECTED" for r in pair),pair
+print("REPL03_CONCORDANCE_AND_NEGATIVE_CONTROLS_PASS")
+assert all(r["verdict"]=="ACCEPTED" for r in rows if r.get("case") and not r["case"].startswith("bad_")), "POSITIVE_CANDIDATE_FAILURE_PRESERVED"
