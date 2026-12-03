@@ -62,6 +62,18 @@ def worker(mode):
             if mode=="build":
                 x=dict(id=name,deps=deps,source=source,previous=prev);prev=digest(x)
                 append(journal,dict(payload=x,sha256=prev))
+        # Inspect actual kernel proof expressions, not tactic text.
+        env=ask("""open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for (name, deps) in [(`tri, []), (`cubeStep, []), (`squareStep, [`tri]), (`cubeSum, [`cubeStep, `squareStep])] do
+    let some (.thmInfo info) := env.find? name | throwError "missing theorem"
+    for candidate in [`tri, `cubeStep, `squareStep, `cubeSum] do
+      let actual := (info.value.find? (fun e => e.isConstOf candidate)).isSome
+      unless actual == deps.contains candidate do
+        throwError "dependency mismatch {name} {candidate}"
+    logInfo m!"GRAPH_DEPENDENCY_OK {name}"
+""",env)
         bad=ask("theorem invalidGraph : (0 : Nat) = 1 := by omega",env,negative=True)
         if bad is not None:
             try:ask("#check cubeSum",bad)
@@ -80,7 +92,7 @@ if len(sys.argv)>1:worker(sys.argv[1]);sys.exit(0)
 assert not journal.exists()
 def launch(*args):
     return subprocess.run([sys.executable,__file__,*args],start_new_session=True,timeout=240).returncode
-assert launch("build")==-9
+rc=launch("build");event(supervisor_exit=rc);assert rc==-9
 records=[json.loads(l) for l in journal.read_text().splitlines()]
 events=[json.loads(l) for l in (out/"graph-events.jsonl").read_text().splitlines()]
 head=[e["committed_head"] for e in events if "committed_head" in e][0]
@@ -101,6 +113,6 @@ for label in ["source","dependency","hash","order","truncate","rehash"]:
     try:validate(r,head)
     except AssertionError:event(tamper=label,rejected=True)
     else:raise AssertionError("tamper accepted: "+label)
-assert launch("recover",head)==0
+rc=launch("recover",head);event(recovery_exit=rc);assert rc==0
 event(result="REPL06_GRAPH_RECOVERY_PASS",head=head)
 print("REPL06_GRAPH_RECOVERY_PASS")
