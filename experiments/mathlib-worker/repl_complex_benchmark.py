@@ -1,7 +1,7 @@
 import os, json, time, subprocess, pathlib, re, hashlib, resource, random
 out=pathlib.Path(os.environ["RUNNER_TEMP"])/"lnz-evidence"
 cases=[
-("sum_cubes","(n : ℕ) : (∑ i ∈ Finset.range (n+1), i^3) = (∑ i ∈ Finset.range (n+1), i)^2","\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    simp only [Finset.sum_range_succ] at *\n    have h : 2 * (∑ i ∈ Finset.range (n+1), i) = n*(n+1) := by\n      induction n with\n      | zero => norm_num\n      | succ n ih => rw [Finset.sum_range_succ]; nlinarith\n    nlinarith"),
+("sum_cubes","\n  have tri (k : ℕ) : 2 * (∑ i ∈ Finset.range (k+1), i) = k * (k+1) := by\n    induction k\n    · norm_num [Finset.sum_range_succ]\n    · rw [Finset.sum_range_succ, Nat.mul_add]\n      nlinarith\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    rw [Finset.sum_range_succ (f := fun i : ℕ => i^3), ih]\n    symm\n    rw [Finset.sum_range_succ]\n    have h := tri n\n    zify at h ⊢\n    linear_combination (n : ℤ) * h + h"),
 ("polynomial","(a b c : ℤ) : (a+b+c)^5 = (a+b+c)^2*(a+b+c)^3","ring"),
 ("matrix","(A B C : Matrix (Fin 3) (Fin 3) ℚ) : A*(B+C)=A*B+A*C","exact mul_add A B C"),
 ("bad_sum","(n : ℕ) : (∑ i ∈ Finset.range (n+1), i^3) = n^3","omega"),
