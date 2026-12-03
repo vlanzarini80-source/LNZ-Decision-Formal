@@ -1,4 +1,4 @@
-name: LNZ REPL 01 build and smoke
+name: LNZ REPL 02 paired benchmark
 on:
   push:
     branches: [research/lnz-repl-01]
@@ -62,6 +62,12 @@ jobs:
           (p/'smoke.json').write_text(json.dumps(rows,indent=2))
           print('REPL_MATHLIB_SMOKE_PASS')
           PY
+      - name: Paired benchmark
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd experiments/mathlib-worker
+          timeout 600 python -u repl_benchmark.py 2>&1 | tee "$RUNNER_TEMP/lnz-evidence/benchmark.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
