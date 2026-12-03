@@ -32,7 +32,7 @@ def cold(name,cmd,rep):
     save()
 def persistent(order,rep):
     t=time.monotonic(); cpu=usage()
-    p=subprocess.Popen(["lake","env",str(pathlib.Path(os.environ["RUNNER_TEMP"])/"repl/.lake/build/bin/repl")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(out/f"repl-{rep}.stderr","w"),text=True)
+    p=subprocess.Popen(["/usr/bin/time","-f","%M","-o",str(out/f"persistent-{rep}.rss"),"lake","env",str(pathlib.Path(os.environ["RUNNER_TEMP"])/"repl/.lake/build/bin/repl")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(out/f"repl-{rep}.stderr","w"),text=True)
     def ask(obj):
         p.stdin.write(json.dumps(obj)+"\n\n");p.stdin.flush()
         lines=[]
@@ -44,17 +44,17 @@ def persistent(order,rep):
     try:
         base=ask({"cmd":"import Mathlib"})
         assert "env" in base and not base.get("sorries") and not any(m["severity"]=="error" for m in base.get("messages",[]))
-        rows.append(dict(mode="persistent_init",rep=rep,seconds=time.monotonic()-t,peak_rss_kib=rss(p.pid),response=base));save()
+        rows.append(dict(mode="persistent_init",rep=rep,seconds=time.monotonic()-t,launcher_peak_rss_kib=rss(p.pid),response=base));save()
         for name,cmd in order:
             t=time.monotonic()
             r=ask({"cmd":cmd+"\n#print axioms lnz_candidate","env":base["env"]})
             log="\n".join(m["data"] for m in r.get("messages",[]))
-            rows.append(dict(mode="persistent",case=name,rep=rep,seconds=time.monotonic()-t,peak_rss_kib=rss(p.pid),verdict=verdict(log,any(m["severity"]=="error" for m in r.get("messages",[])),bool(r.get("sorries"))),response=r,source_sha256=hashlib.sha256(cmd.encode()).hexdigest()));save()
+            rows.append(dict(mode="persistent",case=name,rep=rep,seconds=time.monotonic()-t,launcher_peak_rss_kib=rss(p.pid),verdict=verdict(log,any(m["severity"]=="error" for m in r.get("messages",[])),bool(r.get("sorries"))),response=r,source_sha256=hashlib.sha256(cmd.encode()).hexdigest()));save()
     finally:
         p.stdin.close()
         try: p.wait(timeout=10)
         except subprocess.TimeoutExpired: p.kill();p.wait()
-        rows.append(dict(mode="persistent_total_cpu",rep=rep,cpu_seconds=usage()-cpu,exit_code=p.returncode));save()
+        rows.append(dict(mode="persistent_total_cpu",rep=rep,cpu_seconds=usage()-cpu,peak_rss_kib=int((out/f"persistent-{rep}.rss").read_text().splitlines()[-1]),exit_code=p.returncode));save()
         assert p.returncode==0
 for rep in range(3):
     order=[(n,"theorem lnz_candidate "+s+" := by "+t) for n,s,t in cases]
