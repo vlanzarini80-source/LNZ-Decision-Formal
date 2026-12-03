@@ -1,0 +1,75 @@
+name: LNZ REPL 04 persistent stress
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-repl-04.yml', 'experiments/mathlib-worker/repl_stress.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire pinned toolchain and REPL
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/lnz-evidence" "$RUNNER_TEMP/lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst" > "$RUNNER_TEMP/lnz-evidence/toolchain.sha256"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/repl.git "$RUNNER_TEMP/repl"
+          cd "$RUNNER_TEMP/repl"
+          test "$(git rev-parse HEAD)" = 8fff8552292860d349b459d6a811e6915671dc0d
+          git rev-parse HEAD > "$RUNNER_TEMP/lnz-evidence/repl-commit.txt"
+          git archive HEAD | sha256sum > "$RUNNER_TEMP/lnz-evidence/repl-source.sha256"
+          cp LICENSE lean-toolchain lakefile.toml "$RUNNER_TEMP/lnz-evidence/"
+          cat lakefile.toml
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.24.0
+      - name: Build REPL
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/repl"
+          lean --version | tee "$RUNNER_TEMP/lnz-evidence/lean-version.txt"
+          timeout 600 lake build 2>&1 | tee "$RUNNER_TEMP/lnz-evidence/build.log"
+      - name: Smoke with pinned Mathlib
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd experiments/mathlib-worker
+          timeout 420 lake update
+          sha256sum lake-manifest.json | tee "$RUNNER_TEMP/lnz-evidence/manifest.sha256"
+          test "$(sha256sum lake-manifest.json | cut -d' ' -f1)" = a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e
+          timeout 420 lake exe cache get
+          printf '%s\n\n' '{"cmd":"import Mathlib"}' '{"cmd":"theorem lnz_smoke (n : Nat) : n + 0 = n := by omega","env":0}' '{"cmd":"#print axioms lnz_smoke","env":1}' | timeout 120 lake env "$RUNNER_TEMP/repl/.lake/build/bin/repl" | tee "$RUNNER_TEMP/lnz-evidence/repl.log"
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'lnz-evidence'
+          s=(p/'repl.log').read_text()
+          d=json.JSONDecoder(); rows=[]
+          while s.strip():
+              s=s.lstrip(); obj,n=d.raw_decode(s); rows.append(obj); s=s[n:]
+          assert len(rows)==3, rows
+          assert all('env' in x and not x.get('sorries') and not any(m.get('severity')=='error' for m in x.get('messages',[])) for x in rows), rows
+          audit=str(rows[-1])
+          assert 'lnz_smoke' in audit and 'sorryAx' not in audit, audit
+          (p/'smoke.json').write_text(json.dumps(rows,indent=2))
+          print('REPL_MATHLIB_SMOKE_PASS')
+          PY
+      - name: Persistent session stress
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd experiments/mathlib-worker
+          timeout 600 python -u repl_stress.py 2>&1 | tee "$RUNNER_TEMP/lnz-evidence/benchmark.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lnz-repl-04-evidence
+          path: ${{ runner.temp }}/lnz-evidence
