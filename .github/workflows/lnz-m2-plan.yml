@@ -1,0 +1,14 @@
+name: LNZ M2.1 Plan Validation
+on:
+  push:
+    branches: [research/lnz-m2-lemmas]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s experiments/m2 -v
