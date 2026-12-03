@@ -1,0 +1,59 @@
+name: LNZ M2.4b.2 signed chain replay
+on:
+  push:
+    branches: [research/lnz-m2-lemmas]
+    paths: ['.github/workflows/lnz-m2-chain.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify original source and environment
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          echo '92598ee9bc1b87d911317e7ff312245864d5a60d72cb81e39c9d84e6f58deefa  M2CassiniOriginal.lean' | sha256sum -c -
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.24.0-linux/bin >> "$GITHUB_PATH"
+          export PATH="/tmp/lean-4.24.0-linux/bin:$PATH"
+          lean --version
+          lake update
+          echo 'a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e  lake-manifest.json' | sha256sum -c -
+          lake exe cache get
+      - name: Compile exact original and audit dependency
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euo pipefail
+          lake env lean -o M2CassiniOriginal.olean M2CassiniOriginal.lean 2>&1 | tee m2-original.log
+          export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
+          lake env lean M2DependencyAudit.lean 2>&1 | tee m2-dependency.log
+          grep -q M2_DEPENDENCY_PRESENT m2-dependency.log
+          python3 - <<'PY'
+          import re
+          s=open('m2-original.log').read()
+          for name in ('lnz_aux_1','lnz_aux_2'):
+              m=re.findall(r"'"+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              if not m:
+                  assert s.count("'"+name+"' does not depend on any axioms")==1
+              else:
+                  assert len(m)==1 and set(x.strip() for x in m[0].split(',')) <= {'propext','Classical.choice','Quot.sound'}
+          assert 'sorry' not in s.lower()
+          print('M2_AXIOM_AUDIT_PASS')
+          PY
+      - name: Sign and test chain receipts
+        run: python3 experiments/m2/replay_chain.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: m2-chain-evidence
+          path: |
+            experiments/mathlib-worker/M2CassiniOriginal.lean
+            experiments/mathlib-worker/M2DependencyAudit.lean
+            experiments/mathlib-worker/m2-*.log
+            experiments/mathlib-worker/lake-manifest.json
+            experiments/mathlib-worker/m2-chain-evidence/
