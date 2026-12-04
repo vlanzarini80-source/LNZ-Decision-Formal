@@ -1,0 +1,6 @@
+{
+  "status": "TACTICS_REJECTED",
+  "raw": "[\"exact (lnz_aux_3 a b c).trans (lnz_aux_4 a b c)\"]",
+  "reason": "Error: INVALID_TACTICS",
+  "verified": false
+}
