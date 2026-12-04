@@ -1,0 +1,59 @@
+[
+  {
+    "nodeId": "lnz_aux_1",
+    "response": {
+      "planHash": "f24a6ae9b96535ac187fb99cf6e4bab37cee8cf09434034610aef9d3c1a2c690",
+      "node": {
+        "id": "lnz_aux_1",
+        "statement": "(x y : ℤ) : (x + y)^2 = x^2 + y^2 + 2*x*y",
+        "dependencies": []
+      },
+      "context": "import Mathlib\nopen Finset\nset_option autoImplicit false\n",
+      "contextHash": "c3a559de7a95971a54fede9533d2640cf7ae04faffce04984b574e031946c4ca",
+      "bindings": [],
+      "verified": false,
+      "raw": "[\"ring\"]",
+      "proof": "by\n  ring",
+      "source": "import Mathlib\nopen Finset\nset_option autoImplicit false\ntheorem lnz_aux_1 (x y : ℤ) : (x + y)^2 = x^2 + y^2 + 2*x*y := by\n  ring\n",
+      "sourceHash": "929e42c7cad35fb9430bac2fba764eb79536f6cbff8888b0b9ab92367d545e1a"
+    }
+  },
+  {
+    "nodeId": "lnz_aux_2",
+    "response": {
+      "planHash": "f24a6ae9b96535ac187fb99cf6e4bab37cee8cf09434034610aef9d3c1a2c690",
+      "node": {
+        "id": "lnz_aux_2",
+        "statement": "(a b c : ℤ) : 2*(a + b)*c = 2*a*c + 2*b*c",
+        "dependencies": []
+      },
+      "context": "import Mathlib\nopen Finset\nset_option autoImplicit false\n",
+      "contextHash": "c3a559de7a95971a54fede9533d2640cf7ae04faffce04984b574e031946c4ca",
+      "bindings": [],
+      "verified": false,
+      "raw": "[\"ring\"]",
+      "proof": "by\n  ring",
+      "source": "import Mathlib\nopen Finset\nset_option autoImplicit false\ntheorem lnz_aux_2 (a b c : ℤ) : 2*(a + b)*c = 2*a*c + 2*b*c := by\n  ring\n",
+      "sourceHash": "8050ab0c015575a7d5b29938376adf270550f7c629392509e777108810d41947"
+    }
+  },
+  {
+    "nodeId": "lnz_aux_4",
+    "response": {
+      "planHash": "f24a6ae9b96535ac187fb99cf6e4bab37cee8cf09434034610aef9d3c1a2c690",
+      "node": {
+        "id": "lnz_aux_4",
+        "statement": "(a b c : ℤ) : (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c) = a^2 + b^2 + c^2 + 2*a*b + 2*a*c + 2*b*c",
+        "dependencies": []
+      },
+      "context": "import Mathlib\nopen Finset\nset_option autoImplicit false\n",
+      "contextHash": "c3a559de7a95971a54fede9533d2640cf7ae04faffce04984b574e031946c4ca",
+      "bindings": [],
+      "verified": false,
+      "raw": "[\"ring\"]",
+      "proof": "by\n  ring",
+      "source": "import Mathlib\nopen Finset\nset_option autoImplicit false\ntheorem lnz_aux_4 (a b c : ℤ) : (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c) = a^2 + b^2 + c^2 + 2*a*b + 2*a*c + 2*b*c := by\n  ring\n",
+      "sourceHash": "1bbaaaf852091e4c223d84d3ba1e5ca5c8ee87cc2df690b5279fe21660095876"
+    }
+  }
+]
