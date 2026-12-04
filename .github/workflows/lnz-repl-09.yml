@@ -2,7 +2,7 @@ name: LNZ REPL 09a final composition
 on:
   push:
     branches: [research/lnz-repl-01]
-    paths: ['.github/workflows/lnz-repl-08.yml', 'experiments/mathlib-worker/repl_dynamic_graph.py']
+    paths: ['.github/workflows/lnz-repl-09.yml', 'experiments/mathlib-worker/repl09_adapter.py', 'experiments/mathlib-worker/repl_dynamic_graph.py', 'experiments/mathlib-worker/repl09-final-candidate.json']
   workflow_dispatch:
 permissions:
   contents: read
