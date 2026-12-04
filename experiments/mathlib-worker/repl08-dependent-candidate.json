@@ -1,0 +1,30 @@
+{
+  "planHash": "f24a6ae9b96535ac187fb99cf6e4bab37cee8cf09434034610aef9d3c1a2c690",
+  "node": {
+    "id": "lnz_aux_3",
+    "statement": "(a b c : ℤ) : (a + b + c)^2 = (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c)",
+    "dependencies": [
+      "lnz_aux_1",
+      "lnz_aux_2"
+    ]
+  },
+  "context": "import Mathlib\nopen Finset\nset_option autoImplicit false\ntheorem lnz_aux_1 (x y : ℤ) : (x + y)^2 = x^2 + y^2 + 2*x*y := by\n  ring\ntheorem lnz_aux_2 (a b c : ℤ) : 2*(a + b)*c = 2*a*c + 2*b*c := by\n  ring\n",
+  "contextHash": "1a4681991809d9ffe6f9b68ebe84243e5aac98eca77b7a842bb64f8348b0d29e",
+  "bindings": [
+    {
+      "id": "lnz_aux_1",
+      "sourceHash": "929e42c7cad35fb9430bac2fba764eb79536f6cbff8888b0b9ab92367d545e1a",
+      "proofHash": "7499cdf1be26e534a21de7786f093ebc8730ea3d9fa1a05e86ba0af29886a894"
+    },
+    {
+      "id": "lnz_aux_2",
+      "sourceHash": "8050ab0c015575a7d5b29938376adf270550f7c629392509e777108810d41947",
+      "proofHash": "7499cdf1be26e534a21de7786f093ebc8730ea3d9fa1a05e86ba0af29886a894"
+    }
+  ],
+  "verified": false,
+  "raw": "[\"rw [lnz_aux_1, lnz_aux_2, lnz_aux_1]\"]",
+  "proof": "by\n  rw [lnz_aux_1, lnz_aux_2, lnz_aux_1]",
+  "source": "import Mathlib\nopen Finset\nset_option autoImplicit false\ntheorem lnz_aux_1 (x y : ℤ) : (x + y)^2 = x^2 + y^2 + 2*x*y := by\n  ring\ntheorem lnz_aux_2 (a b c : ℤ) : 2*(a + b)*c = 2*a*c + 2*b*c := by\n  ring\ntheorem lnz_aux_3 (a b c : ℤ) : (a + b + c)^2 = (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c) := by\n  rw [lnz_aux_1, lnz_aux_2, lnz_aux_1]\n",
+  "sourceHash": "f6ccd80ff71f2f8757b436d07d52a68586c69e36569766afcc695fc3b8d69b6c"
+}
