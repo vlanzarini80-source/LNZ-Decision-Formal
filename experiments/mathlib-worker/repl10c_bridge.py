@@ -34,7 +34,9 @@ try:
                 if line.strip():lines.append(line)
             r=json.loads("".join(lines))
         finally:signal.alarm(0)
-        assert not r.get("sorries") and not any(m["severity"] in ("error","warning") for m in r.get("messages",[]))
+        with (out/"bridge-responses.jsonl").open("a") as f:
+            f.write(json.dumps({"pid":p.pid,"command":q,"response":r})+"\n");f.flush();os.fsync(f.fileno())
+        assert not r.get("sorries") and not any(m["severity"] in ("error","warning") for m in r.get("messages",[])), r
         body={"sequence":i+1,"response":r}
     try:post(body,token)
     except urllib.error.HTTPError as e:assert e.code==403
