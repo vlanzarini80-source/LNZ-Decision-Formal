@@ -1,0 +1,26 @@
+{
+  "target": "(a b c : ℤ) : (a + b + c)^2 = a^2 + b^2 + c^2 + 2*a*b + 2*a*c + 2*b*c",
+  "strategy": "Apply the two-term square identity twice, distribute the mixed term, and rearrange the summands into the target order.",
+  "lemmas": [
+    {
+      "id": "lnz_aux_1",
+      "statement": "(x y : ℤ) : (x + y)^2 = x^2 + y^2 + 2*x*y",
+      "dependencies": []
+    },
+    {
+      "id": "lnz_aux_2",
+      "statement": "(a b c : ℤ) : 2*(a + b)*c = 2*a*c + 2*b*c",
+      "dependencies": []
+    },
+    {
+      "id": "lnz_aux_3",
+      "statement": "(a b c : ℤ) : (a + b + c)^2 = (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c)",
+      "dependencies": ["lnz_aux_1", "lnz_aux_2"]
+    },
+    {
+      "id": "lnz_aux_4",
+      "statement": "(a b c : ℤ) : (a^2 + b^2 + 2*a*b) + c^2 + (2*a*c + 2*b*c) = a^2 + b^2 + c^2 + 2*a*b + 2*a*c + 2*b*c",
+      "dependencies": []
+    }
+  ]
+}
