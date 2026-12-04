@@ -1,4 +1,4 @@
-name: LNZ REPL 08 root integration
+name: LNZ REPL 08b dependent integration
 on:
   push:
     branches: [research/lnz-repl-01]
