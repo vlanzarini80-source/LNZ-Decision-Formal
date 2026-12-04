@@ -65,7 +65,9 @@ jobs:
           PY
       - name: Persistent bridge transport
         working-directory: experiments/mathlib-worker
-        run: timeout 300 python -u repl10c_bridge.py
+        run: |
+          sleep 90
+          timeout 300 python -u repl10c_bridge.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
