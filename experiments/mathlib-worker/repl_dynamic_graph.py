@@ -127,7 +127,7 @@ import copy
 for label in ["source","dependency","hash","order","truncate","rehash","signature"]:
     r=copy.deepcopy(records)
     if label=="source":r[0]["payload"]["source"]+=" "
-    elif label=="dependency":r[2]["payload"]["deps"]=[]
+    elif label=="dependency":r[2]["payload"]["deps"]=["tampered_missing_dependency"]
     elif label=="hash":r[0]["sha256"]="0"*64
     elif label=="order":r[0],r[1]=r[1],r[0]
     elif label=="truncate":r.pop()
