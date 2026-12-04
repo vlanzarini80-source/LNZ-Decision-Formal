@@ -1,4 +1,4 @@
-import os,json,urllib.request,urllib.parse,subprocess,signal,pathlib
+import os,json,urllib.request,urllib.parse,subprocess,signal,pathlib,time
 out=pathlib.Path(os.environ["RUNNER_TEMP"])/"lnz-evidence"
 url="https://lnz-engine.floot.app/_api/lnz_repl10c_bridge"
 def post(body,token):
@@ -44,3 +44,25 @@ try:
     print("BRIDGE_TRANSPORT_PASS")
 finally:
     p.kill();p.wait()
+
+# Real blocked read on the actual REPL pipe, with no command submitted.
+p=subprocess.Popen(["lake","env",str(pathlib.Path(os.environ["RUNNER_TEMP"])/"repl/.lake/build/bin/repl")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,start_new_session=True)
+started=time.monotonic()
+expired=False
+try:
+    signal.alarm(2)
+    try:
+        p.stdout.readline()
+    except TimeoutError:
+        expired=True
+    finally:
+        signal.alarm(0)
+    elapsed=time.monotonic()-started
+    assert expired and 1.8<=elapsed<=5, (expired,elapsed)
+finally:
+    os.killpg(p.pid,signal.SIGKILL)
+    p.wait(timeout=5)
+result={"expired":expired,"elapsed_seconds":elapsed,"pid":p.pid,"exit_code":p.returncode,"kind":"idle_real_repl_pipe_timeout"}
+assert p.returncode==-9
+(out/"timeout-test.json").write_text(json.dumps(result))
+print("BRIDGE_TIMEOUT_PASS",json.dumps(result))
