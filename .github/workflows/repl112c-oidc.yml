@@ -1,0 +1,46 @@
+name: REPL-11.2c.1c OIDC staging
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: [.github/workflows/repl112c-oidc.yml]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Real OIDC and replay audit
+        env:
+          URL: https://d3f3cfbc-a8bc-44bf-bd8c-083aa35a5e49.sandbox.floot.app/_api/__dev/lnz112c_oidc
+        run: |
+          python - <<'PY'
+          import os,json,time,urllib.request,urllib.error,urllib.parse,concurrent.futures
+          session='stage-oidc-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          audience='lnz:'+session
+          def token():
+              req=urllib.request.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(audience,safe=''),headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+              with urllib.request.urlopen(req,timeout=15) as r: return json.load(r)['value']
+          def call(t,s=session):
+              req=urllib.request.Request(os.environ['URL'],data=json.dumps({'sessionId':s}).encode(),headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as r: return r.status
+              except urllib.error.HTTPError as e: return e.code
+          for i in range(60):
+              t=token()
+              with concurrent.futures.ThreadPoolExecutor(2) as ex: codes=sorted(ex.map(call,[t,t]))
+              if codes==[200,403]: break
+              if 200 in codes: raise RuntimeError('unexpected concurrent acceptance')
+              if codes!=[403,403]: raise RuntimeError(str(codes))
+              time.sleep(3)
+          else: raise RuntimeError('binding not ready or authentication rejected')
+          fresh=token()
+          h,p,s=fresh.split('.')
+          altered=h+'.'+p+'.'+('A' if s[0]!='A' else 'B')+s[1:]
+          result={'concurrent':codes,'replay':call(t),'altered':call(altered),'wrong_session':call(fresh,session+'-wrong')}
+          time.sleep(35)
+          result['expired_fence']=call(token())
+          print(json.dumps(result))
+          assert all(result[k]==403 for k in ['replay','altered','wrong_session','expired_fence'])
+          PY
