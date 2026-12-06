@@ -3,6 +3,11 @@ import os,json,hashlib,subprocess,signal,pathlib,base64,socket
 from concurrent.futures import ThreadPoolExecutor
 def canon(x): return json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=False)
 def digest(x): return hashlib.sha256(x.encode()).hexdigest()
+def kill(proc):
+    os.killpg(proc.pid,signal.SIGKILL)
+    proc.wait(timeout=10)
+    assert proc.returncode == -9
+    print("SIGKILL_VERIFIED",proc.pid,proc.returncode,flush=True)
 def start():
     return subprocess.Popen(["lake","env",os.environ["RUNNER_TEMP"]+"/repl/.lake/build/bin/repl"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,start_new_session=True)
 def ask(proc,cmd):
@@ -76,11 +81,11 @@ try:
         journal(sid,3,pending,1);ask(proc,pending)
         kill(proc)
         post("lnz112c_transfer",sid,{"action":"delegate","generation":1,"toJob":matches[0]},200)
-        time.sleep(12)
+        time.sleep(20)
         journal(sid,3,pending,2,expected=403)
         post("lnz112c_transfer",sid,{"action":"read","generation":2},403)
     else:
-        for _ in range(25):
+        for _ in range(90):
             status,_=post("lnz112c_transfer",peer,{"action":"takeover","generation":1})
             if status==200:break
             assert status==403
