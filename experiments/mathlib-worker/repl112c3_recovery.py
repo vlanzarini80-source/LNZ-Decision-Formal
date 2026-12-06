@@ -63,9 +63,10 @@ def race(endpoint,body):
             assert e.args[0]==(endpoint,403,200),e
             return 403
     with ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(attempt,tokens))
-    assert sorted(results)==[200,403],results
     events.append(dict(endpoint=endpoint,statuses=results))
-race("lnz112c_oidc",{})
+    (p/"distributed.json").write_text(canon(events))
+    assert sorted(results)==[200,403],results
+race("lnz112c_oidc",{"admissionOnly":True})
 
 a=start()
 try:
