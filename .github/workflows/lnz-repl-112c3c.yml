@@ -1,5 +1,8 @@
 name: LNZ three worker recovery
 on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-repl-112c3c.yml']
   workflow_dispatch:
 permissions:
   contents: read
