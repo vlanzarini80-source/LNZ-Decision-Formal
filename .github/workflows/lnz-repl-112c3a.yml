@@ -1,0 +1,39 @@
+name: Independent job isolation
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-repl-112c3a.yml']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        worker: [A, B]
+    steps:
+      - name: Authenticate independent worker
+        env:
+          BASE: https://d3f3cfbc-a8bc-44bf-bd8c-083aa35a5e49.sandbox.floot.app/_api/__dev/
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error,base64,time,hashlib
+          def token(aud):
+              req=urllib.request.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(aud),headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+              return json.load(urllib.request.urlopen(req))['value']
+          t=token('lnz:discovery')
+          payload=t.split('.')[1]
+          c=json.loads(base64.urlsafe_b64decode(payload+'='*(-len(payload)%4)))
+          sid='stage-oidc-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+str(c['check_run_id'])
+          def post(t,body):
+              req=urllib.request.Request(os.environ['BASE']+'lnz112c_oidc',data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as res:return res.status
+              except urllib.error.HTTPError as e:return e.code
+          t=token('lnz:'+sid)
+          a=post(t,{'sessionId':sid,'admissionOnly':True})
+          b=post(t,{'sessionId':sid})
+          print(json.dumps({'session':sid,'job':c['check_run_id'],'admission':a,'replay':b}))
+          assert (a,b)==(200,403)
+          PY
