@@ -2,7 +2,7 @@ name: LNZ REPL 11.2c.2 authenticated recovery
 on:
   push:
     branches: [research/lnz-repl-01]
-    paths: ['.github/workflows/lnz-repl-112c2.yml']
+    paths: ['.github/workflows/lnz-repl-112c2.yml', 'experiments/mathlib-worker/repl112c_recovery.py']
   workflow_dispatch:
 permissions:
   contents: read
