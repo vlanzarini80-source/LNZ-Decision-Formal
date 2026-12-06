@@ -48,9 +48,10 @@ def remote(endpoint,body,t=None,expected=200):
     except urllib.error.HTTPError as e:status=e.code;result={}
     assert status==expected,(endpoint,status,expected)
     return result
-def journal(i,c,g,response=None,t=None,expected=200):
+def journal(i,c,g,response=None,t=None,expected=200,replay=None):
     raw=canon(c); body=dict(seq=i,command=raw,commandHash=digest(raw),generation=g)
     if response is not None:body.update(response=canon(response),responseHash=digest(canon(response)))
+    if replay is not None:body["replay"]=replay
     return remote("lnz112c_journal",body,t,expected)
 remote("lnz112c_oidc",{})
 
@@ -72,18 +73,25 @@ try:
     b=start()
     try:
         assert b.pid!=a.pid
+        replay=[]
         for i,raw,h,status,response in db.execute("SELECT * FROM journal ORDER BY seq").fetchall():
             assert digest(raw)==h
             rr=ask(b,json.loads(raw))
-            if status=="DONE":assert canon(rr)==response,(rr,response)
-            else:complete(i,rr,2);journal(i,json.loads(raw),2,rr)
+            if status=="DONE":
+                assert canon(rr)==response,(rr,response)
+                replay.append(dict(seq=i,command=raw,response=canon(rr)))
+            else:
+                journal(i,json.loads(raw),2,rr,expected=403)
+                bad=[dict(x) for x in replay];bad[0]["response"]="tampered"
+                journal(i,json.loads(raw),2,rr,expected=403,replay=bad)
+                journal(i,json.loads(raw),2,rr,replay=replay);complete(i,rr,2)
             if i==2:audit(rr,"lnz_recovery_a")
         c={"cmd":"#print axioms lnz_recovery_b","env":rr["env"]}
         reserve(4,c);journal(4,c,2);rr=ask(b,c);audit(rr,"lnz_recovery_b");complete(4,rr,2);journal(4,c,2,rr)
         t=token();journal(4,c,2,rr,t);journal(4,c,2,rr,t,403)
         assert db.execute("SELECT calls FROM meta").fetchone()[0]==1
         (p/"recovery.json").write_text(canon({"old_pid":a.pid,"new_pid":b.pid,"exit":a.returncode,"rows":db.execute("SELECT * FROM journal ORDER BY seq").fetchall(),"meta":db.execute("SELECT * FROM meta").fetchall()}))
-        print("REPL112B_LOCAL_RECOVERY_PASS")
+        print("REPL112C_AUTHENTICATED_RECOVERY_PASS")
     finally:kill(b)
 finally:
     if a.poll() is None:kill(a)
