@@ -1,0 +1,69 @@
+name: LNZ-DCR-02b
+on:
+  push:
+    branches: [research/lnz-dcr-02b]
+    paths: [.github/workflows/lnz-dcr-02b.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch pinned sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          for spec in open-code-review:22cfc246eec3436e19716c3f2af8a3d7a4bbbf38 aacr-bench:f9d7b048b15fb3c9b063333e0141c350bd885fe0; do
+            repo=${spec%:*}; sha=${spec#*:}
+            git init "$repo"
+            git -C "$repo" fetch --depth=1 "https://github.com/alibaba/$repo.git" "$sha"
+            git -C "$repo" checkout --detach FETCH_HEAD
+            test "$(git -C "$repo" rev-parse HEAD)" = "$sha"
+            git -C "$repo" archive HEAD | sha256sum > "evidence/$repo.archive.sha256"
+            git -C "$repo" ls-tree -r HEAD > "evidence/$repo.tree"
+          done
+      - name: Go dependencies
+        run: |
+          set -o pipefail
+          cd open-code-review
+          export GOTOOLCHAIN=go1.26.10
+          (go version && go mod download && go mod verify && go list -m all) 2>&1 | tee ../evidence/go-deps.log
+      - name: Build and tests without external model credentials
+        if: always()
+        run: |
+          set -o pipefail
+          cd open-code-review
+          export GOTOOLCHAIN=go1.26.10
+          export GOPROXY=off GOSUMDB=off
+          go build ./... 2>&1 | tee ../evidence/build.log
+          go test -timeout=90s ./... 2>&1 | tee ../evidence/go-test.log
+      - name: Node tests
+        if: always()
+        run: |
+          set -o pipefail
+          cd open-code-review
+          npm run test:launcher 2>&1 | tee ../evidence/node-launcher.log
+          npm run test:update 2>&1 | tee ../evidence/node-update.log
+          npm run test:github-actions 2>&1 | tee ../evidence/node-actions.log
+      - name: AACR local preparation
+        if: always()
+        run: |
+          set -euxo pipefail
+          cd aacr-bench/evaluation
+          python -m venv /tmp/dcr-venv
+          /tmp/dcr-venv/bin/pip install -r requirements.txt 2>&1 | tee ../../evidence/python-deps.log
+          /tmp/dcr-venv/bin/python -m converters.aacr_bench --version v2 --seed 42 --validate 2>&1 | tee ../../evidence/aacr-convert.log
+          JUDGE_USE_MOCK=true /tmp/dcr-venv/bin/python -m unittest discover -s tests -v 2>&1 | tee ../../evidence/aacr-tests.log
+      - name: Evidence manifest
+        if: always()
+        run: |
+          cd evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dcr-02b-evidence
+          path: evidence/
+          retention-days: 1
