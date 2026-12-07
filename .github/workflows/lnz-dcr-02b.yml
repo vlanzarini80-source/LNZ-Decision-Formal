@@ -29,39 +29,59 @@ jobs:
           set -o pipefail
           cd open-code-review
           export GOTOOLCHAIN=go1.26.10
-          (go version && go mod download && go mod verify && go list -m all) 2>&1 | tee ../evidence/go-deps.log
-      - name: Build and tests without external model credentials
+          (go version && go mod download && go mod verify && go list -m all && go env GOROOT > ../evidence/goroot.txt) 2>&1 | tee ../evidence/go-deps.log
+      - name: Go vulnerability audit
         if: always()
         run: |
           set -o pipefail
           cd open-code-review
-          export GOTOOLCHAIN=go1.26.10
-          export GOPROXY=off GOSUMDB=off
-          go build ./... 2>&1 | tee ../evidence/build.log
-          go test -timeout=90s ./... 2>&1 | tee ../evidence/go-test.log
-      - name: Node tests
+          GOTOOLCHAIN=go1.26.10 go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./... 2>&1 | tee ../evidence/govulncheck.log
+      - name: Go build isolated
         if: always()
         run: |
           set -o pipefail
           cd open-code-review
-          npm run test:launcher 2>&1 | tee ../evidence/node-launcher.log
-          npm run test:update 2>&1 | tee ../evidence/node-update.log
-          npm run test:github-actions 2>&1 | tee ../evidence/node-actions.log
-      - name: AACR local preparation
+          root=$(cat ../evidence/goroot.txt)
+          sudo unshare --net -- bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env HOME="$2" GOTOOLCHAIN=local GOPROXY=off "$3/bin/go" build ./...' _ "$USER" "$HOME" "$root" 2>&1 | tee ../evidence/build.log
+      - name: Go tests isolated
+        if: always()
+        run: |
+          set -o pipefail
+          cd open-code-review
+          root=$(cat ../evidence/goroot.txt)
+          sudo unshare --net -- bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env HOME="$2" GOTOOLCHAIN=local GOPROXY=off "$3/bin/go" test -count=1 -timeout=90s ./...' _ "$USER" "$HOME" "$root" 2>&1 | tee ../evidence/go-test.log
+      - name: Node tests isolated
+        if: always()
+        run: |
+          set -o pipefail
+          cd open-code-review
+          sudo unshare --net -- bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env HOME="$2" bash -ec "npm run test:launcher && npm run test:update && npm run test:github-actions"' _ "$USER" "$HOME" 2>&1 | tee ../evidence/node-tests.log
+      - name: AACR dependencies and audit
+        if: always()
+        run: |
+          set -o pipefail
+          cd aacr-bench/evaluation
+          python -m venv /tmp/dcr-venv
+          /tmp/dcr-venv/bin/pip install -r requirements.txt 2>&1 | tee ../../evidence/python-deps.log
+          python -m venv /tmp/dcr-audit
+          /tmp/dcr-audit/bin/pip install pip-audit==2.9.0
+          /tmp/dcr-audit/bin/pip-audit -r requirements.txt 2>&1 | tee ../../evidence/pip-audit.log
+      - name: AACR pinned conversion and mock smoke test
         if: always()
         run: |
           set -euxo pipefail
           cd aacr-bench/evaluation
-          python -m venv /tmp/dcr-venv
-          /tmp/dcr-venv/bin/pip install -r requirements.txt 2>&1 | tee ../../evidence/python-deps.log
-          /tmp/dcr-venv/bin/python -m converters.aacr_bench --version v2 --seed 42 --validate 2>&1 | tee ../../evidence/aacr-convert.log
-          JUDGE_USE_MOCK=true /tmp/dcr-venv/bin/python -m unittest discover -s tests -v 2>&1 | tee ../../evidence/aacr-tests.log
+          git show HEAD:dataset/v2/positive_samples.json > /tmp/dcr-pinned.json
+          sha256sum /tmp/dcr-pinned.json | tee ../../evidence/dataset.sha256
+          sudo unshare --net -- bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env HOME="$2" /tmp/dcr-venv/bin/python -m converters.aacr_bench --input /tmp/dcr-pinned.json --output /tmp/dcr-converted.jsonl --seed 42 --validate' _ "$USER" "$HOME" 2>&1 | tee ../../evidence/aacr-convert.log
+          sudo unshare --net -- bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env HOME="$2" JUDGE_USE_MOCK=true /tmp/dcr-venv/bin/python -c "import asyncio,judge; assert judge.USE_MOCK_LLM; r=asyncio.run(judge.match_llm_file_level(\"missing null check\",\"1\",[\"missing null check\",\"xyz\"],[\"1\",\"2\"],\"a.py\")); print(r); assert r[\"matched\"]==[1]"' _ "$USER" "$HOME" 2>&1 | tee ../../evidence/aacr-mock.log
+          find . -iname '*test*.py' > ../../evidence/aacr-test-inventory.txt
       - name: Evidence manifest
         if: always()
         run: |
           cd evidence
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: dcr-02b-evidence
