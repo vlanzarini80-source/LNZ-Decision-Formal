@@ -145,7 +145,9 @@ try:
         # Duplicate completion must not mutate the confirmed journal.
         _,snap=post("lnz112c_transfer",target,{"action":"read","generation":3},200)
         row=snap["rows"][-1]
-        journal(target,5,json.loads(row["command"]),3,json.loads(row["response"]),expected=403)
+        journal(target,5,json.loads(row["command"]),3,json.loads(row["response"]),expected=200)
+        journal(target,5,json.loads(row["command"]),3,{"env":999999},expected=403)
+        journal(target,5,json.loads(row["command"]),2,json.loads(row["response"]),expected=403)
         _,again=post("lnz112c_transfer",target,{"action":"read","generation":3},200)
         assert again["rows"]==snap["rows"]
         c={"cmd":"#print axioms lnz_transfer_c","env":rr["env"]}
