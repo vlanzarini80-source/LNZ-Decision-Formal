@@ -1,0 +1,32 @@
+name: LNZ exactly once formal audit
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-exactly-once.yml','experiments/mathlib-worker/ExactlyOnce.lean']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Lean 4.24.0
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euxo pipefail
+          curl -fL https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          lake update
+          lake exe cache get
+          lake env lean ExactlyOnce.lean | tee "$RUNNER_TEMP/exactly-once.log"
+          ! grep -E 'sorryAx|warning:|error:' "$RUNNER_TEMP/exactly-once.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exactly-once-audit
+          path: ${{ runner.temp }}/exactly-once.log
