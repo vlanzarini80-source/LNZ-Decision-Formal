@@ -86,3 +86,5 @@ jobs:
         with:
           name: lnz-repl-112c5-evidence-${{ matrix.role }}
           path: ${{ runner.temp }}/lnz-evidence
+
+# Idempotence regression: identical retry and conflicting retry.
