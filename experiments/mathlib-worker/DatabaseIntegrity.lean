@@ -16,9 +16,12 @@ def finish (r : Row) (v g : Nat) : Row :=
     {r with response := some v, completion := some g}
   else r
 theorem preserves_valid (r : Row) (v g : Nat) (h : valid r) : valid (finish r v g) := by
-  cases r with
-  | mk cmd gen resp comp =>
-    cases resp <;> cases comp <;> simp_all [valid, finish] <;> split <;> simp_all [valid]
+  unfold finish
+  split
+  · rename_i hc
+    have hg : r.generation ≤ g := by simpa using (Bool.and_eq_true.mp hc).2
+    exact hg
+  · exact h
 theorem immutable (r : Row) (v g x : Nat) (h : r.response = some x) :
     finish r v g = r := by simp [finish, h]
 theorem identity (r : Row) (v g : Nat) :
