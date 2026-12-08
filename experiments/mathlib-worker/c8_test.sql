@@ -17,3 +17,8 @@ DO $$ BEGIN
  BEGIN DELETE FROM lnz_repl112c_journal WHERE run_id='test'; RAISE EXCEPTION 'missing delete guard'; EXCEPTION WHEN check_violation THEN NULL; END;
 END $$;
 INSERT INTO lnz_repl112c_journal VALUES ('race',0,'c','h',1,NULL,NULL,NULL);
+
+DO $$ BEGIN
+ BEGIN TRUNCATE lnz_repl112c_journal; RAISE EXCEPTION 'missing truncate guard'; EXCEPTION WHEN check_violation THEN NULL; END;
+ IF NOT EXISTS(SELECT 1 FROM lnz_repl112c_journal WHERE run_id='legacy' AND response='r' AND completion_generation IS NULL) THEN RAISE EXCEPTION 'legacy altered'; END IF;
+END $$;
