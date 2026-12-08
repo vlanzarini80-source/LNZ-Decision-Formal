@@ -9,3 +9,6 @@ BEGIN
  RETURN NEW;
 END $$;
 CREATE TRIGGER lnz_c8_guard_trigger BEFORE UPDATE OR DELETE ON lnz_repl112c_journal FOR EACH ROW EXECUTE FUNCTION lnz_c8_guard();
+
+CREATE FUNCTION lnz_c8_no_truncate() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'journal truncate forbidden' USING ERRCODE='23514'; END $$;
+CREATE TRIGGER lnz_c8_truncate_trigger BEFORE TRUNCATE ON lnz_repl112c_journal FOR EACH STATEMENT EXECUTE FUNCTION lnz_c8_no_truncate();
