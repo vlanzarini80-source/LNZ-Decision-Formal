@@ -1,4 +1,5 @@
 name: LNZ database integrity
+# Revision 2: explicit proof and truncate guard
 on:
   push:
     branches: [research/lnz-repl-01]
