@@ -1,0 +1,57 @@
+name: LNZ database integrity
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-c8-integrity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL integrity and concurrent writers
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/c8"
+          psql -f c8_test.sql | tee "$RUNNER_TEMP/c8/sql.log"
+          psql -v ON_ERROR_STOP=1 -c "begin; update lnz_repl112c_journal set response='first',completion_generation=2 where run_id='race'; select pg_sleep(3); commit" > "$RUNNER_TEMP/c8/writer1.log" 2>&1 &
+          pid=$!
+          sleep 1
+          if psql -v ON_ERROR_STOP=1 -c "update lnz_repl112c_journal set response='second',completion_generation=2 where run_id='race'" > "$RUNNER_TEMP/c8/writer2.log" 2>&1; then exit 1; fi
+          wait "$pid"
+          grep 'completed journal immutable' "$RUNNER_TEMP/c8/writer2.log"
+          test "$(psql -Atc "select response from lnz_repl112c_journal where run_id='race'")" = first
+      - name: Lean audit
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euxo pipefail
+          curl -fL https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          lake update
+          lake exe cache get
+          lake env lean DatabaseIntegrity.lean | tee "$RUNNER_TEMP/c8/lean.log"
+          ! grep -E 'sorryAx|warning:|error:' "$RUNNER_TEMP/c8/lean.log"
+      - name: Hash evidence
+        if: always()
+        run: cd "$RUNNER_TEMP/c8" && sha256sum *.log > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c8-evidence
+          path: ${{ runner.temp }}/c8
