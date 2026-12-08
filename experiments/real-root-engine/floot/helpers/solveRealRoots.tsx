@@ -1,0 +1,11 @@
+type P=bigint[];
+const abs=(x:bigint)=>x<0n?-x:x;
+function gcd(a:bigint,b:bigint):bigint{while(b){[a,b]=[b,a%b]}return abs(a)}
+function trim(p:P):P{while(p.length&&p[p.length-1]===0n)p.pop();return p}
+function prim(p:P):P{trim(p);const g=p.reduce((a,b)=>gcd(a,b),0n);return g?p.map(x=>x/g):p}
+function rem(a:P,b:P):P{let r=[...a];while(r.length>=b.length&&r.length){const k=r.length-b.length,c=r[r.length-1],l=b[b.length-1];r=r.map(x=>x*abs(l));for(let i=0;i<b.length;i++)r[i+k]-=c*(l<0n?-1n:1n)*b[i];r=prim(r)}return r}
+function der(p:P):P{return p.slice(1).map((x,i)=>x*BigInt(i+1))}
+function chain(p:P):P[]{const s=[prim([...p]),prim(der(p))];while(s[s.length-1].length){const r=rem(s[s.length-2],s[s.length-1]).map(x=>-x);if(!r.length)break;s.push(r)}return s.filter(x=>x.length)}
+function sign(p:P,n:bigint,d:bigint){let v=0n,k=1n;for(let i=p.length-1;i>=0;i--){v=v*n+p[i]*k;k*=d}return v<0n?-1:v>0n?1:0}
+function variation(s:P[],n:bigint,d:bigint){const z=s.map(p=>sign(p,n,d)).filter(x=>x);return z.slice(1).filter((x,i)=>x!==z[i]).length}
+export function solveRealRoots(raw:string){if(raw.length>2048)throw Error('Input too long');const a=JSON.parse(raw);if(!Array.isArray(a)||a.length<2||a.length>13||a.some(x=>typeof x!=='string'||! /^-?[0-9]{1,12}$/.test(x)))throw Error('Integer coefficient strings, degree 1–12');const p:P=a.map(BigInt).reverse();if(!p[p.length-1])throw Error('Leading zero');const s=chain(p);if(s[s.length-1].length!==1)throw Error('Repeated roots not supported in this preview');const l=abs(p[p.length-1]);const B=2n+p.slice(0,-1).reduce((m,x)=>abs(x)>m?abs(x):m,0n)/l;const roots:{left:string,right:string,multiplicity:number}[]=[];let steps=0;const stack:[bigint,bigint,bigint,number][]=[[-B,B,1n,variation(s,-B,1n)-variation(s,B,1n)]];while(stack.length){if(++steps>10000)throw Error('Budget exceeded');const [u,v,d,c]=stack.pop()!;if(!c)continue;if(c===1&&(v-u)*1000n<=d){roots.push({left:u+'/'+d,right:v+'/'+d,multiplicity:1});continue}const m=u+v,dd=d*2n;const cl=variation(s,u*2n,dd)-variation(s,m,dd);stack.push([m,v*2n,dd,c-cl],[u*2n,m,dd,cl])}return {roots,intervalConvention:'(left,right]',precision:'1/1000',verification:'exact signed primitive remainder Sturm; squarefree only',lean:'NOT_TESTED',certified:false,steps}}
