@@ -1,0 +1,52 @@
+[
+  {
+    "path": "Mathlib/Algebra/Group/Basic.lean",
+    "blob": "be88ab009ee30785a779a82a3a3922ba8c1e1ce2",
+    "declaration": "theorem comp_mul_left (x y : α) : (x * ·) ∘ (y * ·) = (x * y * ·)"
+  },
+  {
+    "path": "Mathlib/Algebra/Group/Basic.lean",
+    "blob": "be88ab009ee30785a779a82a3a3922ba8c1e1ce2",
+    "declaration": "theorem comp_mul_right (x y : α) : (· * x) ∘ (· * y) = (· * (y * x))"
+  },
+  {
+    "path": "Mathlib/Algebra/Group/Basic.lean",
+    "blob": "be88ab009ee30785a779a82a3a3922ba8c1e1ce2",
+    "declaration": "theorem eq_one_iff_eq_one_of_mul_eq_one {a b : M} (h : a * b = 1) : a = 1 ↔ b = 1"
+  },
+  {
+    "path": "Mathlib/Data/Nat/Basic.lean",
+    "blob": "54c0b996b1ca7eb01054fd8d3e516785ee4eef0f",
+    "declaration": "lemma pow_left_injective (hn : n ≠ 0) : Injective (fun a : ℕ ↦ a ^ n)"
+  },
+  {
+    "path": "Mathlib/Logic/Basic.lean",
+    "blob": "6a3d6720b20436ce4e37f50a472ac23d351cf77d",
+    "declaration": "theorem xor_iff_or_and_not_and (a b : Prop) : Xor' a b ↔ (a ∨ b) ∧ (¬(a ∧ b))"
+  },
+  {
+    "path": "Mathlib/Logic/Basic.lean",
+    "blob": "6a3d6720b20436ce4e37f50a472ac23d351cf77d",
+    "declaration": "lemma imp_forall_iff_forall (A : Prop) (B : A → Prop) : (A → ∀ h : A, B h) ↔ ∀ h : A, B h"
+  },
+  {
+    "path": "Mathlib/Logic/Basic.lean",
+    "blob": "6a3d6720b20436ce4e37f50a472ac23d351cf77d",
+    "declaration": "lemma forall_or_exists_not (P : α → Prop) : (∀ a, P a) ∨ ∃ a, ¬P a"
+  },
+  {
+    "path": "Mathlib/Algebra/Order/Ring/Defs.lean",
+    "blob": "671d0ef780be77259d7a588daca39f7faac7f73e",
+    "declaration": "lemma one_add_le_one_sub_mul_one_add (h : a + b + b * c ≤ c) : 1 + a ≤ (1 - b) * (1 + c)"
+  },
+  {
+    "path": "Mathlib/Algebra/Order/Ring/Defs.lean",
+    "blob": "671d0ef780be77259d7a588daca39f7faac7f73e",
+    "declaration": "lemma one_add_le_one_add_mul_one_sub (h : a + c + b * c ≤ b) : 1 + a ≤ (1 + b) * (1 - c)"
+  },
+  {
+    "path": "Mathlib/Algebra/Order/Ring/Defs.lean",
+    "blob": "671d0ef780be77259d7a588daca39f7faac7f73e",
+    "declaration": "lemma one_sub_le_one_sub_mul_one_add (h : b + b * c ≤ a + c) : 1 - a ≤ (1 - b) * (1 + c)"
+  }
+]
