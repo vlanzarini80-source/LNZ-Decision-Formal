@@ -1,0 +1,1 @@
+import {runSymbolic} from '../../helpers/lnz-core-symbolic';export async function handle(req:Request){try{const raw=await req.text();if(raw.length>16000)throw Error('LIMIT');const x=JSON.parse(raw);return Response.json(await runSymbolic(x.statement,x.budget))}catch(e){return Response.json({status:'ERROR',error:String(e),certified:false},{status:400})}}
