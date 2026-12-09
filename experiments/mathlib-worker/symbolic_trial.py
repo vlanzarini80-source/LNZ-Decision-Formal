@@ -9,10 +9,10 @@ records=[]
 for i,row in enumerate(rows):
  seen=set(); last=''
  for j in range(8):
-  ranked=(['funext x <;> simp [Function.comp_def, mul_assoc]','classical exact?','classical tauto','linarith','nlinarith','constructor <;> aesop']+base) if re.search('unsolved goals|no goals|type mismatch|not definitionally equal|failed',last,re.I) else base
+  ranked=(['funext x <;> simp [Function.comp_def, mul_assoc]','classical tauto','linarith','nlinarith','constructor <;> aesop']+base) if re.search('unsolved goals|no goals|type mismatch|not definitionally equal|failed',last,re.I) else base
   tactic=next(t for t in ranked if t not in seen);seen.add(tactic)
   decl=re.sub(r'^(lemma|theorem) \w+',f'theorem lnz_trial_{i}',row['declaration'])
-  src='import Mathlib\nset_option maxHeartbeats 100000\n'+contexts[i]+'\n'+decl+' := by\n  '+tactic+'\n#print axioms lnz_trial_'+str(i)+'\n'
+  src='import Mathlib\nset_option maxHeartbeats 100000\nset_option pp.proofs true\n'+contexts[i]+'\n'+decl+' := by\n  '+tactic+'\n#print axioms lnz_trial_'+str(i)+'\n#print lnz_trial_'+str(i)+'\n'
   p=out/f'{i}-{j}.lean';p.write_text(src)
   start=time.monotonic()
   try:
