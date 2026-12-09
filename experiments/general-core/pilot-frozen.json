@@ -1,0 +1,78 @@
+[
+  {
+    "type": "linear_diophantine",
+    "a": "84",
+    "b": "126",
+    "c": "42"
+  },
+  {
+    "type": "linear_diophantine",
+    "a": "18",
+    "b": "30",
+    "c": "7"
+  },
+  {
+    "type": "box_simplex_min",
+    "lo": [
+      "0",
+      "0"
+    ],
+    "hi": [
+      "1",
+      "1"
+    ],
+    "coeff": [
+      "7",
+      "-2"
+    ]
+  },
+  {
+    "type": "real_roots",
+    "coeff": [
+      "1",
+      "0",
+      "-3",
+      "2"
+    ]
+  },
+  {
+    "type": "real_roots",
+    "coeff": [
+      "1",
+      "0",
+      "1"
+    ]
+  },
+  {
+    "type": "propositional",
+    "premises": [
+      "A -> B",
+      "B -> C"
+    ],
+    "conclusion": "A -> C"
+  },
+  {
+    "type": "propositional",
+    "premises": [
+      "A -> B"
+    ],
+    "conclusion": "B -> A"
+  },
+  {
+    "type": "formal",
+    "statement": "∀ n : Nat, n + 0 = n"
+  },
+  {
+    "type": "matrix_rank",
+    "matrix": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "4"
+      ]
+    ]
+  }
+]
