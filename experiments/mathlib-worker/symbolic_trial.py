@@ -5,7 +5,7 @@ out.mkdir(exist_ok=True)
 rows=json.loads((root/'symbolic-corpus.json').read_text())
 contexts=['variable {α : Type*} [Semigroup α]','variable {α : Type*} [Semigroup α]','variable {M : Type*} [Monoid M]','open Function\nvariable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}']
 base=['rfl','simp','omega','ring','norm_num','linarith','aesop','tauto','constructor <;> aesop','intro <;> omega','intro <;> simp','intro <;> ring']
-audit_code="open Lean in\npartial def lnzDeps (env : Environment) (todo : List Name) (seen : NameSet) : NameSet :=\n  match todo with\n  | [] => seen\n  | n :: rest =>\n    if seen.contains n then lnzDeps env rest seen else\n    let seen := seen.insert n\n    match env.find? n with\n    | none => lnzDeps env rest seen\n    | some ci =>\n      let deps := ci.type.getUsedConstants.toList ++ ((match ci with\n        | .opaqueInfo info => some info.value\n        | _ => ci.value?).map (fun e => e.getUsedConstants.toList)).getD []\n      lnzDeps env (deps ++ rest) seen\nopen Lean Elab Command in\nelab \"#lnz_audit \" root:ident \" against \" target:ident : command => do\n  let env ← getEnv\n  let deps := lnzDeps env [root.getId] {}\n  let hits := deps.toList.filter (fun n => n == target.getId || n.toString.endsWith (\".\" ++ target.getId.toString))\n  if !hits.isEmpty then throwError \"LNZ_TARGET_DEPENDENCY {hits}\"\n  logInfo \"LNZ_TRANSITIVE_CLEAR\"\n"
+audit_code="open Lean in\npartial def lnzDeps (env : Environment) (todo : List Name) (seen : NameSet) : NameSet :=\n  match todo with\n  | [] => seen\n  | n :: rest =>\n    if seen.contains n then lnzDeps env rest seen else\n    let seen := seen.insert n\n    match env.find? n with\n    | none => lnzDeps env rest seen\n    | some ci =>\n      let deps := ci.type.getUsedConstants.toList ++ ((match ci with\n        | .opaqueInfo info => some info.value\n        | _ => ci.value?).map (fun (e : Expr) => e.getUsedConstants.toList)).getD []\n      lnzDeps env (deps ++ rest) seen\nopen Lean Elab Command in\nelab \"#lnz_audit \" root:ident \" against \" target:ident : command => do\n  let env ← getEnv\n  let deps := lnzDeps env [root.getId] {}\n  let hits := deps.toList.filter (fun n => n == target.getId || n.toString.endsWith (\".\" ++ target.getId.toString))\n  if !hits.isEmpty then throwError \"LNZ_TARGET_DEPENDENCY {hits}\"\n  logInfo \"LNZ_TRANSITIVE_CLEAR\"\n"
 controls = [
  ('direct', 'theorem candidate : True := target', False),
  ('indirect', 'theorem bridge : True := target\ntheorem candidate : True := bridge', False),
@@ -13,8 +13,18 @@ controls = [
  ('independent', 'theorem candidate : True := True.intro', True),
 ]
 control_results=[]
+fixture=out/'LNZImportedOpaque.lean'
+fixture.write_text('import Mathlib\ntheorem importedTarget : True := True.intro\nopaque importedBridge : True := importedTarget\n')
+q=subprocess.run(['lake','env','lean','-o',str(out/'LNZImportedOpaque.olean'),str(fixture)],cwd=root,capture_output=True,text=True,timeout=90)
+(out/'imported-fixture.log').write_text(q.stdout+q.stderr)
+if q.returncode: raise SystemExit('IMPORTED_FIXTURE_FAILED')
+import os
+os.environ['LEAN_PATH']=str(out)+os.pathsep+os.environ.get('LEAN_PATH','')
+controls.append(('imported-opaque','theorem candidate : True := importedBridge',False))
 for label, body, expected in controls:
  src='import Mathlib\ntheorem target : True := True.intro\n'+body+'\n'+audit_code+'\n#lnz_audit candidate against target\n'
+ if label=='imported-opaque':
+  src=src.replace('import Mathlib\n','import Mathlib\nimport LNZImportedOpaque\n',1).replace('against target','against importedTarget')
  p=out/('control-'+label+'.lean')
  p.write_text(src)
  q=subprocess.run(['lake','env','lean',str(p)],cwd=root,capture_output=True,text=True,timeout=90)
