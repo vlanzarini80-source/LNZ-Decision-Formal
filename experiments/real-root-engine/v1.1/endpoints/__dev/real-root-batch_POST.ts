@@ -1,0 +1,1 @@
+import {solveRootBatch} from '../../helpers/solveRootBatch';export async function handle(request:Request){try{return Response.json(solveRootBatch(await request.text()))}catch(e){return Response.json({error:String(e)},{status:400})}}
