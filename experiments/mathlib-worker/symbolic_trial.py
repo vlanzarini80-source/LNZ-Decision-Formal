@@ -3,13 +3,13 @@ root=pathlib.Path(__file__).parent
 out=root/'symbolic-evidence'
 out.mkdir(exist_ok=True)
 rows=json.loads((root/'symbolic-corpus.json').read_text())
-contexts=['variable {α : Type*} [Mul α]','variable {α : Type*} [Mul α]','variable {M : Type*} [Monoid M]','variable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}']
+contexts=['variable {α : Type*} [Semigroup α]','variable {α : Type*} [Semigroup α]','variable {M : Type*} [Monoid M]','open Function\nvariable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}']
 base=['rfl','simp','omega','ring','norm_num','linarith','aesop','tauto','constructor <;> aesop','intro <;> omega','intro <;> simp','intro <;> ring']
 records=[]
 for i,row in enumerate(rows):
  seen=set(); last=''
  for j in range(8):
-  ranked=base[8:]+base if re.search('unsolved goals|no goals|type mismatch',last,re.I) else base
+  ranked=(['funext x <;> simp [Function.comp_def, mul_assoc]','classical exact?','classical tauto','linarith','nlinarith','constructor <;> aesop']+base) if re.search('unsolved goals|no goals|type mismatch|not definitionally equal|failed',last,re.I) else base
   tactic=next(t for t in ranked if t not in seen);seen.add(tactic)
   decl=re.sub(r'^(lemma|theorem) \w+',f'theorem lnz_trial_{i}',row['declaration'])
   src='import Mathlib\nset_option maxHeartbeats 100000\n'+contexts[i]+'\n'+decl+' := by\n  '+tactic+'\n#print axioms lnz_trial_'+str(i)+'\n'
