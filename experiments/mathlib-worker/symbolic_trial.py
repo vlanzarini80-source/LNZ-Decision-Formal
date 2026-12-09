@@ -3,7 +3,7 @@ root=pathlib.Path(__file__).parent
 out=root/'symbolic-evidence'
 out.mkdir(exist_ok=True)
 rows=json.loads((root/'symbolic-corpus.json').read_text())
-contexts=['variable {α : Type*} [Semigroup α]','variable {α : Type*} [Semigroup α]','variable {M : Type*} [Monoid M]','open Function\nvariable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}', 'variable {a b c : ℚ}']
+contexts=['variable {α : Type*} [Semigroup α]','variable {α : Type*} [Semigroup α]','variable {M : Type*} [Monoid M]','open Function\nvariable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}']
 base=['rfl','simp','omega','ring','norm_num','linarith','aesop','tauto','constructor <;> aesop','intro <;> omega','intro <;> simp','intro <;> ring']
 records=[]
 for i,row in enumerate(rows):
