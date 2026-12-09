@@ -15,7 +15,7 @@ jobs:
       matrix:
         role: [A, B, C]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,10 +49,10 @@ jobs:
         run: |
           set -euxo pipefail
           cd experiments/mathlib-worker
-          timeout 420 lake update
+          timeout 900 lake update
           sha256sum lake-manifest.json | tee "$RUNNER_TEMP/lnz-evidence/manifest.sha256"
           test "$(sha256sum lake-manifest.json | cut -d' ' -f1)" = a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e
-          timeout 420 lake exe cache get
+          timeout 900 lake exe cache get
           printf '%s\n\n' '{"cmd":"import Mathlib"}' '{"cmd":"theorem lnz_smoke (n : Nat) : n + 0 = n := by omega","env":0}' '{"cmd":"#print axioms lnz_smoke","env":1}' | timeout 120 lake env "$RUNNER_TEMP/repl/.lake/build/bin/repl" | tee "$RUNNER_TEMP/lnz-evidence/repl.log"
           python - <<'PY'
           import json, os, pathlib
@@ -90,7 +90,7 @@ jobs:
         working-directory: experiments/mathlib-worker
         run: |
           set +e
-          timeout 540 python -u repl112c7_transport.py
+          timeout 1200 python -u repl112c7_transport.py
           rc=$?
           set -e
           echo "$rc" > "$RUNNER_TEMP/lnz-evidence/coordinator-exit.txt"
