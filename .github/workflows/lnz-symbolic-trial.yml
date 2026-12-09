@@ -1,0 +1,51 @@
+name: LNZ Symbolic Trial
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths:
+      - '.github/workflows/lnz-symbolic-trial.yml'
+      - 'experiments/mathlib-worker/symbolic_trial.py'
+      - 'experiments/mathlib-worker/symbolic-corpus.json'
+permissions:
+  contents: read
+jobs:
+  symbolic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: experiments/mathlib-worker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare Mathlib
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.24.0
+          lean --version
+          lake update
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD
+      - name: Execute symbolic trials
+        run: |
+          set -euo pipefail
+          python3 symbolic_trial.py
+      - name: Preserve hashes and evidence
+        if: always()
+        run: |
+          mkdir -p symbolic-evidence
+          cp symbolic_trial.py symbolic-corpus.json lean-toolchain lakefile.toml symbolic-evidence/
+          if test -f lake-manifest.json; then cp lake-manifest.json symbolic-evidence/; fi
+          cd symbolic-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: symbolic-trial-evidence
+          path: experiments/mathlib-worker/symbolic-evidence/
+          if-no-files-found: error
