@@ -1,0 +1,1 @@
+import {verifyRootCertificate} from '../../helpers/verifyRootCertificate';export async function handle(request:Request){try{const {row,certificate}=await request.json();return Response.json(verifyRootCertificate(row,certificate))}catch(e){return Response.json({error:String(e)},{status:400})}}
