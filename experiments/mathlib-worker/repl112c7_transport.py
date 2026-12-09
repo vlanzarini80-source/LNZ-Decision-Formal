@@ -10,7 +10,7 @@ def kill(proc):
     print("SIGKILL_VERIFIED",proc.pid,proc.returncode,flush=True)
 def start():
     return subprocess.Popen(["lake","env",os.environ["RUNNER_TEMP"]+"/repl/.lake/build/bin/repl"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,start_new_session=True)
-def ask(proc,cmd):
+def ask(proc,cmd,allow_rejection=False):
     proc.stdin.write(canon(cmd)+"\n\n");proc.stdin.flush()
     buf=""
     while True:
@@ -19,6 +19,7 @@ def ask(proc,cmd):
         buf+=line
         try: r=json.loads(buf);break
         except json.JSONDecodeError: pass
+    if allow_rejection:return r
     assert isinstance(r.get("env"),int) and not r.get("sorries")
     assert not any(m["severity"] in ("error","warning") for m in r.get("messages",[])),r
     return r
@@ -215,17 +216,27 @@ try:
         _,prepared=post("symbolic-core",target,{"statement":statement,"budget":8,"generation":3},200)
         assert prepared["statement"]==statement and prepared["statementHash"]==digest(statement)
         assert prepared["certified"] is False
-        candidate=prepared["candidates"][0]
-        assert digest(candidate["cmd"])==candidate["commandHash"]
-        command={"cmd":candidate["cmd"],"env":rr["env"]}
-        journal(target,i+1,command,3)
-        result=ask(proc,command)
-        journal(target,i+1,command,3,result)
+        base_env=rr["env"]
+        seq=i+1
+        attempts=[]
+        for candidate in prepared["candidates"]:
+            renew(3)
+            assert digest(candidate["cmd"])==candidate["commandHash"]
+            command={"cmd":candidate["cmd"],"env":base_env}
+            journal(target,seq,command,3)
+            result=ask(proc,command,allow_rejection=True)
+            journal(target,seq,command,3,result)
+            seq+=1
+            accepted=isinstance(result.get("env"),int) and not result.get("sorries") and not any(m["severity"] in ("error","warning") for m in result.get("messages",[]))
+            attempts.append({"command":command,"response":result,"accepted":accepted})
+            (p/"symbolic-attempts.json").write_text(canon(attempts))
+            if accepted:break
+        else:raise RuntimeError("symbolic candidates exhausted")
         command2={"cmd":"#print axioms lnz_final","env":result["env"]}
-        journal(target,i+2,command2,3)
+        journal(target,seq,command2,3)
         result2=ask(proc,command2)
         audit(result2,"lnz_final")
-        journal(target,i+2,command2,3,result2)
+        journal(target,seq,command2,3,result2)
         _,receipt=post("lnz112c_transfer",target,{"action":"read","generation":3},200)
         for k,row in enumerate(receipt["rows"]):
             assert row["seq"]==k and digest(row["command"])==row["commandHash"] and digest(row["response"])==row["responseHash"]
