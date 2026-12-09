@@ -5,6 +5,7 @@ out.mkdir(exist_ok=True)
 rows=json.loads((root/'symbolic-corpus.json').read_text())
 contexts=['variable {α : Type*} [Semigroup α]','variable {α : Type*} [Semigroup α]','variable {M : Type*} [Monoid M]','open Function\nvariable {n : ℕ}','', '', 'variable {α : Type*}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}', 'variable {R : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R] {a b c : R}']
 base=['rfl','simp','omega','ring','norm_num','linarith','aesop','tauto','constructor <;> aesop','intro <;> omega','intro <;> simp','intro <;> ring']
+audit_code="open Lean in\npartial def lnzDeps (env : Environment) (todo : List Name) (seen : NameSet) : NameSet :=\n  match todo with\n  | [] => seen\n  | n :: rest =>\n    if seen.contains n then lnzDeps env rest seen else\n    let seen := seen.insert n\n    match env.find? n with\n    | none => lnzDeps env rest seen\n    | some ci =>\n      let deps := ci.type.getUsedConstants.toList ++ (ci.value?.map (fun e => e.getUsedConstants.toList)).getD []\n      lnzDeps env (deps ++ rest) seen\nopen Lean Elab Command in\nelab \"#lnz_audit \" root:ident \" against \" target:ident : command => do\n  let env ← getEnv\n  let deps := lnzDeps env [root.getId] {}\n  let hits := deps.toList.filter (fun n => n == target.getId || n.toString.endsWith (\".\" ++ target.getId.toString))\n  if !hits.isEmpty then throwError \"LNZ_TARGET_DEPENDENCY {hits}\"\n  logInfo \"LNZ_TRANSITIVE_CLEAR\"\n"
 records=[]
 for i,row in enumerate(rows):
  seen=set(); last=''
@@ -13,6 +14,8 @@ for i,row in enumerate(rows):
   tactic=next(t for t in ranked if t not in seen);seen.add(tactic)
   decl=re.sub(r'^(lemma|theorem) \w+',f'theorem lnz_trial_{i}',row['declaration'])
   src='import Mathlib\nset_option maxHeartbeats 100000\nset_option pp.proofs true\n'+contexts[i]+'\n'+decl+' := by\n  '+tactic+'\n#print axioms lnz_trial_'+str(i)+'\n#print lnz_trial_'+str(i)+'\n'
+  target=row['declaration'].split()[1]
+  src += audit_code + '\n#lnz_audit lnz_trial_'+str(i)+' against '+target+'\n'
   p=out/f'{i}-{j}.lean';p.write_text(src)
   start=time.monotonic()
   try:
@@ -23,7 +26,7 @@ for i,row in enumerate(rows):
   p.with_suffix('.log').write_text(last)
   audit=re.search(r"depends on axioms: \[([^\]]*)\]",last)
   axioms=[x.strip() for x in audit.group(1).split(',')] if audit else []
-  ok=rc==0 and (bool(audit) or 'does not depend on any axioms' in last) and not re.search(r'warning:|error:|sorryAx',last) and set(axioms)<= {'propext','Classical.choice','Quot.sound'}
+  ok=rc==0 and 'LNZ_TRANSITIVE_CLEAR' in last and (bool(audit) or 'does not depend on any axioms' in last) and not re.search(r'warning:|error:|sorryAx',last) and set(axioms)<= {'propext','Classical.choice','Quot.sound'}
   records.append(dict(index=i,attempt=j,tactic=tactic,exit=rc,seconds=time.monotonic()-start,accepted=ok,axioms=axioms,source_sha256=hashlib.sha256(src.encode()).hexdigest()))
   (out/'results.json').write_text(json.dumps(records,indent=2))
   if ok:break
