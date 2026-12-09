@@ -1,0 +1,632 @@
+[
+  [
+    0,
+    "direct",
+    200,
+    82.59999999997672,
+    1.5252139999975043,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    0,
+    "cache",
+    200,
+    89.19999999995343,
+    17.24682599999869,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    0,
+    "graph",
+    200,
+    34.20000000006985,
+    2.952378999998473,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    1,
+    "cache",
+    200,
+    39.300000000046566,
+    2.2848439999979746,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    1,
+    "graph",
+    200,
+    42.79999999993015,
+    2.9481509999986883,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    1,
+    "direct",
+    200,
+    34.300000000046566,
+    1.2851829999999609,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    2,
+    "graph",
+    200,
+    43.79999999993015,
+    3.8993789999985893,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    2,
+    "direct",
+    200,
+    34.70000000006985,
+    1.5425090000026103,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    2,
+    "cache",
+    200,
+    42.59999999997672,
+    2.23233700000128,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    3,
+    "direct",
+    200,
+    32.90000000002328,
+    1.3117519999977958,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    3,
+    "cache",
+    200,
+    45.59999999997672,
+    2.2473579999968933,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    3,
+    "graph",
+    200,
+    35.800000000046566,
+    2.062882999998692,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    4,
+    "cache",
+    200,
+    37.29999999993015,
+    1.8163130000011734,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    4,
+    "graph",
+    200,
+    38,
+    3.425071999998181,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    4,
+    "direct",
+    200,
+    37,
+    1.8483649999998306,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    5,
+    "graph",
+    200,
+    34.59999999997672,
+    2.051283999997395,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    5,
+    "direct",
+    200,
+    33,
+    2.135771000001114,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    5,
+    "cache",
+    200,
+    32.70000000006985,
+    1.174924999999348,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    6,
+    "direct",
+    200,
+    37.09999999997672,
+    2.6847649999981513,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    6,
+    "cache",
+    200,
+    30.800000000046566,
+    1.1878759999999602,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    6,
+    "graph",
+    200,
+    43.79999999993015,
+    6.6376039999995555,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    7,
+    "cache",
+    200,
+    30.599999999976717,
+    1.2642400000004272,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    7,
+    "graph",
+    200,
+    35.300000000046566,
+    3.0102459999998246,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    7,
+    "direct",
+    200,
+    32.09999999997672,
+    1.4365419999994629,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    8,
+    "graph",
+    200,
+    40.90000000002328,
+    8.237085999997362,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    8,
+    "direct",
+    200,
+    32.09999999997672,
+    1.380421000001661,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    8,
+    "cache",
+    200,
+    33,
+    2.109638999998424,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    9,
+    "direct",
+    200,
+    34.70000000006985,
+    1.946407999999792,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    9,
+    "cache",
+    200,
+    33.29999999993015,
+    1.8310600000004342,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    9,
+    "graph",
+    200,
+    34.10000000009313,
+    2.118330999997852,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    10,
+    "cache",
+    200,
+    74.29999999993015,
+    1.298665999998775,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    10,
+    "graph",
+    200,
+    37.59999999997672,
+    3.7817360000008193,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    10,
+    "direct",
+    200,
+    36.40000000002328,
+    1.8198300000003655,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    11,
+    "graph",
+    200,
+    46,
+    3.1996739999995043,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    11,
+    "direct",
+    200,
+    34.5,
+    1.9009880000012345,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    11,
+    "cache",
+    200,
+    36.20000000006985,
+    1.550770999998349,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    12,
+    "direct",
+    200,
+    36.699999999953434,
+    1.9407949999986158,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    12,
+    "cache",
+    200,
+    103.40000000002328,
+    1.7786479999995208,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    12,
+    "graph",
+    200,
+    35.90000000002328,
+    2.0432400000026973,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    13,
+    "cache",
+    200,
+    32.79999999993015,
+    1.7274019999968004,
+    9,
+    10,
+    [],
+    null
+  ],
+  [
+    13,
+    "graph",
+    200,
+    38.5,
+    2.190967999998975,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    13,
+    "direct",
+    200,
+    34.90000000002328,
+    1.992616999999882,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    14,
+    "graph",
+    200,
+    72.80000000004657,
+    6.153339999997115,
+    6,
+    10,
+    [
+      {
+        "index": 1,
+        "reason": "Error: invalid interval geometry"
+      },
+      {
+        "index": 8,
+        "reason": "Error: invalid interval geometry"
+      }
+    ],
+    null
+  ],
+  [
+    14,
+    "direct",
+    200,
+    33.5,
+    1.8966620000028342,
+    10,
+    10,
+    [],
+    null
+  ],
+  [
+    14,
+    "cache",
+    200,
+    36.59999999997672,
+    1.1679409999997006,
+    9,
+    10,
+    [],
+    null
+  ]
+]
