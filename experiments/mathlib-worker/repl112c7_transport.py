@@ -210,6 +210,27 @@ try:
         assert final["rows"]==committed["rows"]
         (p/"transaction-fault.json").write_text(canon({"before":before,"rollback":after,"committed":committed,"final":final}))
         (p/"final-audit.json").write_text(canon(rr))
+        renew(3)
+        statement=": ∀ n : Nat, n + 0 = n"
+        _,prepared=post("symbolic-core",target,{"statement":statement,"budget":8,"generation":3},200)
+        assert prepared["statement"]==statement and prepared["statementHash"]==digest(statement)
+        assert prepared["certified"] is False
+        candidate=prepared["candidates"][0]
+        assert digest(candidate["cmd"])==candidate["commandHash"]
+        command={"cmd":candidate["cmd"],"env":rr["env"]}
+        journal(target,i+1,command,3)
+        result=ask(proc,command)
+        journal(target,i+1,command,3,result)
+        command2={"cmd":"#print axioms lnz_final","env":result["env"]}
+        journal(target,i+2,command2,3)
+        result2=ask(proc,command2)
+        audit(result2,"lnz_final")
+        journal(target,i+2,command2,3,result2)
+        _,receipt=post("lnz112c_transfer",target,{"action":"read","generation":3},200)
+        for k,row in enumerate(receipt["rows"]):
+            assert row["seq"]==k and digest(row["command"])==row["commandHash"] and digest(row["response"])==row["responseHash"]
+        (p/"symbolic-receipt.json").write_text(canon({"prepared":prepared,"journal":receipt,"audit":result2,"independenceCertified":False}))
+
     print("ROLE_COMPLETED",role,job,socket.gethostname(),flush=True)
 finally:
     if proc.poll() is None:kill(proc)
