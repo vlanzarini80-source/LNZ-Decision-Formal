@@ -1,0 +1,58 @@
+[
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_559",
+    "rankHash": "19caeb1d3cc3a5b142e503fef3e65488956a9e84e57bc5fe650f31048fe83feb",
+    "rank": 17,
+    "blob": "f85fca601d5e2fd19f50c601ddb1b32f8f6ca6da",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_559\n  (x y : ℕ)\n  (h₀ : x % 3 = 2)\n  (h₁ : y % 5 = 4)\n  (h₂ : x % 10 = y % 10) :\n  14 ≤ x := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_234",
+    "rankHash": "1a66c31a20213605036f92d89ae8c2fe00e7989950707f6f4d93981ddb13e074",
+    "rank": 18,
+    "blob": "ec682087ba3554efbaac8fb8ee9b367bebe4688f",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_234\n  (a b : ℕ)\n  (h₀ : 1 ≤ a ∧ a ≤ 9 ∧ b ≤ 9)\n  (h₁ : (10 * a + b)^3 = 912673) :\n  a + b = 16 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_451",
+    "rankHash": "1aeae29e5cf06292048368c0e57f283e8cf71806014019ab5fac0f6da3619803",
+    "rank": 19,
+    "blob": "2bc9b22ab43ad9374127c790befacc0783ad2297",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_451\n  (S : Finset ℕ)\n  (h₀ : ∀ (n : ℕ), n ∈ S ↔ 2010 ≤ n ∧ n ≤ 2019 ∧ ∃ m, ((Nat.divisors m).card = 4 ∧ ∑ p ∈ (Nat.divisors m), p = n)) :\n  ∑ k ∈ S, k = 2016 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_158",
+    "rankHash": "1be5420d01e5fd5557072b8b25f94a22f518ca0618a5aa68f1226c012d672796",
+    "rank": 20,
+    "blob": "d61136fc32018ca09f218b07a2ae07e41b8e2982",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_158\n  (a : ℕ)\n  (h₀ : Even a)\n  (h₁ : ∑ k ∈ Finset.range 8, (2 * k + 1) - ∑ k ∈ Finset.range 5, (a + 2 * k) = (4:ℤ)) :\n  a = 8 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.imo_2019_p1",
+    "rankHash": "1c333fbe13eca3ca1cd320623df20274bee19f0cac54d80a6ad570407865b972",
+    "rank": 21,
+    "blob": "ee52fcf42f16aa35f2704eea035695a70b9262ed",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem imo_2019_p1\n  (f : ℤ → ℤ) :\n  ((∀ a b, f (2 * a) + (2 * f b) = f (f (a + b))) ↔ (∀ z, f z = 0 \\/ ∃ c, ∀ z, f z = 2 * z + c)) := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_12",
+    "rankHash": "1c5f149156855ce1af5f23e4ca2e33df3c391c37974a035a0b8ef48c17c5e30b",
+    "rank": 22,
+    "blob": "c7828df8b854b3c87b653d9ac074c13c4ddc2bed",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_12 :\n  Finset.card (Finset.filter (λ x => 20∣x) (Finset.Icc 15 85)) = 4 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12a_2003_p5",
+    "rankHash": "1c5f5d0f35247e9e28a7403e08a4737b59db2c051581ede5e31631338971f876",
+    "rank": 23,
+    "blob": "f6c7a8f263659f0bcfb309a85ac6345191317979",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2003_p5\n  (A M C : ℕ)\n  (h₀ : A ≤ 9 ∧ M ≤ 9 ∧ C ≤ 9)\n  (h₁ : Nat.ofDigits 10 [0,1,C,M,A] + Nat.ofDigits 10 [2,1,C,M,A] = 123422) :\n  A + M + C = 14 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.imo_1977_p6",
+    "rankHash": "1db1c6404d6ec3bdce856e07f7444b472c837b504355290bb42aff05219beb15",
+    "rank": 24,
+    "blob": "9ca07265b862dd357c1b409a04f013b511fd7445",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem imo_1977_p6\n  (f : ℕ → ℕ)\n  (h₀ : ∀ n, 0 < f n)\n  (h₁ : ∀ n, 0 < n → f (f n) < f (n + 1)) :\n  ∀ n, 0 < n → f n = n := by sorry"
+  }
+]
