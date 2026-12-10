@@ -46,6 +46,11 @@ jobs:
           lake env lean c10/Measure.lean 2>&1 | tee "$RUNNER_TEMP/c10-evidence/measure.log"
           cd c10
           python -m unittest -v test_semantic 2>&1 | tee "$RUNNER_TEMP/c10-evidence/python-tests.log"
+      - name: Replay C9 warning candidates with kernel audits
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -o pipefail
+          /usr/bin/time -v timeout 900 lake env python -u c10/replay.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/replay.log"
       - name: Evidence manifest
         if: always()
         run: |
@@ -60,4 +65,5 @@ jobs:
             experiments/mathlib-worker/c10/*.py
             experiments/mathlib-worker/c10/*.json
             experiments/mathlib-worker/c10/SHA256SUMS
+            experiments/mathlib-worker/c10/replay-evidence
             ${{ runner.temp }}/c10-evidence
