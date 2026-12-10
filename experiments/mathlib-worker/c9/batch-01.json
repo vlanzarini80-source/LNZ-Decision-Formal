@@ -1,0 +1,58 @@
+[
+  {
+    "name": "MiniF2F.Test.mathd_algebra_329",
+    "rankHash": "04f9bad773d1d7dda863d219da10d74a154bc5b4ed024fa457c6588efb36efc9",
+    "rank": 1,
+    "blob": "1a76f8b5c960772072d0c87e70ee438cf96d2641",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_329\n  (x y : ℝ)\n  (h₀ : 3 * y = x)\n  (h₁ : 2 * x + 5 * y = 11) :\n  x + y = 4 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_207",
+    "rankHash": "076ac8b6d1d5943f8d339d215bb16e766b7058d6e984786c6add44d8747ad134",
+    "rank": 2,
+    "blob": "807d6bbc155ac631809f6794eee401d415aa7f73",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_207 :\n  8 * 9^2 + 5 * 9 + 2 = 695 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_541",
+    "rankHash": "07e00624991dfacab3ec67745165226afea8adba3984a482c30ea98bfcea4c02",
+    "rank": 3,
+    "blob": "6807538c8d79b74c790700f46e5db57aad014a73",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_541\n  (m n : ℕ)\n  (h₀ : 1 < m)\n  (h₁ : 1 < n)\n  (h₂ : m * n = 2005) :\n  m + n = 406 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_44",
+    "rankHash": "0937c4b8ad5fc0e72ca10152beea607074e1a14f4884fac43272edb3b9cbf545",
+    "rank": 4,
+    "blob": "73a39e2dc442d3830203231f3ac721ba571711f9",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_44\n  (s t : ℝ)\n  (h₀ : s = 9 - 2 * t)\n  (h₁ : t = 3 * s + 1) :\n  s = 1 ∧ t = 4 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.imo_1959_p1",
+    "rankHash": "0a6e43af06c945961433f93457a1b7252af5b47f176ec19a17bf0ee0a32e71c7",
+    "rank": 5,
+    "blob": "665d6cd853837f7ad4bedaacd5347486306f4830",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem imo_1959_p1\n  (n : ℕ)\n  (h₀ : 0 < n) :\n  Nat.gcd (21*n + 4) (14*n + 3) = 1 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.imo_1965_p2",
+    "rankHash": "0cb8a917f42fdcaebef95218d2083b51964fae843f1674d3ab310403e1a63052",
+    "rank": 6,
+    "blob": "007f87fb7a8908a82ef50c24425ad57d99425131",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem imo_1965_p2\n  (x y z : ℝ)\n  (a : ℕ → ℝ)\n  (h₀ : 0 < a 0 ∧ 0 < a 4 ∧ 0 < a 8)\n  (h₁ : a 1 < 0 ∧ a 2 < 0)\n  (h₂ : a 3 < 0 ∧ a 5 < 0)\n  (h₃ : a 6 < 0 ∧ a 7 < 0)\n  (h₄ : 0 < a 0 + a 1 + a 2)\n  (h₅ : 0 < a 3 + a 4 + a 5)\n  (h₆ : 0 < a 6 + a 7 + a 8)\n  (h₇ : a 0 * x + a 1 * y + a 2 * z = 0)\n  (h₈ : a 3 * x + a 4 * y + a 5 * z = 0)\n  (h₉ : a 6 * x + a 7 * y + a 8 * z = 0) :\n  x = 0 ∧ y = 0 ∧ z = 0 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12b_2021_p1",
+    "rankHash": "0f7e1a770d9fd25350d9e3d51940a3319ac8cd5e6e3d4123dd76d7f5fdf4af0d",
+    "rank": 7,
+    "blob": "cb245e8473141757d7e703c13e5e283afe7795d5",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2021_p1\n  (S : Finset ℤ)\n  (h₀ : ∀ (x : ℤ), x ∈ S ↔ ↑(abs x) < 3 * Real.pi):\n  S.card = 19 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_478",
+    "rankHash": "111dc2e9595dad3a3ba8529b49ad9b1998ef648ee53ffaed761398d11fb98f22",
+    "rank": 8,
+    "blob": "db53fc938a368a9b9b92245fb0c2b10b4ba9f75c",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_478\n  (b h v : ℝ)\n  (h₀ : 0 < b ∧ 0 < h ∧ 0 < v)\n  (h₁ : v = 1 / 3 * (b * h))\n  (h₂ : b = 30)\n  (h₃ : h = 13 / 2) :\n  v = 65 := by sorry"
+  }
+]
