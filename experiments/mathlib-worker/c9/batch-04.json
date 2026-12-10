@@ -1,0 +1,58 @@
+[
+  {
+    "name": "MiniF2F.Test.amc12a_2008_p25",
+    "rankHash": "20515e66ca5e7446a7521d5a1fe53994b2cc434d8dfa95f645f63517d22348b1",
+    "rank": 25,
+    "blob": "4a70727180ee872eacaacf22764349fbaecf4b0e",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2008_p25\n  (a b : ℕ → ℝ)\n  (h₀ : ∀ n, a (n + 1) = Real.sqrt 3 * a n - b n)\n  (h₁ : ∀ n, b (n + 1) = Real.sqrt 3 * b n + a n)\n  (h₂ : a 100 = 2)\n  (h₃ : b 100 = 4) :\n  a 1 + b 1 = 1 / (2^98) := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_34",
+    "rankHash": "20a60bb0ccfc6af55ae679fb2d0f00c794c2fdb084eb80c29064037db0af1030",
+    "rank": 26,
+    "blob": "1391b3411a02c2ed7f90961cc4ac3d77fcb24062",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_34\n  (x: ℕ)\n  (h₀ : x < 100)\n  (h₁ : x*9 % 100 = 1) :\n  x = 89 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_321",
+    "rankHash": "2165b2ce3b5012588e522ce9c83b4986f4d19398497a024565a951a7b50fafea",
+    "rank": 27,
+    "blob": "b8dff2e43abaf3e98262483887bb116218394ac2",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_321\n  (n :  ZMod 1399)\n  (h₁ : n = 160⁻¹) :\n  n = 1058 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12a_2021_p9",
+    "rankHash": "2181a65d714feeb0230186fc6ba32b59219bb8d28df64b2f90d00165c541356c",
+    "rank": 28,
+    "blob": "d40428010653c520e6a3bff09394f2949d3ffade",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12a_2021_p9 :\n  ∏ k ∈ Finset.range 7, (2^(2^k) + 3^(2^k)) = 3^128 - 2^128 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_numbertheory_521",
+    "rankHash": "22b676d5ae630010524789333ffe5d9d7d2c30c3c3dee130434ecf9f81419d41",
+    "rank": 29,
+    "blob": "050bab24e418768d000d796fc02afe846faf3d77",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_numbertheory_521\n  (m n : ℕ)\n  (h₀ : Even m)\n  (h₁ : Even n)\n  (h₂ : m - n = 2)\n  (h₃ : m * n = 288) :\n  m = 18 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_441",
+    "rankHash": "237c01f16a84414fe0993147bddd0441d9f93ab0227a0dfe1d312da6a15d24f4",
+    "rank": 30,
+    "blob": "471d73750fe616da3980a465af99c3d46df124ad",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_441\n  (x : ℝ)\n  (h₀ : x ≠ 0) :\n  12 / (x * x) * (x^4 / (14 * x)) * (35 / (3 * x)) = 10 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_141",
+    "rankHash": "24c47081981d664a7b73cedc4bafa8ce59c0820cf1edb0ee110165a986899f2b",
+    "rank": 31,
+    "blob": "f03e8475b14a8ea2ee4e0092a61af0b7fb83b1bb",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_141\n  (a b : ℝ)\n  (h₁ : (a * b)=180)\n  (h₂ : 2 * (a + b)=54) :\n  (a^2 + b^2) = 369 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_276",
+    "rankHash": "25b6da8865283c0948debcab8e84ce789b4a3ac7382b08880d1aa915d0e7a924",
+    "rank": 32,
+    "blob": "fbe10ad6617a382cdeb66c797478966cba3cd3d7",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_276\n  (a b : ℤ)\n  (h₀ : ∀ x : ℝ, 10 * x^2 - x - 24 = (a * x - 8) * (b * x + 3)) :\n  a * b + b = 12 := by sorry"
+  }
+]
