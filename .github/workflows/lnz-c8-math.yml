@@ -1,0 +1,55 @@
+name: LNZ C8 isolated mathematical evaluation
+on:
+  push:
+    branches: [research/lnz-repl-01]
+    paths: ['.github/workflows/lnz-c8-math.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acquire pinned Lean and REPL
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/lean" "$RUNNER_TEMP/c8-evidence"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst" > "$RUNNER_TEMP/c8-evidence/toolchain.sha256"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/repl.git "$RUNNER_TEMP/repl"
+          test "$(git -C "$RUNNER_TEMP/repl" rev-parse HEAD)" = 8fff8552292860d349b459d6a811e6915671dc0d
+      - name: Build REPL
+        run: |
+          cd "$RUNNER_TEMP/repl"
+          lean --version | tee "$RUNNER_TEMP/c8-evidence/lean-version.txt"
+          timeout 600 lake build
+      - name: Pinned Mathlib and frozen input check
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -euxo pipefail
+          timeout 900 lake update
+          test "$(sha256sum lake-manifest.json | cut -d' ' -f1)" = a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e
+          timeout 900 lake exe cache get
+          cd c8
+          printf '%s\n' '7b82bbe30ec4396d68ddd55d9edc097977aa82d7d131f901a0bc84cf25a551e9  selector.py' '0de37223211b81492a4e225bf75a5f74094346c181cd938abef6d7ab1e0acf65  holdout.json' | sha256sum -c
+      - name: Execute isolated C8 benchmark
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -o pipefail
+          /usr/bin/time -v timeout 1200 lake env python -u c8/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c8-evidence/benchmark.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lnz-c8-math-evidence
+          path: |
+            experiments/mathlib-worker/c8/run-evidence
+            experiments/mathlib-worker/c8/selector.py
+            experiments/mathlib-worker/c8/holdout.json
+            experiments/mathlib-worker/c8/runner.py
+            ${{ runner.temp }}/c8-evidence
