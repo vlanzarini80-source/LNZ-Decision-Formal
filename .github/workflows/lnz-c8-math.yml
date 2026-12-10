@@ -1,4 +1,4 @@
-name: LNZ C8 isolated mathematical evaluation
+name: LNZ isolated mathematical evaluation C9
 on:
   push:
     branches: [research/lnz-repl-01]
@@ -17,9 +17,9 @@ jobs:
       - name: Acquire pinned Lean and REPL
         run: |
           set -euxo pipefail
-          mkdir -p "$RUNNER_TEMP/lean" "$RUNNER_TEMP/c8-evidence"
+          mkdir -p "$RUNNER_TEMP/lean" "$RUNNER_TEMP/c9-evidence"
           curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
-          sha256sum "$RUNNER_TEMP/lean.tar.zst" > "$RUNNER_TEMP/c8-evidence/toolchain.sha256"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst" > "$RUNNER_TEMP/c9-evidence/toolchain.sha256"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/repl.git "$RUNNER_TEMP/repl"
@@ -27,7 +27,7 @@ jobs:
       - name: Build REPL
         run: |
           cd "$RUNNER_TEMP/repl"
-          lean --version | tee "$RUNNER_TEMP/c8-evidence/lean-version.txt"
+          lean --version | tee "$RUNNER_TEMP/c9-evidence/lean-version.txt"
           timeout 600 lake build
       - name: Pinned Mathlib and frozen input check
         working-directory: experiments/mathlib-worker
@@ -36,20 +36,29 @@ jobs:
           timeout 900 lake update
           test "$(sha256sum lake-manifest.json | cut -d' ' -f1)" = a7dffe9121423308f7d5688fad8a22262bd93a228911ca2aa76b9f030723880e
           timeout 900 lake exe cache get
-          cd c8
-          printf '%s\n' '7b82bbe30ec4396d68ddd55d9edc097977aa82d7d131f901a0bc84cf25a551e9  selector.py' '0de37223211b81492a4e225bf75a5f74094346c181cd938abef6d7ab1e0acf65  holdout.json' | sha256sum -c
-      - name: Execute isolated C8 benchmark
+          cd c9
+          printf '%s\n' '7b82bbe30ec4396d68ddd55d9edc097977aa82d7d131f901a0bc84cf25a551e9  selector.py' 'a2ca16ae1bcdc9e05ecb3efa4ac273fb4fe94e44d14b538fe62d50a37c3f8874  policy.py' '00a008a03377c0416a05b9bd4ad4f591c8e3ab6c6e17f4f61740a26b8f204aba  corpus.json' | sha256sum -c
+      - name: Execute isolated C9 benchmark
         working-directory: experiments/mathlib-worker
         run: |
           set -o pipefail
-          /usr/bin/time -v timeout 1200 lake env python -u c8/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c8-evidence/benchmark.log"
+          /usr/bin/time -v timeout 1500 lake env python -u c9/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c9-evidence/benchmark.log"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          cd experiments/mathlib-worker/c9
+          find . -type f ! -path '*/__pycache__/*' ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lnz-c8-math-evidence
+          name: lnz-c9-math-evidence
           path: |
-            experiments/mathlib-worker/c8/run-evidence
-            experiments/mathlib-worker/c8/selector.py
-            experiments/mathlib-worker/c8/holdout.json
-            experiments/mathlib-worker/c8/runner.py
-            ${{ runner.temp }}/c8-evidence
+            experiments/mathlib-worker/c9/run-evidence
+            experiments/mathlib-worker/c9/selector.py
+            experiments/mathlib-worker/c9/corpus.json
+            experiments/mathlib-worker/c9/policy.py
+            experiments/mathlib-worker/c9/runner.py
+            experiments/mathlib-worker/c9/SHA256SUMS
+            experiments/mathlib-worker/c9/sampling.json
+            experiments/mathlib-worker/c9/batch-*.json
+            ${{ runner.temp }}/c9-evidence
