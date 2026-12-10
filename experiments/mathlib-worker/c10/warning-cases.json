@@ -1,0 +1,276 @@
+{
+  "run": 48646768390,
+  "artifactSHA256": "dbe5318c2440d5310065c4589bea22bb631cf202d16ccf4201614c416d53826a",
+  "columns": [
+    "problem",
+    "mode",
+    "journalSequence",
+    "tactic"
+  ],
+  "entries": [
+    [
+      0,
+      "F4_NO_DIAG",
+      14,
+      "intros; nlinarith"
+    ],
+    [
+      1,
+      "F3",
+      21,
+      "intros; ring"
+    ],
+    [
+      1,
+      "F4",
+      25,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      1,
+      "F4",
+      26,
+      "intros; ring"
+    ],
+    [
+      1,
+      "F4",
+      27,
+      "intros; nlinarith"
+    ],
+    [
+      1,
+      "F4_NO_DIAG",
+      28,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      1,
+      "F4_NO_DIAG",
+      29,
+      "intros; ring"
+    ],
+    [
+      1,
+      "F4_NO_DIAG",
+      30,
+      "intros; nlinarith"
+    ],
+    [
+      1,
+      "FIXED_POOL",
+      31,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      1,
+      "FIXED_POOL",
+      32,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      1,
+      "F3_PLUS_POOL",
+      36,
+      "intros; ring"
+    ],
+    [
+      1,
+      "F3_PLUS_POOL",
+      37,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      1,
+      "F3_PLUS_POOL",
+      38,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      3,
+      "F4_NO_DIAG",
+      60,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      3,
+      "FIXED_POOL",
+      64,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      3,
+      "F3_PLUS_POOL",
+      68,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      3,
+      "F4",
+      75,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      7,
+      "F4",
+      60,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      7,
+      "F4_NO_DIAG",
+      62,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      7,
+      "FIXED_POOL",
+      64,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      7,
+      "F3_PLUS_POOL",
+      68,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      9,
+      "F4_NO_DIAG",
+      20,
+      "intros; ring"
+    ],
+    [
+      9,
+      "F4_NO_DIAG",
+      21,
+      "intros; nlinarith"
+    ],
+    [
+      9,
+      "F3_PLUS_POOL",
+      25,
+      "intros; ring"
+    ],
+    [
+      9,
+      "F3",
+      31,
+      "intros; ring"
+    ],
+    [
+      9,
+      "F4",
+      35,
+      "intros; ring"
+    ],
+    [
+      9,
+      "F4",
+      36,
+      "intros; nlinarith"
+    ],
+    [
+      16,
+      "F3_PLUS_POOL",
+      4,
+      "intros; omega"
+    ],
+    [
+      16,
+      "F3",
+      12,
+      "intros; omega"
+    ],
+    [
+      16,
+      "F4",
+      16,
+      "intros; omega"
+    ],
+    [
+      16,
+      "F4_NO_DIAG",
+      19,
+      "intros; omega"
+    ],
+    [
+      21,
+      "FIXED_POOL",
+      23,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      21,
+      "F3_PLUS_POOL",
+      29,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      25,
+      "F3",
+      19,
+      "intros; omega"
+    ],
+    [
+      25,
+      "F4",
+      23,
+      "intros; omega"
+    ],
+    [
+      25,
+      "F4_NO_DIAG",
+      26,
+      "intros; omega"
+    ],
+    [
+      25,
+      "F3_PLUS_POOL",
+      31,
+      "intros; omega"
+    ],
+    [
+      27,
+      "F4_NO_DIAG",
+      58,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      27,
+      "FIXED_POOL",
+      60,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      27,
+      "FIXED_POOL",
+      61,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      27,
+      "F3_PLUS_POOL",
+      66,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      27,
+      "F3_PLUS_POOL",
+      67,
+      "intros; constructor <;> first | omega | linarith | ring | simp_all | assumption"
+    ],
+    [
+      27,
+      "F4",
+      77,
+      "intros; simp_all <;> first | omega | linarith | ring | positivity | assumption"
+    ],
+    [
+      30,
+      "F4_NO_DIAG",
+      48,
+      "intros; nlinarith"
+    ]
+  ]
+}
