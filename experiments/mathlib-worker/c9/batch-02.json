@@ -1,0 +1,58 @@
+[
+  {
+    "name": "MiniF2F.Test.imo_1985_p6",
+    "rankHash": "129d4d174c6521c542231f7063d3bfdfe6480a7fb4dfb26f90e43580ff209131",
+    "rank": 9,
+    "blob": "5bee6cfe12c172db5132506d903ae4cde880962a",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem imo_1985_p6\n  (f : ℕ → NNReal → ℝ)\n  (h₀ : ∀ x, f 1 x = x)\n  (h₁ : ∀ x n, f (n + 1) x = f n x * (f n x + 1 / n)) :\n  ∃! a, ∀ n, 0 < n → 0 < f n a ∧ f n a < f (n + 1) a ∧ f (n + 1) a < 1 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_176",
+    "rankHash": "12c109eec72ba382fc6c1b487fd42ffd286abca6bd6a09674a45c58d157159f4",
+    "rank": 10,
+    "blob": "eb969d06fb7472451788fd8e3c53dbf9bca2b0d1",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_176\n  (x : ℝ) :\n  (x + 1)^2 * x = x^3 + 2 * x^2 + x := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12b_2021_p4",
+    "rankHash": "14066876eae63de02f89fc2a64ce558ba4da3559ca1656bc922b39dbd2b4a35d",
+    "rank": 11,
+    "blob": "d24c6ab27f4392e054568e7e2ef6e2be4301732d",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2021_p4\n  (m a : ℕ)\n  (h₀ : 0 < m ∧ 0 < a)\n  (h₁ : ↑m / ↑a = (3:ℝ) / 4) :\n  (84 * ↑m + 70 * ↑a) / (↑m + ↑a) = (76:ℝ) := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12_2000_p12",
+    "rankHash": "14cfad892ae288949df6cd6ff1574991838014d21dee2fac1057c637090e23a6",
+    "rank": 12,
+    "blob": "c429bb97410503473c148e4c1a7d7494f1e4c346",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12_2000_p12\n  (a m c : ℕ)\n  (h₀ : a + m + c = 12) :\n  a*m*c + a*m + m*c + a*c ≤ 112 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_196",
+    "rankHash": "160f2b5f0647d1abdc34d52ab75f0d4dcbea8a841c6d628f23597c40f6e030d3",
+    "rank": 13,
+    "blob": "0058204fdd55ff95d1647226fd53b94675d97a7e",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_196\n  (S : Finset ℝ)\n  (h₀ : ∀ (x : ℝ), x ∈ S ↔ abs (2 - x) = 3) :\n  ∑ k ∈ S, k = 4 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.mathd_algebra_170",
+    "rankHash": "172a918d99dd33ed18e3b938ae1f5cc77f9b99c4f2f72628ec926617eeaede44",
+    "rank": 14,
+    "blob": "ae2f35d6e16ec65713c58178d00dbcaa5ecbd383",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem mathd_algebra_170\n  (S : Finset ℤ)\n  (h₀ : ∀ (n : ℤ), n ∈ S ↔ abs (n - 2) ≤ 5 + 6 / 10) :\n  S.card = 11 := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.amc12b_2020_p13",
+    "rankHash": "17944d3283113ce0fa0c744b9c502cdbaf54f0bd12f9b719e68d9c2b4c3ad9df",
+    "rank": 15,
+    "blob": "bd2899f3754a5cfd0c7f7c0e3a0aabf74668abca",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem amc12b_2020_p13 :\n  Real.sqrt (Real.log 6 / Real.log 2 + Real.log 6 / Real.log 3) = Real.sqrt (Real.log 3 / Real.log 2) + Real.sqrt (Real.log 2 / Real.log 3) := by sorry"
+  },
+  {
+    "name": "MiniF2F.Test.numbertheory_4x3m7y3neq2003",
+    "rankHash": "19706296687ab61370765a9bcc6f810925dbb4d9fad691588de1df58a734b804",
+    "rank": 16,
+    "blob": "7df1164def28e883a888d6cbff35513a2198729a",
+    "source": "import Mathlib\n\nset_option maxHeartbeats 0\n\nopen BigOperators Real Nat Topology Rat\n\ntheorem numbertheory_4x3m7y3neq2003\n  (x y : ℤ) :\n  4 * x^3 - 7 * y^3 ≠ 2003 := by sorry"
+  }
+]
