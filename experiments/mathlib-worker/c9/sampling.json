@@ -1,0 +1,984 @@
+{
+  "revision": "5746b7d6c47855ce1294bed87329618ff7f1bc31",
+  "indexBlob": "b41fa68beb1279e30fae99efc494a2cddfb2820f",
+  "ranking": "sha256 UTF8 full module name",
+  "index": "import MiniF2F.Test.aime_1983_p1\nimport MiniF2F.Test.aime_1983_p2\nimport MiniF2F.Test.aime_1983_p3\nimport MiniF2F.Test.aime_1984_p1\nimport MiniF2F.Test.aime_1984_p7\nimport MiniF2F.Test.aime_1987_p5\nimport MiniF2F.Test.aime_1988_p8\nimport MiniF2F.Test.aime_1989_p8\nimport MiniF2F.Test.aime_1990_p15\nimport MiniF2F.Test.aime_1990_p4\nimport MiniF2F.Test.aime_1991_p9\nimport MiniF2F.Test.aime_1994_p3\nimport MiniF2F.Test.aime_1995_p7\nimport MiniF2F.Test.aime_1997_p9\nimport MiniF2F.Test.aime_1999_p11\nimport MiniF2F.Test.algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7\nimport MiniF2F.Test.algebra_9onxpypzleqsum2onxpy\nimport MiniF2F.Test.algebra_abpbcpcageq3_sumaonsqrtapbgeq3onsqrt2\nimport MiniF2F.Test.algebra_absapbon1pabsapbleqsumabsaon1pabsa\nimport MiniF2F.Test.algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1\nimport MiniF2F.Test.algebra_amgm_sum1toneqn_prod1tonleq1\nimport MiniF2F.Test.algebra_amgm_sumasqdivbgeqsuma\nimport MiniF2F.Test.algebra_apbmpcneq0_aeq0anbeq0anceq0\nimport MiniF2F.Test.algebra_apbon2pownleqapownpbpowon2\nimport MiniF2F.Test.algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3\nimport MiniF2F.Test.algebra_bleqa_apbon2msqrtableqambsqon8b\nimport MiniF2F.Test.algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778\nimport MiniF2F.Test.algebra_ineq_nto1onlt2m1on\nimport MiniF2F.Test.algebra_others_exirrpowirrrat\nimport MiniF2F.Test.algebra_sqineq_at2malt1\nimport MiniF2F.Test.algebra_sqineq_unitcircatbpabsamblt1\nimport MiniF2F.Test.algebra_sqineq_unitcircatbpamblt1\nimport MiniF2F.Test.algebra_sum1onsqrt2to1onsqrt10000lt198\nimport MiniF2F.Test.amc12_2000_p1\nimport MiniF2F.Test.amc12_2000_p12\nimport MiniF2F.Test.amc12_2000_p20\nimport MiniF2F.Test.amc12_2000_p6\nimport MiniF2F.Test.amc12_2001_p21\nimport MiniF2F.Test.amc12_2001_p5\nimport MiniF2F.Test.amc12a_2002_p13\nimport MiniF2F.Test.amc12a_2002_p6\nimport MiniF2F.Test.amc12a_2003_p23\nimport MiniF2F.Test.amc12a_2003_p5\nimport MiniF2F.Test.amc12a_2008_p25\nimport MiniF2F.Test.amc12a_2009_p6\nimport MiniF2F.Test.amc12a_2009_p7\nimport MiniF2F.Test.amc12a_2013_p4\nimport MiniF2F.Test.amc12a_2019_p12\nimport MiniF2F.Test.amc12a_2020_p10\nimport MiniF2F.Test.amc12a_2020_p15\nimport MiniF2F.Test.amc12a_2020_p25\nimport MiniF2F.Test.amc12a_2020_p4\nimport MiniF2F.Test.amc12a_2020_p7\nimport MiniF2F.Test.amc12a_2020_p9\nimport MiniF2F.Test.amc12a_2021_p12\nimport MiniF2F.Test.amc12a_2021_p14\nimport MiniF2F.Test.amc12a_2021_p18\nimport MiniF2F.Test.amc12a_2021_p19\nimport MiniF2F.Test.amc12a_2021_p22\nimport MiniF2F.Test.amc12a_2021_p25\nimport MiniF2F.Test.amc12a_2021_p3\nimport MiniF2F.Test.amc12a_2021_p8\nimport MiniF2F.Test.amc12a_2021_p9\nimport MiniF2F.Test.amc12b_2002_p19\nimport MiniF2F.Test.amc12b_2002_p2\nimport MiniF2F.Test.amc12b_2002_p4\nimport MiniF2F.Test.amc12b_2002_p7\nimport MiniF2F.Test.amc12b_2020_p13\nimport MiniF2F.Test.amc12b_2020_p2\nimport MiniF2F.Test.amc12b_2020_p21\nimport MiniF2F.Test.amc12b_2020_p22\nimport MiniF2F.Test.amc12b_2020_p6\nimport MiniF2F.Test.amc12b_2021_p1\nimport MiniF2F.Test.amc12b_2021_p13\nimport MiniF2F.Test.amc12b_2021_p18\nimport MiniF2F.Test.amc12b_2021_p3\nimport MiniF2F.Test.amc12b_2021_p4\nimport MiniF2F.Test.amc12b_2021_p9\nimport MiniF2F.Test.imo_1959_p1\nimport MiniF2F.Test.imo_1960_p2\nimport MiniF2F.Test.imo_1962_p2\nimport MiniF2F.Test.imo_1963_p5\nimport MiniF2F.Test.imo_1964_p2\nimport MiniF2F.Test.imo_1965_p2\nimport MiniF2F.Test.imo_1968_p5_1\nimport MiniF2F.Test.imo_1969_p2\nimport MiniF2F.Test.imo_1974_p3\nimport MiniF2F.Test.imo_1977_p6\nimport MiniF2F.Test.imo_1981_p6\nimport MiniF2F.Test.imo_1982_p1\nimport MiniF2F.Test.imo_1983_p6\nimport MiniF2F.Test.imo_1984_p6\nimport MiniF2F.Test.imo_1985_p6\nimport MiniF2F.Test.imo_1992_p1\nimport MiniF2F.Test.imo_1997_p5\nimport MiniF2F.Test.imo_2001_p6\nimport MiniF2F.Test.imo_2019_p1\nimport MiniF2F.Test.imosl_2007_algebra_p6\nimport MiniF2F.Test.induction_11div10tonmn1ton\nimport MiniF2F.Test.induction_12dvd4expnp1p20\nimport MiniF2F.Test.induction_1pxpownlt1pnx\nimport MiniF2F.Test.induction_nfactltnexpnm1ngt3\nimport MiniF2F.Test.induction_pord1p1on2powklt5on2\nimport MiniF2F.Test.induction_pprime_pdvdapowpma\nimport MiniF2F.Test.induction_prod1p1onk3le3m1onn\nimport MiniF2F.Test.induction_sumkexp3eqsumksq\nimport MiniF2F.Test.mathd_algebra_107\nimport MiniF2F.Test.mathd_algebra_113\nimport MiniF2F.Test.mathd_algebra_114\nimport MiniF2F.Test.mathd_algebra_125\nimport MiniF2F.Test.mathd_algebra_129\nimport MiniF2F.Test.mathd_algebra_137\nimport MiniF2F.Test.mathd_algebra_139\nimport MiniF2F.Test.mathd_algebra_141\nimport MiniF2F.Test.mathd_algebra_142\nimport MiniF2F.Test.mathd_algebra_143\nimport MiniF2F.Test.mathd_algebra_148\nimport MiniF2F.Test.mathd_algebra_153\nimport MiniF2F.Test.mathd_algebra_156\nimport MiniF2F.Test.mathd_algebra_158\nimport MiniF2F.Test.mathd_algebra_160\nimport MiniF2F.Test.mathd_algebra_17\nimport MiniF2F.Test.mathd_algebra_170\nimport MiniF2F.Test.mathd_algebra_171\nimport MiniF2F.Test.mathd_algebra_176\nimport MiniF2F.Test.mathd_algebra_184\nimport MiniF2F.Test.mathd_algebra_188\nimport MiniF2F.Test.mathd_algebra_196\nimport MiniF2F.Test.mathd_algebra_208\nimport MiniF2F.Test.mathd_algebra_209\nimport MiniF2F.Test.mathd_algebra_215\nimport MiniF2F.Test.mathd_algebra_24\nimport MiniF2F.Test.mathd_algebra_246\nimport MiniF2F.Test.mathd_algebra_263\nimport MiniF2F.Test.mathd_algebra_270\nimport MiniF2F.Test.mathd_algebra_275\nimport MiniF2F.Test.mathd_algebra_276\nimport MiniF2F.Test.mathd_algebra_288\nimport MiniF2F.Test.mathd_algebra_289\nimport MiniF2F.Test.mathd_algebra_293\nimport MiniF2F.Test.mathd_algebra_296\nimport MiniF2F.Test.mathd_algebra_302\nimport MiniF2F.Test.mathd_algebra_304\nimport MiniF2F.Test.mathd_algebra_313\nimport MiniF2F.Test.mathd_algebra_314\nimport MiniF2F.Test.mathd_algebra_320\nimport MiniF2F.Test.mathd_algebra_329\nimport MiniF2F.Test.mathd_algebra_33\nimport MiniF2F.Test.mathd_algebra_332\nimport MiniF2F.Test.mathd_algebra_338\nimport MiniF2F.Test.mathd_algebra_342\nimport MiniF2F.Test.mathd_algebra_346\nimport MiniF2F.Test.mathd_algebra_354\nimport MiniF2F.Test.mathd_algebra_359\nimport MiniF2F.Test.mathd_algebra_362\nimport MiniF2F.Test.mathd_algebra_388\nimport MiniF2F.Test.mathd_algebra_392\nimport MiniF2F.Test.mathd_algebra_398\nimport MiniF2F.Test.mathd_algebra_400\nimport MiniF2F.Test.mathd_algebra_412\nimport MiniF2F.Test.mathd_algebra_419\nimport MiniF2F.Test.mathd_algebra_427\nimport MiniF2F.Test.mathd_algebra_432\nimport MiniF2F.Test.mathd_algebra_44\nimport MiniF2F.Test.mathd_algebra_440\nimport MiniF2F.Test.mathd_algebra_441\nimport MiniF2F.Test.mathd_algebra_452\nimport MiniF2F.Test.mathd_algebra_459\nimport MiniF2F.Test.mathd_algebra_478\nimport MiniF2F.Test.mathd_algebra_484\nimport MiniF2F.Test.mathd_algebra_487\nimport MiniF2F.Test.mathd_algebra_513\nimport MiniF2F.Test.mathd_algebra_598\nimport MiniF2F.Test.mathd_algebra_756\nimport MiniF2F.Test.mathd_algebra_76\nimport MiniF2F.Test.mathd_algebra_80\nimport MiniF2F.Test.mathd_numbertheory_100\nimport MiniF2F.Test.mathd_numbertheory_1124\nimport MiniF2F.Test.mathd_numbertheory_12\nimport MiniF2F.Test.mathd_numbertheory_127\nimport MiniF2F.Test.mathd_numbertheory_135\nimport MiniF2F.Test.mathd_numbertheory_150\nimport MiniF2F.Test.mathd_numbertheory_175\nimport MiniF2F.Test.mathd_numbertheory_185\nimport MiniF2F.Test.mathd_numbertheory_207\nimport MiniF2F.Test.mathd_numbertheory_212\nimport MiniF2F.Test.mathd_numbertheory_222\nimport MiniF2F.Test.mathd_numbertheory_227\nimport MiniF2F.Test.mathd_numbertheory_229\nimport MiniF2F.Test.mathd_numbertheory_233\nimport MiniF2F.Test.mathd_numbertheory_234\nimport MiniF2F.Test.mathd_numbertheory_235\nimport MiniF2F.Test.mathd_numbertheory_237\nimport MiniF2F.Test.mathd_numbertheory_239\nimport MiniF2F.Test.mathd_numbertheory_247\nimport MiniF2F.Test.mathd_numbertheory_254\nimport MiniF2F.Test.mathd_numbertheory_277\nimport MiniF2F.Test.mathd_numbertheory_293\nimport MiniF2F.Test.mathd_numbertheory_296\nimport MiniF2F.Test.mathd_numbertheory_299\nimport MiniF2F.Test.mathd_numbertheory_3\nimport MiniF2F.Test.mathd_numbertheory_314\nimport MiniF2F.Test.mathd_numbertheory_320\nimport MiniF2F.Test.mathd_numbertheory_321\nimport MiniF2F.Test.mathd_numbertheory_328\nimport MiniF2F.Test.mathd_numbertheory_34\nimport MiniF2F.Test.mathd_numbertheory_341\nimport MiniF2F.Test.mathd_numbertheory_342\nimport MiniF2F.Test.mathd_numbertheory_343\nimport MiniF2F.Test.mathd_numbertheory_345\nimport MiniF2F.Test.mathd_numbertheory_353\nimport MiniF2F.Test.mathd_numbertheory_427\nimport MiniF2F.Test.mathd_numbertheory_430\nimport MiniF2F.Test.mathd_numbertheory_435\nimport MiniF2F.Test.mathd_numbertheory_447\nimport MiniF2F.Test.mathd_numbertheory_451\nimport MiniF2F.Test.mathd_numbertheory_457\nimport MiniF2F.Test.mathd_numbertheory_483\nimport MiniF2F.Test.mathd_numbertheory_495\nimport MiniF2F.Test.mathd_numbertheory_5\nimport MiniF2F.Test.mathd_numbertheory_517\nimport MiniF2F.Test.mathd_numbertheory_521\nimport MiniF2F.Test.mathd_numbertheory_541\nimport MiniF2F.Test.mathd_numbertheory_551\nimport MiniF2F.Test.mathd_numbertheory_552\nimport MiniF2F.Test.mathd_numbertheory_559\nimport MiniF2F.Test.mathd_numbertheory_582\nimport MiniF2F.Test.mathd_numbertheory_618\nimport MiniF2F.Test.mathd_numbertheory_66\nimport MiniF2F.Test.mathd_numbertheory_711\nimport MiniF2F.Test.mathd_numbertheory_728\nimport MiniF2F.Test.mathd_numbertheory_764\nimport MiniF2F.Test.mathd_numbertheory_765\nimport MiniF2F.Test.mathd_numbertheory_769\nimport MiniF2F.Test.mathd_numbertheory_85\nimport MiniF2F.Test.mathd_numbertheory_99\nimport MiniF2F.Test.numbertheory_2pownm1prime_nprime\nimport MiniF2F.Test.numbertheory_3pow2pownm1mod2pownp3eq2pownp2\nimport MiniF2F.Test.numbertheory_4x3m7y3neq2003\nimport MiniF2F.Test.numbertheory_aoddbdiv4asqpbsqmod8eq1\nimport MiniF2F.Test.numbertheory_exk2powkeqapb2mulbpa2_aeq1\nimport MiniF2F.Test.numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown\nimport MiniF2F.Test.numbertheory_notEquiv2i2jasqbsqdiv8\nimport MiniF2F.Test.numbertheory_x5neqy2p4\n",
+  "ranked": [
+    {
+      "name": "MiniF2F.Test.mathd_algebra_329",
+      "rankHash": "04f9bad773d1d7dda863d219da10d74a154bc5b4ed024fa457c6588efb36efc9"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_207",
+      "rankHash": "076ac8b6d1d5943f8d339d215bb16e766b7058d6e984786c6add44d8747ad134"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_541",
+      "rankHash": "07e00624991dfacab3ec67745165226afea8adba3984a482c30ea98bfcea4c02"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_44",
+      "rankHash": "0937c4b8ad5fc0e72ca10152beea607074e1a14f4884fac43272edb3b9cbf545"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1959_p1",
+      "rankHash": "0a6e43af06c945961433f93457a1b7252af5b47f176ec19a17bf0ee0a32e71c7"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1965_p2",
+      "rankHash": "0cb8a917f42fdcaebef95218d2083b51964fae843f1674d3ab310403e1a63052"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p1",
+      "rankHash": "0f7e1a770d9fd25350d9e3d51940a3319ac8cd5e6e3d4123dd76d7f5fdf4af0d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_478",
+      "rankHash": "111dc2e9595dad3a3ba8529b49ad9b1998ef648ee53ffaed761398d11fb98f22"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1985_p6",
+      "rankHash": "129d4d174c6521c542231f7063d3bfdfe6480a7fb4dfb26f90e43580ff209131"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_176",
+      "rankHash": "12c109eec72ba382fc6c1b487fd42ffd286abca6bd6a09674a45c58d157159f4"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p4",
+      "rankHash": "14066876eae63de02f89fc2a64ce558ba4da3559ca1656bc922b39dbd2b4a35d"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2000_p12",
+      "rankHash": "14cfad892ae288949df6cd6ff1574991838014d21dee2fac1057c637090e23a6"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_196",
+      "rankHash": "160f2b5f0647d1abdc34d52ab75f0d4dcbea8a841c6d628f23597c40f6e030d3"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_170",
+      "rankHash": "172a918d99dd33ed18e3b938ae1f5cc77f9b99c4f2f72628ec926617eeaede44"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2020_p13",
+      "rankHash": "17944d3283113ce0fa0c744b9c502cdbaf54f0bd12f9b719e68d9c2b4c3ad9df"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_4x3m7y3neq2003",
+      "rankHash": "19706296687ab61370765a9bcc6f810925dbb4d9fad691588de1df58a734b804"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_559",
+      "rankHash": "19caeb1d3cc3a5b142e503fef3e65488956a9e84e57bc5fe650f31048fe83feb"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_234",
+      "rankHash": "1a66c31a20213605036f92d89ae8c2fe00e7989950707f6f4d93981ddb13e074"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_451",
+      "rankHash": "1aeae29e5cf06292048368c0e57f283e8cf71806014019ab5fac0f6da3619803"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_158",
+      "rankHash": "1be5420d01e5fd5557072b8b25f94a22f518ca0618a5aa68f1226c012d672796"
+    },
+    {
+      "name": "MiniF2F.Test.imo_2019_p1",
+      "rankHash": "1c333fbe13eca3ca1cd320623df20274bee19f0cac54d80a6ad570407865b972"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_12",
+      "rankHash": "1c5f149156855ce1af5f23e4ca2e33df3c391c37974a035a0b8ef48c17c5e30b"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2003_p5",
+      "rankHash": "1c5f5d0f35247e9e28a7403e08a4737b59db2c051581ede5e31631338971f876"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1977_p6",
+      "rankHash": "1db1c6404d6ec3bdce856e07f7444b472c837b504355290bb42aff05219beb15"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2008_p25",
+      "rankHash": "20515e66ca5e7446a7521d5a1fe53994b2cc434d8dfa95f645f63517d22348b1"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_34",
+      "rankHash": "20a60bb0ccfc6af55ae679fb2d0f00c794c2fdb084eb80c29064037db0af1030"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_321",
+      "rankHash": "2165b2ce3b5012588e522ce9c83b4986f4d19398497a024565a951a7b50fafea"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p9",
+      "rankHash": "2181a65d714feeb0230186fc6ba32b59219bb8d28df64b2f90d00165c541356c"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_521",
+      "rankHash": "22b676d5ae630010524789333ffe5d9d7d2c30c3c3dee130434ecf9f81419d41"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_441",
+      "rankHash": "237c01f16a84414fe0993147bddd0441d9f93ab0227a0dfe1d312da6a15d24f4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_141",
+      "rankHash": "24c47081981d664a7b73cedc4bafa8ce59c0820cf1edb0ee110165a986899f2b"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_276",
+      "rankHash": "25b6da8865283c0948debcab8e84ce789b4a3ac7382b08880d1aa915d0e7a924"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_227",
+      "rankHash": "25c63cfd8d567a2e9ab1e7af7908dfe2785cad133d74b4a2ba6f582c8547d45d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_153",
+      "rankHash": "25d543eb2ccb857fcc9cf8f49034f217012a6519134b6c5141740d2dea47d67f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_277",
+      "rankHash": "267ec54ff50d3d05b411d81c33ce54c73c39a34bad734eeeb07a3dbbabbf92d5"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_293",
+      "rankHash": "26bf6ab556f838a9e75e935957fec79f6126eadab6926e91cee822dbeef1f761"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_sum1onsqrt2to1onsqrt10000lt198",
+      "rankHash": "27184ba5c6ff8ca512daf1ff9b370d01d6d68d8b5f2dca26696a4701eb3d8957"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_exk2powkeqapb2mulbpa2_aeq1",
+      "rankHash": "2b513f903951c437dbe769135fca0f288a09b0baf79aeed45b8f1ddb967df3b4"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1992_p1",
+      "rankHash": "2be7396f891595e2738f2a0426e90868b73a0074bf0674f870a2c131c7b2f918"
+    },
+    {
+      "name": "MiniF2F.Test.induction_pprime_pdvdapowpma",
+      "rankHash": "2c30345907aa09ddc55cc55df0410ecafe80112e8e6f4dc749b3878ae6beb81a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_459",
+      "rankHash": "2d4dbe7d05faf93e2495c35212c7a318bd40675d0f9683269775747b3bc2e538"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_353",
+      "rankHash": "2d71cb387c004f9afa3e6c8d884ff63821ef0af8f5c8464bb0c4f6525358e04c"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2002_p19",
+      "rankHash": "2f181c178fa35ade699fb3e77e2fad758a7d17b676f338e5ab457322d23fc9d4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_139",
+      "rankHash": "2f3ab964ac70bae29cf796f8e55d80f5bc3a312ce5147910d2ae7027ea69ab8d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_484",
+      "rankHash": "304381fd45395dca40a1c114a72cca97358980f08c7cae7c33771839fdfeb1f9"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_bleqa_apbon2msqrtableqambsqon8b",
+      "rankHash": "3047e97c32960b87f48deb354c9807425b7b935483cf7d14f90bf453d7e9669d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_582",
+      "rankHash": "305050af44a8012ff2a0796ddc31390e470c0c9ce84af1d224a65eeb7f96d57e"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1963_p5",
+      "rankHash": "327bbd11c37688fb45e74354d569a4506f43c6ad5d5735168640aedaaae1b02a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_127",
+      "rankHash": "3427ee0a6f0a760aa74a244c59fc06c2c4c241fd9f5f06f2557d412b380a7095"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_440",
+      "rankHash": "359d3217efab5ba992c3f303ec6798017895643f26dcce65ed033898fcee47da"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p25",
+      "rankHash": "3625e55d945c982a0197bd4dc6702a773fc5ff6c0a285de9293eaba7a2f718f0"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778",
+      "rankHash": "37a8014c665c1ee3a7128231415c636ad26cc47e304a839eebca51c8fc4feae9"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1982_p1",
+      "rankHash": "3982d23b3c5d3418002269aef6b582aa57c0722f813908eaafea4af9815b8ff5"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1991_p9",
+      "rankHash": "3b1133568eab39ccac1cec3d484424aea02d04b05501bd9b40ac9ee009f37392"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p25",
+      "rankHash": "3b4eedd6652700e718aaf365e2b709192459e393cd6b57b05abc6cc02dff4f47"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7",
+      "rankHash": "3c99ef5e25de5e63d4e0c93e3e9002809aef0a15e2a333f114837ac936e6bc9a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_354",
+      "rankHash": "3d150bd12080a61097b2055d1f2ee7ab2193eb9d4040e3009f5b6a2fe2a3d431"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1997_p5",
+      "rankHash": "3d8380b762f6b4d1261e9e7e92b65de94b0fa0d9e4da4b3d60203fffe5d5e82f"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_3pow2pownm1mod2pownp3eq2pownp2",
+      "rankHash": "3e4db354000aa5cf1e22056f3a0d8b94c821158d181e0015bd55e60ae9c2f57a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_293",
+      "rankHash": "3f305fe8bf07e081b4676950c8dc49c94b45f491e60514c14b7d7355e262103b"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1962_p2",
+      "rankHash": "3ff02a18995d83ca511bf30b087c3908e1662effa52d185489e4509614afc579"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_212",
+      "rankHash": "417426356e3c00903c36a43901220a9bd17ef3395db2e8923e7cfd3059cc6d4e"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1984_p6",
+      "rankHash": "44e5b28261af0ce04d623dfe9c786965e671a46dc74b18a17e8b9cb795386d2c"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_215",
+      "rankHash": "45485d10f27d988091027a70515c673fbc4f21ea250459c2c08c42aedbf19ed8"
+    },
+    {
+      "name": "MiniF2F.Test.induction_11div10tonmn1ton",
+      "rankHash": "4741ab1c36ab917194a70653babb464d9ce1ade4f1bc4de3733cc7aa26f1186f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_113",
+      "rankHash": "4772c9755cff0d87a8c0bfd85da2006dc077c1d3db2836e42db87c9e4a1c28ce"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2020_p21",
+      "rankHash": "4853a932a01d39877ffcdfadc5f1895bf1dbcbdea1f2bee7ba0273029aea03d3"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1995_p7",
+      "rankHash": "48a0506796f3d1de959b325aa09324d28854602cef43d18d53b3045431a21758"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_66",
+      "rankHash": "48fe0ac2388ba6939e47a5566793aeff94e73a4a05de98499cd4382f056e0621"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_345",
+      "rankHash": "4ad9abea554a155e3d44c9049deec84c6bcd51059d4b3e7d74b671578480102a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_237",
+      "rankHash": "4c055efd64b959881983add447f34c5bcce25d1a676d0b8ac2555077ba6a4f97"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_769",
+      "rankHash": "4c2285b911f7cd02ea5afffaaff83fe20440d33eec21db46aba47ac408d56a83"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_222",
+      "rankHash": "4d0b14d670b83e9ff8d671fb8bab7f739af08eda5e044f4cf0397bd4981250fb"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_551",
+      "rankHash": "4e60221d6f1a674cf291f6b621f8e1b49e7de33b14f64f060c6073bd71c6c237"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_314",
+      "rankHash": "5130db98b5272fd626af48a378b5864bdd8867ef1f74f984079a495548669f07"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_457",
+      "rankHash": "51c8fa999c833c7d5c5fe8e40eb6266c8da86e7ff0354cae4eafa97e217ed6d2"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_33",
+      "rankHash": "51da5e9095545a63e95abcd29dc109440a9463de566006c890a2a424bedca99c"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p4",
+      "rankHash": "5433f582344d6dfb895a20a5677b0fb99f878b7aa6abb0c8d4bcf5158b7e3e86"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_2pownm1prime_nprime",
+      "rankHash": "54f10d05360afc1c185e365247c4b96aadfa0b5ea0424e546b4e3fe7c7c4ef81"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1",
+      "rankHash": "56990bf30f20425eee128f36da969354f0d74a198faeffed3cbc7ca2a2ddfc49"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_304",
+      "rankHash": "5759f65de0ad1a594a5843f787875609841321fedd6187579e4499e1c0e44ba6"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_9onxpypzleqsum2onxpy",
+      "rankHash": "57e6254438285598c1a76f88dfb3d296211616619636a5812e52f816de500db1"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1994_p3",
+      "rankHash": "5824579fca56d291e790e269600946509127e0cbd5708b2c8e620f639a2cac02"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_239",
+      "rankHash": "589286dc06f260aaa9007fc7383b8470d1174b21687179742af29fe409f05c7c"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1989_p8",
+      "rankHash": "5963bf9becc62d5ad714dd66f7deb492eef5ccabfa3f53162eb5ec5090055e0d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_143",
+      "rankHash": "5b2223dbe4230a11cfd99a0745dc775da5656a82a76ea14c38074e6c56d74c85"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_517",
+      "rankHash": "5b471d3108345a4d7422ab23d9c9ebbc11570e3229efabc14f4a41182af73c79"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2013_p4",
+      "rankHash": "5d70741a010c3b2d30d5ccd419093ee15241f4cf2a309079c31c94fc4239b60f"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1983_p1",
+      "rankHash": "60e0257cb672df48c4e8060e6e8aa79afacf2053d796e802daf48bb477128bf4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_435",
+      "rankHash": "61d41251b87942e4f6242af1f1275594d172eae0f486912ba1660dc7a4281dd8"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_432",
+      "rankHash": "62a736df27c0feeb7725c64e214f0826ab0432c476208b37cdb012f6838451fd"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2002_p13",
+      "rankHash": "63e4183ac29c9d060c55cfc3da232737fc6b4735985c225bbbe0b009d64d59bd"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_400",
+      "rankHash": "66349a98680dd14cdde9c4f348cbcbe72720e3b02c77fb99e074fba39f2cdde0"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_apbmpcneq0_aeq0anbeq0anceq0",
+      "rankHash": "6653c5a9dbd4df41f1e815867e8c8d26777aab87c63f013771b3149f601a4f02"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_728",
+      "rankHash": "665b550e4410ab169e753d73a10bec652ffc038865591386d73bf678bc2f7b3f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_552",
+      "rankHash": "666501c3248d6f7acd47aa5196b42b008d963b92fc4b40935cfd448a61556597"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_392",
+      "rankHash": "6960555915ca3c6d2b8dbff74b3e3e64c386948e05286d2f70fa789e4532c8fb"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1983_p3",
+      "rankHash": "6a6778c37bf7b23f7b5b3a906bcb983f3fc21de502957afd8869e554e6579052"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_447",
+      "rankHash": "6f6d9fc250d3d1544d5c9d5a073a85262325c0128b0238bf89bbbd0307276d78"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p8",
+      "rankHash": "714aa04d22babe5e51111463baaf2469feeaccc1eef7d7cf1e950c044787d02f"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1984_p7",
+      "rankHash": "7192b2521adbdeb04898e1480a03ed00bfd586be97d111bcfd8fc1d8bf7b0f38"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_76",
+      "rankHash": "73afaa202cbaea333aa3f6afeaf4271fa5ae5352d8a32d592b67a55aa0890883"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_341",
+      "rankHash": "755f171e01476320b6ec4f5806c20032c3b2e7bdaa2b2a1f037080a4e097ba5e"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_amgm_sumasqdivbgeqsuma",
+      "rankHash": "77893fb99fce0194afbacffa8c6b91da22e4b1be6e6d32e037e65ad7fc6ca10f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_270",
+      "rankHash": "79560304fa608eba127fdc6405637584aa5bfa7605844a3066a3b7bd6f8be3a2"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_332",
+      "rankHash": "79e83fa9590052857baeb6747e67b3b2df7dd566bdd4e0054c3e6b0cf29bc711"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_80",
+      "rankHash": "7a2b2ec56ae0dd0ca388d54166da93a1d56a161c01672ac34c954daa3fa1356f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_107",
+      "rankHash": "7b13e9926e0140c0815b5d272208b289d7001b79939d7a8ee48c9e60e6cfdd52"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p22",
+      "rankHash": "7d443310b79fddcca8ae92a9ea6c1728dbfd76ddef1b48968b968377eec3fdd4"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_others_exirrpowirrrat",
+      "rankHash": "7e0122027c603b47769ff7d5b60da35004be77c35df272d2b6bb7df5b561b68a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_289",
+      "rankHash": "7f157b2645450908afd247ab97a5d376ede15c03f859d3e3901053c8fcdf50d3"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2019_p12",
+      "rankHash": "7f29a20af2af837a2059679bb32e1dcc4dff005657efc611a606e8c5f5645c20"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1974_p3",
+      "rankHash": "7fc7414fa6a2e71de92bcad66547169210c7b20ca00978d2b3a8a62e2beac042"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_209",
+      "rankHash": "814bd69449ce3a9f9f0be70d2f34bea13fe943cd4fa6c602984c7918a69babf5"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1983_p2",
+      "rankHash": "82c26a03d27fff424bb901861ff7648545f65eb5d769ba71bcdb222c5e04d32b"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_sqineq_unitcircatbpamblt1",
+      "rankHash": "82d7fbe392b7625bf8e2f95b2bd4db246ed2be51e1b5de38bff3810eda68c8ab"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_346",
+      "rankHash": "8593cfb3b3197eb99a2cac89dc50f7e6010db3bb6c7188ce0090cb8618560318"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1981_p6",
+      "rankHash": "85f90cae926b8c40e29e376a39067f87161ac3dacfccd989f024aaee60aacd5a"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_amgm_sum1toneqn_prod1tonleq1",
+      "rankHash": "86ae5f9e55a1138764ae91b1c6a3997e2f23215c5a7f3d51084ce95615082400"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p9",
+      "rankHash": "882f057f77ad269e95556ce6dd02ac90cb37f186490520cef87c71929de9f132"
+    },
+    {
+      "name": "MiniF2F.Test.induction_nfactltnexpnm1ngt3",
+      "rankHash": "884d3c4eb35cfff466383c0b66169b6444c039e5680da0d2fe96441d2c8b69a3"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_x5neqy2p4",
+      "rankHash": "8994d4a03c5782d1f476dcad6e8e750abdf21d371f16ee7b0ebb41bb69571596"
+    },
+    {
+      "name": "MiniF2F.Test.induction_sumkexp3eqsumksq",
+      "rankHash": "8b5280aae4d99ce0ef3fe344d039588554ee2b402e50bb38f1c653e9574d0517"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_156",
+      "rankHash": "8c15ef32eaaaae765688fee85740447beebd9edd469f6c69d6772bda80b7e4bf"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_342",
+      "rankHash": "8c5964feb1ed1f283873c4a49aa378651b627d9cc79b81aa6868e3d44b0d573c"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_abpbcpcageq3_sumaonsqrtapbgeq3onsqrt2",
+      "rankHash": "8d5770441dd12816973842a016354b67f5d60050754ce4e95b9be5865db824ce"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1969_p2",
+      "rankHash": "8d81449556024b2434bef12d96c5cba6e62775c198b9e24e1ad4af0201b8defd"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1983_p6",
+      "rankHash": "8fae9582f544745c81adcd0e8c0aaf9622f4adcae064750d546394e2c03da796"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p10",
+      "rankHash": "900934810ba3db752596b75542c19893c353afcdaf8da58390623f492cb53baf"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_229",
+      "rankHash": "902e1ee8ae516e19994413051388217942ec147fa9a896a3d2503f47bf1867ec"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1988_p8",
+      "rankHash": "916af34d3c3b0c22f48633641d5cc6287d72f8b43e9071d570bc1bdd32e7d0cf"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_764",
+      "rankHash": "93d1f54c48521cd4dc57ddc6fde2256dbaa00775a075bb0bdafdf85bc790703d"
+    },
+    {
+      "name": "MiniF2F.Test.induction_1pxpownlt1pnx",
+      "rankHash": "93f0827de0a51eb9f72fe2a446fcd6b011f897b3bb634bd2fe562ac455089f2d"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p12",
+      "rankHash": "952c066545fe15b82e810261d93c4dfcb24720e5263f71948103350bfeb0e772"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2002_p6",
+      "rankHash": "9614218a37e4ca22afac42cdc3d8eba9ccad0ddd92c3b60757fc4acddc081319"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_296",
+      "rankHash": "96a874d85bdbc5bca969b342db12433783719f17ba778c8ece28331686e8b2f2"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_85",
+      "rankHash": "96d9bcc354c9385d26782af7935348b7d3b403efbe5561c79f2702eef8c84d95"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_188",
+      "rankHash": "9914b90a5235dcf35120de530c783524c764070af898e81c1760945b21eaca8a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_419",
+      "rankHash": "99549fc283508d3aa6a475ffa19f2f509378cc940180068d4a046ced9ca91a07"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p9",
+      "rankHash": "9a3619fdb970472554640b6c38381276c058b13b731b5e48bb4a37fa0e474c63"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_246",
+      "rankHash": "9b589c9e94a04903b5175abb6013303f1559fc93e647c3d8f42c016ae46d02f1"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_483",
+      "rankHash": "9b96324285b08d57c5d5a7c85b03177cba4f0e33d933331028bd6359615ccd6c"
+    },
+    {
+      "name": "MiniF2F.Test.induction_prod1p1onk3le3m1onn",
+      "rankHash": "9bba5c5fdd752cfec0713c21c17f8f0af7ea249c3c46eceac56c6722c63e472a"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_235",
+      "rankHash": "9cd8bbd6f07851d1f77aa8ed10d69975246a06b83d73dc418d0f35713e1861c9"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_275",
+      "rankHash": "9d4cc651fa86d958ca1c341a2f2a8ced007cec4563756be4cc50981c49c94d20"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_137",
+      "rankHash": "9de21a9cfc3da1fe9bbc0cfcf45dea565b0c17c53a15db367b5dde173ba46495"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1990_p15",
+      "rankHash": "9e44b50fcaccab532149a065ee5f908ee7a2e2d239a1c77b4eb0fd20de2f5fb3"
+    },
+    {
+      "name": "MiniF2F.Test.imosl_2007_algebra_p6",
+      "rankHash": "9e808f897314df0920238cc1a381bb4393d0aff3608806d9034aa6f8aae7b10e"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2002_p7",
+      "rankHash": "9ea26b45418fa664ea9a653fc0e88fcd9aa61197456b24c67e7282b61cdbd0f6"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1964_p2",
+      "rankHash": "a0ef589a8ed678957bfbfa2d5b309f8daa01c1e88a22577a313e3242b70c1db1"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1990_p4",
+      "rankHash": "a1003ced2164e341915bbc53b7342afdf95c7ac19cae2074cced8adf0dea4f2d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_100",
+      "rankHash": "a1016202a9f7fc1f82171f47ebd0bfa0fbc774f3ed7a124034e753cf768136c6"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2020_p22",
+      "rankHash": "a16c2f26130124b507906ae9633d2972e77146f425ca9f3a0cd4c437e1d78b13"
+    },
+    {
+      "name": "MiniF2F.Test.imo_2001_p6",
+      "rankHash": "a3133e4afb159236bd7c1afe8a92d37a5a23bd218bcfcd1989459e78b6cdae0b"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_208",
+      "rankHash": "a4510080015cac3cff3d1c498b93ce3f8a4254c2f32d89c1d39d429cc6d38839"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1999_p11",
+      "rankHash": "a4d88476925fca982be63d1dc121f04a4c53a0b619ed365a95b5fd4c65723831"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p7",
+      "rankHash": "a4e525976301df57a2253adae56d98d8e2fab4e3bf9c42d837217b996fd559d8"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2001_p5",
+      "rankHash": "a5b15d05a31fd62780111ff9252bc9f41eccd78b6c8653784614ab574a8f106e"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1984_p1",
+      "rankHash": "a83a72551d9a38be72d780fc5c8225c7d27cbffd52d2bafa14ed69f6bafdfad0"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_254",
+      "rankHash": "a9330e54e46866feab6d0672f10748ba024a925b387cefb91b314709f4b86990"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2009_p7",
+      "rankHash": "ab8ddf72a6282c8481c7e101bb394b36b969e106d3cdde77e3104f85fa243436"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_412",
+      "rankHash": "abbe590eb5dc96814834bf2e73bdc211c5e1a28eeb55e43cc9a4fb19c2974986"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_343",
+      "rankHash": "abdf5e09ae97bb903e4813041c03f919168b09a2a52b42f1f1b75694eca1f811"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1997_p9",
+      "rankHash": "ad4b950ee1be6919067e2fc369994f39a64158b3d3617e82aeacf57e5f72a139"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_313",
+      "rankHash": "ad63846b6d68514450246ee2ad3b7db0ed249d9303093bf466454e2981ca6b56"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_299",
+      "rankHash": "ad7e07a7d04b9d4615ab47c9ada05089b294c1f70d640016b411c0ccb70eb6f7"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_765",
+      "rankHash": "ae1404b02dda1bd3b4ba84b035bc1003868b59ee62a126edf77440fbd23d4e8e"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_185",
+      "rankHash": "ae2ee10f3deedca1b727d889e9f88af9c199260527a68111dd4938f612b634fd"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_233",
+      "rankHash": "ae365ec82cb4e6442cb628bf5ae5bcd8b694cf6b93e9baa07feeca2509ea8f0e"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_495",
+      "rankHash": "af32a68cfdf49186e91669cd7490023269464891cb054324dba4020419fdcb10"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1960_p2",
+      "rankHash": "b03c3eb1f276e91782440313166a6173286cfc17948269ec23c2dcc83c7861c2"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_342",
+      "rankHash": "b3ba7e425745045abc633c21e1b473462ff75a79244df275c0a409775dd26715"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_135",
+      "rankHash": "b60dc3b5137a857e7a9a6a5d9f088dba0e820c8338e67c25369b95e1909e2210"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2000_p20",
+      "rankHash": "b622e4429fe719e89724766eeea0965b0269379e22f9d0f418f5e7c019adb385"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2002_p4",
+      "rankHash": "b73d44074fbcd706ef6ea2b48a31ff3e633c1295e20590249a10a63f15e0b36c"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_314",
+      "rankHash": "b87983410d5f3cd4d28245ab7d7a12847e7e4087168ba19b9b2adfd302d1dffe"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_ineq_nto1onlt2m1on",
+      "rankHash": "b8e97af06e4a5bf207dcc56c2afbb3e18e619b688090ac16b76398c581f44a1c"
+    },
+    {
+      "name": "MiniF2F.Test.induction_12dvd4expnp1p20",
+      "rankHash": "ba2c6615fc3ec26dea73dea645f7b53820c10c291fc0c2e4d24437b71aa41d9c"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_142",
+      "rankHash": "ba3b5c04a006f4e790390684267128d2adfde3ca6a857af8cdf46a49f162741f"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2003_p23",
+      "rankHash": "bab097f2eb339eb3f7fc1e033b7074c0b754b3ac74f158a20219b4df5b7c8ad4"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p18",
+      "rankHash": "bc13439315736fd2020e525b0153153f897e7a0627422aa582cc407aa1e729d3"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_288",
+      "rankHash": "bc5383702e5abbac3da7630a23f80915612317ffd9855d8a4d9ab04873fd58f0"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_3",
+      "rankHash": "bd336d4119e09e849e822290839c36bf99fe90081baa353b20d5b21451b81bdf"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_150",
+      "rankHash": "bea6351ce661371e11d98e329c0527a2d3a0990998f551b02321f1bed4f1a95f"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3",
+      "rankHash": "bf66c78c30df68c7c3dc4081592644965206eba0439578112b654532bae56920"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_sqineq_unitcircatbpabsamblt1",
+      "rankHash": "c029296c002c34a976d84d61c791dec2e35356958f015000f1578960d9033d64"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_430",
+      "rankHash": "c1e76eb403dc25188e1023d3b4ffde65e573c3584ac9b24f047a1a2bbf7bb856"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_125",
+      "rankHash": "c3c69d028486213be2bf19d72c9eea5604e64527dcf3c9de60ab7e7a94e2994b"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_114",
+      "rankHash": "c455e0d5a81d4ea321d50f0932d7e51d3e8c03ed1412804d3c883f7cf79b0673"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_320",
+      "rankHash": "c48103d7116713529e22be81931c20accff96eba61395a9d8b0ffc14a57cd950"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p3",
+      "rankHash": "c515bdd08163d101553990703220189b560e7ecfb2b1f1e099c80dad44bf526e"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_359",
+      "rankHash": "c522ce5ce1f40dec3447555d24e779af6caf90d3e080d68fb1bd06eb0fb11ad4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_1124",
+      "rankHash": "c734e550b2170e970c2bb7b1e6761caacf3e3f3303088adbf932630656eaebd4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_160",
+      "rankHash": "c7e90c2ad2cfd271567f6fd480935f9fa677561f9dac22f1aaa8cd50a5dd6820"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_398",
+      "rankHash": "c8fdb30336454215a510b0facf40e420d1fc4c8a2336d1a1444756b381112a5d"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2020_p15",
+      "rankHash": "c99439f9861218a6b339414d9399b4796c5d38873d48856c7ecb7b3c353faa04"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2020_p6",
+      "rankHash": "cac00d83b9c783f941f36cff6d86255f3d1ae05b329306c338c5cd9eeffaf079"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2009_p6",
+      "rankHash": "cc1eb29c304a0587dd8acca2b9b65a47bb9ffe45a62056cb3d51ce1115515d65"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_17",
+      "rankHash": "cd03abe8281e2e9c2e9003f750503c0514050fbfb2c062f56f2b698b04d24b97"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_5",
+      "rankHash": "cdf9067397df3ff8fc5f929e7e113b57153d012201dffe85adab29f4da102a87"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_247",
+      "rankHash": "ce8f486e82e2e99aec2658f37297721deddcdabfff20d0ea3018bc619cda716f"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p13",
+      "rankHash": "cf5d87dfa7de43f7370437f19fc4505a3e999f3447b6935f4cd7b93c00c44b76"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_320",
+      "rankHash": "d11f5918cbad4abec42d9bf2472cc5ebdcde6ea5aa60e109bae50a1e25cf90a5"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown",
+      "rankHash": "d4fad1410eb73a56d2762e07a04fad389934f1ee8949171d14ded26f1c46b6f1"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_apbon2pownleqapownpbpowon2",
+      "rankHash": "d5ac3d35895cd18a15ef96d11604a43ab249570512891f7371bd1a86762715a3"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_328",
+      "rankHash": "d7298e24b2b56b2d8b66d4c343093d5e3ed513b5dad2f5aca45ff4abb0180cec"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_99",
+      "rankHash": "d793ddf78d257c18e3ef59c2a9c6e0527c6707e3dc649117fb0c1b38eb752659"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_absapbon1pabsapbleqsumabsaon1pabsa",
+      "rankHash": "d8e8c8ed77594c6312414670ee7207ebaed413ab2a4d9723e4d9c74eb115b5d1"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_338",
+      "rankHash": "dc8da6115bb04aefb9fd9c250dd082a772ff3f3869e9b60c6d25ae73f9d9465f"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_aoddbdiv4asqpbsqmod8eq1",
+      "rankHash": "dd2bb6f0dbc49a05a96321ac1d572eed0802015b7792c2d24a27a4b10cec9acc"
+    },
+    {
+      "name": "MiniF2F.Test.aime_1987_p5",
+      "rankHash": "ddb699b5ac0db82280e08e1ce276459824e9590e30b502c8cca0898b4da501ae"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_24",
+      "rankHash": "df02023bb5ea3e21e2f2f05ac609774b8ec5b90e23bbaa3ac00a43f5e9237840"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_388",
+      "rankHash": "dffc9e26fd8be059cc6c2e7cce00c6638a768d50efa6828aabcb28892a58667d"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_296",
+      "rankHash": "e0a6d331631849b6858b71beac3cb674351dfd60269aff77846a0909a2e08c94"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_452",
+      "rankHash": "e330fa7a886e52f6317e83aa762b0d1abefd28c8a9fbae4f5baaba4c16938fff"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_427",
+      "rankHash": "e3bbf12a7e7cf03254f9f3b21d3579b70cac90d5d55c5997dca23dd8078e7b76"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2002_p2",
+      "rankHash": "e3d7fbc4ca5bdb0d80022cf9e134d713d572669af9b27a0d60855b1ba4c9b9fb"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_618",
+      "rankHash": "e573158d2da40b20cd3104b292247719dcab0ca7a65f76ebe80ef64e5437d33c"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p19",
+      "rankHash": "e579059be83889d6f1e5370dc254392855e74a46609970383bb79ac4f8c3194b"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_263",
+      "rankHash": "e77a9d45f682c66445a2526d59206e0d60b645fabb03fbaf5b69d54248438ed0"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2000_p6",
+      "rankHash": "e79ae07eed8535c29a28e8d290d205ee6dd9b213f67fc426634c74b6c738ef16"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_184",
+      "rankHash": "e86d6a9302e2772460cc84bcc21426d7ed7cea8cc1fbd391f49a4539133b8a34"
+    },
+    {
+      "name": "MiniF2F.Test.imo_1968_p5_1",
+      "rankHash": "e8cb78085d8af249f93371180eb68a3ff5ad787150ece2bcadcbb6238528fee4"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_175",
+      "rankHash": "e9485f31d93eb06f813dc5662468216372a66293dd67d0a8af716f0e2f756c74"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_302",
+      "rankHash": "e97a5ea0d274db7477e58665562a183c211af527a22cd36e17a651d6f65096b7"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_148",
+      "rankHash": "e9cc55c20fc50e84fea9393cf7655b72231fe2255906149f7121e31d34635384"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2020_p2",
+      "rankHash": "ebbf74664fe4edb8e07309135fd9bb83de14e290ffa3ee8ead36864cfc83c241"
+    },
+    {
+      "name": "MiniF2F.Test.algebra_sqineq_at2malt1",
+      "rankHash": "eea5c6d3de5b056468d6003020e343237705b5939cdaf74dc0420beed94db3ef"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_487",
+      "rankHash": "ef184c9f0bc911670c26ec38de478fbbc67542f2fb58a4d4fc0bdc551caed2f3"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p14",
+      "rankHash": "f02f93cd144b871c660c5c63e641f6d9d69eaa57f52b5daacf814d6a03e5d0fa"
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p3",
+      "rankHash": "f0cada5ff0f7442353cbe929cfbadb9141521d5088baee589c935d6e50a5b81f"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_513",
+      "rankHash": "f12af08e3b3ca21554befbf7feb497ecfd82158a6526f9f5bcabdd08b2992816"
+    },
+    {
+      "name": "MiniF2F.Test.amc12a_2021_p18",
+      "rankHash": "f1b064d0ec2ceb30a5cdd4c9dc4a01cbe8f3c5ed98bad040e881001862c449f2"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_362",
+      "rankHash": "f2d871a9e0055a837bf3051e114a51014d72b061fe4b08924a044cb39712c153"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_598",
+      "rankHash": "f3261b06a3b4f4e9e71778fd16cf5e87602d4cdafb34f45ed08fd45a7dcf59ac"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_129",
+      "rankHash": "f4db2062ff2e254777bc359ad76188d15a783775e3883f91b20aa657b4b81618"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2000_p1",
+      "rankHash": "f71e2e9f0ba8876d4d3e6ca0f6485a325da6ab52bc7181784d4c90d537f192a1"
+    },
+    {
+      "name": "MiniF2F.Test.numbertheory_notEquiv2i2jasqbsqdiv8",
+      "rankHash": "f8274416eefc28cf4ef65c8ac50a7a1f39a0823a0abe8e111fb6ce4f6bca530e"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_756",
+      "rankHash": "f8d8c5b0005106c988c094da746c75a4bbe088637ac741e989b180d783ce3443"
+    },
+    {
+      "name": "MiniF2F.Test.induction_pord1p1on2powklt5on2",
+      "rankHash": "f9493f84212e37252bacc7ddfcc31332d2bc07e15c277b7736b9da5821df5cd4"
+    },
+    {
+      "name": "MiniF2F.Test.amc12_2001_p21",
+      "rankHash": "f98cd4174c104a2a198eb4f96d99240febdb8a85c7831b8d78906d4b774fd13c"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_427",
+      "rankHash": "fad1de41fdb2ed59e1069b959eb47213a20aaab196203b5e18ba539a31d0d6d5"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_171",
+      "rankHash": "fe21ec10d5f95eb9cf439d542e77c20ca7719fd6d8d871b1f652c20a028ea2da"
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_711",
+      "rankHash": "feb207759958205cc101d39017c29dd4953fe39ae67e5378c488daf63faa8da2"
+    }
+  ]
+}
