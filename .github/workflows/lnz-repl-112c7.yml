@@ -105,4 +105,4 @@ jobs:
           name: lnz-repl-112c7-evidence-${{ matrix.role }}
           path: ${{ runner.temp }}/lnz-evidence
 
-# Idempotence regression and authenticated interactive diagnostic integration.
+# Frozen causal feedback pilot F0/F1/F2; preserve distributed recovery controls.
