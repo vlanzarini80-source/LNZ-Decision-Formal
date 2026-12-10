@@ -1,0 +1,33 @@
+{
+  "version": "C7-OOS-1",
+  "scope": "new author-generated holdout, not external independent benchmark",
+  "policySource": "f3fd5e7e9e324117ca3e565369b949ebe1f6ed82c154bcb964525d8e0f92260e",
+  "budget": 3,
+  "shardSize": 4,
+  "corpus": [
+    ": ∀ n : Nat, n * 1 = n",
+    ": ∀ n : Nat, 1 * n = n",
+    ": ∀ n : Nat, n * 0 = 0",
+    ": ∀ n : Nat, 0 * n = 0",
+    ": ∀ n : Nat, n ≤ n",
+    ": ∀ n : Nat, n < n + 1",
+    ": ∀ a b : Nat, a ≤ a + b",
+    ": ∀ a b : Nat, a + b ≤ b + a",
+    ": ∀ a b c : Int, (a + b) + c = a + (b + c)",
+    ": ∀ a b : Int, a - b + b = a",
+    ": ∀ a b : Int, a * b = b * a",
+    ": ∀ a b : Int, a * (b + 1) = a * b + a",
+    ": ∀ p q : Prop, p ∧ q → q ∧ p",
+    ": ∀ p q : Prop, p → p ∨ q",
+    ": ∀ p q : Prop, (p → q) → p → q",
+    ": ∀ p q : Prop, (p ∧ q) ↔ (q ∧ p)",
+    ": ∀ x : ℚ, x + (-x) = 0",
+    ": ∀ x : ℚ, x * 2 = x + x",
+    ": ∀ x : ℚ, x ^ 2 ≥ 0",
+    ": ∀ x y : ℚ, x ≤ y → x + 1 ≤ y + 1",
+    ": ∀ xs : List Nat, xs ++ [] = xs",
+    ": ∀ xs : List Nat, [] ++ xs = xs",
+    ": ∀ xs : List Nat, xs.reverse.reverse = xs",
+    ": ∀ xs ys : List Nat, (xs ++ ys).length = xs.length + ys.length"
+  ]
+}
