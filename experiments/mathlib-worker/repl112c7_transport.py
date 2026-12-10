@@ -212,40 +212,62 @@ try:
         (p/"transaction-fault.json").write_text(canon({"before":before,"rollback":after,"committed":committed,"final":final}))
         (p/"final-audit.json").write_text(canon(rr))
         renew(3)
-        statement=": ∀ n : Nat, n + 0 = n"
+        corpus=[": ∀ n : Nat, n + 0 = n",": ∀ n : Nat, 0 + n = n",": ∀ a b : Nat, a + b = b + a",": ∀ p : Prop, p → p"]
+        modes=["F0","F1","F2"]
+        budget=3
         base_env=rr["env"]
         seq=i+1
-        attempts=[]
-        prepared=[]
-        for _ in range(8):
-            renew(3)
-            _,next_candidate=post("symbolic-core",target,{"statement":statement,"budget":8,"generation":3,"sequence":seq},200)
-            assert next_candidate["statement"]==statement and next_candidate["statementHash"]==digest(statement)
-            assert next_candidate["sequence"]==seq and next_candidate["certified"] is False
-            assert next_candidate["previousResponseHash"]==(digest(canon(attempts[-1]["response"])) if attempts else None)
-            candidate=next_candidate["candidate"]
-            assert digest(candidate["cmd"])==candidate["commandHash"]
-            assert candidate["cmd"] not in [a["command"]["cmd"] for a in attempts]
-            prepared.append(next_candidate)
-            command={"cmd":candidate["cmd"],"env":base_env}
-            journal(target,seq,command,3)
-            result=ask(proc,command,allow_rejection=True)
-            journal(target,seq,command,3,result)
-            seq+=1
-            accepted=isinstance(result.get("env"),int) and not result.get("sorries") and not any(m["severity"] in ("error","warning") for m in result.get("messages",[]))
-            attempts.append({"command":command,"response":result,"accepted":accepted})
-            (p/"symbolic-attempts.json").write_text(canon(attempts))
-            if accepted:break
-        else:raise RuntimeError("symbolic candidates exhausted")
-        command2={"cmd":"#print axioms lnz_final","env":result["env"]}
-        journal(target,seq,command2,3)
-        result2=ask(proc,command2)
-        audit(result2,"lnz_final")
-        journal(target,seq,command2,3,result2)
+        records=[]
+        frozen={"corpus":corpus,"modes":modes,"budget":budget,"order":"problem-major","lean":"4.24.0","mathlib":"4.24.0","scope":"development pilot"}
+        (p/"frozen-benchmark.json").write_text(canon(frozen))
+        for problem,statement in enumerate(corpus):
+            for mode in modes:
+                name=f"lnz_bench_{problem}_{mode}"
+                attempts=[]
+                accepted=False
+                start_case=time.monotonic()
+                for _ in range(budget):
+                    renew(3)
+                    payload={"problem":problem,"mode":mode,"budget":budget,"generation":3,"sequence":seq}
+                    tg=time.monotonic()
+                    _,candidate=post("symbolic-core",target,payload,200)
+                    gen_time=time.monotonic()-tg
+                    assert candidate["statement"]==statement and candidate["statementHash"]==digest(statement)
+                    assert candidate["name"]==name and candidate["mode"]==mode and candidate["sequence"]==seq
+                    assert candidate["previousResponseHash"]==(digest(canon(attempts[-1]["response"])) if attempts else None)
+                    diagnostic="\\n".join(str(m["data"]) for m in attempts[-1]["response"].get("messages",[])) if attempts and mode=="F1" else ""
+                    # Compare exact diagnostic text from the prior authenticated response.
+                    diagnostic=diagnostic.replace("\\n","\n")
+                    assert candidate["diagnosticInputHash"]==digest(diagnostic)
+                    c={"cmd":candidate["candidate"]["cmd"],"env":base_env}
+                    assert c["cmd"].startswith("theorem "+name+" "+statement+" := by\n  ")
+                    assert digest(c["cmd"])==candidate["candidate"]["commandHash"]
+                    assert c not in [a["command"] for a in attempts]
+                    tj=time.monotonic()
+                    journal(target,seq,c,3)
+                    jtime=time.monotonic()-tj
+                    tl=time.monotonic()
+                    v=ask(proc,c,allow_rejection=True)
+                    ltime=time.monotonic()-tl
+                    tj=time.monotonic()
+                    journal(target,seq,c,3,v)
+                    jtime+=time.monotonic()-tj
+                    seq+=1
+                    accepted=isinstance(v.get("env"),int) and not v.get("sorries") and not any(m["severity"] in ("error","warning") for m in v.get("messages",[]))
+                    attempts.append({"command":c,"response":v,"candidate":candidate,"accepted":accepted,"generatorSeconds":gen_time,"leanSeconds":ltime,"journalSeconds":jtime})
+                    (p/"benchmark-in-progress.json").write_text(canon({"completed":records,"problem":problem,"mode":mode,"attempts":attempts}))
+                    if accepted:
+                        ac={"cmd":"#print axioms "+name,"env":v["env"]}
+                        journal(target,seq,ac,3)
+                        av=ask(proc,ac);audit(av,name)
+                        journal(target,seq,ac,3,av);seq+=1
+                        break
+                records.append({"problem":problem,"mode":mode,"accepted":accepted,"attempts":attempts,"axiomAudit":av if accepted else None,"wallSeconds":time.monotonic()-start_case})
+                (p/"benchmark-results.json").write_text(canon(records))
         _,receipt=post("lnz112c_transfer",target,{"action":"read","generation":3},200)
         for k,row in enumerate(receipt["rows"]):
             assert row["seq"]==k and digest(row["command"])==row["commandHash"] and digest(row["response"])==row["responseHash"]
-        (p/"symbolic-receipt.json").write_text(canon({"prepared":prepared,"journal":receipt,"audit":result2,"independenceCertified":False}))
+        (p/"benchmark-receipt.json").write_text(canon({"journal":receipt,"records":records,"independenceCertified":False}))
 
     print("ROLE_COMPLETED",role,job,socket.gethostname(),flush=True)
 finally:
