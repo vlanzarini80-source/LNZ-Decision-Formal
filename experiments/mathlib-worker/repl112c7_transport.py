@@ -213,15 +213,20 @@ try:
         (p/"final-audit.json").write_text(canon(rr))
         renew(3)
         statement=": ∀ n : Nat, n + 0 = n"
-        _,prepared=post("symbolic-core",target,{"statement":statement,"budget":8,"generation":3},200)
-        assert prepared["statement"]==statement and prepared["statementHash"]==digest(statement)
-        assert prepared["certified"] is False
         base_env=rr["env"]
         seq=i+1
         attempts=[]
-        for candidate in prepared["candidates"]:
+        prepared=[]
+        for _ in range(8):
             renew(3)
+            _,next_candidate=post("symbolic-core",target,{"statement":statement,"budget":8,"generation":3,"sequence":seq},200)
+            assert next_candidate["statement"]==statement and next_candidate["statementHash"]==digest(statement)
+            assert next_candidate["sequence"]==seq and next_candidate["certified"] is False
+            assert next_candidate["previousResponseHash"]==(digest(canon(attempts[-1]["response"])) if attempts else None)
+            candidate=next_candidate["candidate"]
             assert digest(candidate["cmd"])==candidate["commandHash"]
+            assert candidate["cmd"] not in [a["command"]["cmd"] for a in attempts]
+            prepared.append(next_candidate)
             command={"cmd":candidate["cmd"],"env":base_env}
             journal(target,seq,command,3)
             result=ask(proc,command,allow_rejection=True)
