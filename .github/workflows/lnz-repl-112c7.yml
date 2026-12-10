@@ -105,4 +105,4 @@ jobs:
           name: lnz-repl-112c7-evidence-${{ matrix.role }}
           path: ${{ runner.temp }}/lnz-evidence
 
-# Frozen causal feedback pilot F0/F1/F2; preserve distributed recovery controls.
+# Causal pilot regression: bounded diagnostic specialization; preserve frozen corpus and safety controls.
