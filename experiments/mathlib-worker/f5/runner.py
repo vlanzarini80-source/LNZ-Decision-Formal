@@ -1,0 +1,92 @@
+"""F5 development experiment. No external generator; no frozen corpus changes."""
+import json,sys,time,re,hashlib,subprocess
+from pathlib import Path
+p=Path(__file__).parent
+sys.path.insert(0,str(p.parent/'c9'))
+from runner import ask,sample,axioms,dep_cmd,accepted,canon,sha
+# Synthetic development cases, not a held-out benchmark.
+DEV=[
+ "(a b : Nat) : a+b=b+a",
+ "(a b : Int) (h : a ≤ b) : a+1 ≤ b+1",
+ "(a b : ℝ) : (a+b)^2=a^2+2*a*b+b^2",
+ "(P Q : Prop) : P ∧ Q → Q ∧ P",
+ "(a b : Nat) : a ≤ b → a+2 ≤ b+2",
+ "(a b : ℝ) (h : a=b) : a+b=2*b",
+]
+POOL=("intro","constructor","rfl","simp","omega","ring","linarith","aesop","tauto","norm_num")
+MODES=("fixed_root","semantic_root","fixed_reuse","semantic_reuse")
+BUDGET=12
+def ranking(features,goals):
+    heads={h for f in features for h in f.get("heads",[])}
+    targets={f.get("target") for f in features}
+    if targets & {"And","Iff"}: first=("constructor","tauto","aesop")
+    elif "Real" in heads: first=("ring","linarith","norm_num")
+    elif heads & {"Nat","Int"}: first=("omega","simp","ring")
+    else: first=("intro","tauto","aesop","simp")
+    return tuple(dict.fromkeys(first+POOL))
+def candidate(v):
+    return type(v.get("env")) is int and not v.get("sorries") and not any(m["severity"]=="error" or "sorry" in str(m["data"]).lower() for m in v.get("messages",[]))
+def main():
+    out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
+    results=[]
+    for i,statement in enumerate(DEV):
+      for mode in MODES:
+        with (out/f"{i}-{mode}.jsonl").open("w") as log,(out/f"{i}-{mode}.stderr").open("w") as err:
+          proc=subprocess.Popen([sys.argv[1]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err,text=True)
+          calls=[];start=time.monotonic()
+          def call(c):
+            u=sample(proc.pid);t=time.monotonic();v=ask(proc,c);z=sample(proc.pid)
+            q=dict(seq=len(calls),command=c,response=v,commandHash=sha(canon(c).encode()),responseHash=sha(canon(v).encode()),seconds=time.monotonic()-t,cpuSeconds=z[0]-u[0],peakKiB=z[1])
+            calls.append(q);log.write(canon(q)+"\n");log.flush();return v
+          try:
+            v=call({"cmd":"import Mathlib"});assert accepted(v);base=v["env"]
+            # Install original instrument definitions in an isolated search environment.
+            src="\n".join((p.parent/"c10"/f).read_text().split("import Mathlib",1)[1] for f in ("StateProbe.lean","Measure.lean"))
+            v=call({"cmd":src,"env":base});assert accepted(v),v;instrumented=v["env"]
+            name=f"f5_dev_{i}"
+            prefix=f"set_option maxHeartbeats 100000 in\ntheorem {name} {statement} := by\n"
+            v=call({"cmd":prefix+"  skip","env":instrumented,"rootGoals":True})
+            roots=v.get("sorries",[])
+            assert len(roots)==1 and type(roots[0].get("proofState")) is int,v
+            root=roots[0]["proofState"]
+            nodes=[(root,(),[roots[0]["goal"]])];visited=set();tried=0;solved=False;progress=[];audit=None
+            while nodes and tried<BUDGET and not solved:
+              state,path,goals=nodes.pop(0)
+              probe=call({"tactic":"c10_probe","proofState":state})
+              features=[]
+              for m in probe.get("messages",[]):
+                s=m.get("data","")
+                if s.startswith("C10STATE:"): features.append(dict(json.loads(s[9:])))
+              # Probe failure is diagnostic only; lack of features blocks semantic claims.
+              if "semantic" in mode: assert features,probe
+              order=ranking(features,goals) if "semantic" in mode else POOL
+              for tac in order:
+                if tried>=BUDGET:break
+                key=(state,tac)
+                if key in visited:continue
+                visited.add(key);tried+=1
+                v=call({"tactic":"c10_step ("+tac+")","proofState":state})
+                if type(v.get("proofState")) is not int or "goals" not in v or any(m.get("severity")=="error" for m in v.get("messages",[])):continue
+                new=v["goals"];chain=path+(tac,)
+                progress.append(dict(before=len(goals),after=len(new),depth=len(chain),state=v["proofState"]))
+                if not new:
+                  final=call({"cmd":prefix+"\n".join("  "+x for x in chain),"env":base})
+                  if not candidate(final):continue
+                  ax=axioms(call({"cmd":"#print axioms "+name,"env":final["env"]}),name)
+                  dv=call(dep_cmd(name,final["env"]));assert accepted(dv)
+                  ds=[m["data"] for m in dv.get("messages",[]) if m["data"].startswith("C9DEPS:")]
+                  assert len(ds)==1
+                  deps=json.loads(ds[0][7:]);assert not any("sorryAx" in x or ("f5_dev_" in x and not (x==name or x.startswith(name+"."))) for x in deps)
+                  audit=dict(axioms=ax,dependencies=deps,script=chain);solved=True;break
+                if mode.endswith("reuse"):
+                  nodes.append((v["proofState"],chain,new))
+              if mode.endswith("reuse"):
+                nodes.sort(key=lambda x:(len(x[2]),len(x[1]),x[0]))
+            results.append(dict(problem=i,mode=mode,solved=solved,attempts=tried,progress=progress,audit=audit,seconds=time.monotonic()-start,cpuSeconds=sum(c["cpuSeconds"] for c in calls),peakKiB=max(c["peakKiB"] or 0 for c in calls),leanCalls=len(calls)))
+            (out/"cases.json").write_text(json.dumps(results,indent=2))
+          finally:
+            proc.stdin.close();proc.wait(timeout=20)
+          assert proc.returncode==0
+    assert len(results)==len(DEV)*len(MODES)
+    print(json.dumps(results))
+if __name__=="__main__":main()
