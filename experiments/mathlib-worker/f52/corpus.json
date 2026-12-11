@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic closed-proposition transport smoke benchmark; no claim of external holdout",
+  "goals": [
+    "∀ a b : ℤ, a + b = b + a",
+    "∀ a b : ℤ, b + a = a + b",
+    "∀ a b : ℤ, (a + b)^2 = a^2 + 2*a*b + b^2",
+    "∀ a b : ℤ, a^2 + 2*a*b + b^2 = (a+b)^2",
+    "∀ a b : ℤ, a = b → a+3 = b+3",
+    "∀ a b : ℤ, a = b → b+3 = a+3",
+    "∀ P Q : Prop, P ∧ Q → Q ∧ P",
+    "∀ P Q : Prop, Q ∧ P → P ∧ Q"
+  ],
+  "negative": [
+    "∀ a : ℤ, a > 0 → a ≠ 0",
+    "∀ a : ℤ, a ≠ 0"
+  ]
+}
