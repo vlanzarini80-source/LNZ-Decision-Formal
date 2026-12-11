@@ -28,7 +28,7 @@ def valid(v):
     return type(v.get('env')) is int and not v.get('sorries') and not any(m['severity']=='error' or 'sorry' in str(m['data']).lower() for m in v.get('messages',[]))
 def main():
  out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
- results=[];edges=[];cache={};negative_cache=set()
+ results=[];edges=[];cache={};negative_cache=set();setup=[]
  for rep in range(2):
   for mode in (('baseline','graph') if rep==0 else ('graph','baseline')):
    with (out/f'{rep}-{mode}.jsonl').open('w') as log,(out/f'{rep}-{mode}.stderr').open('w') as err:
@@ -49,9 +49,10 @@ def main():
      return dict(axioms=ax,dependencies=deps)
     try:
      v=call({'cmd':'import Mathlib'});assert accepted(v);env=v['env'];v=call({'cmd':'open BigOperators Real Nat Topology Rat','env':env});assert accepted(v);env=v['env'];index={}
+     setup_start=len(records)
      for i,g in enumerate(data['goals']+data['negative']):
       n=f'f53_goal_{i}'
-      v=call({'cmd':f'def {n} : Prop := {g}','env':env});assert accepted(v),v;env=v['env']
+      v=call({'cmd':f'set_option linter.unusedVariables false in\ndef {n} : Prop := {g}','env':env});assert accepted(v),v;env=v['env']
       v=call({'cmd':f'''open Lean in
 run_cmd do
   let some c := (← getEnv).find? {chr(96)}{n} | throwError "missing"
@@ -61,6 +62,8 @@ run_cmd do
 ''','env':env})
       assert accepted(v) and any(m['data'].startswith('F53_INDEX:') for m in v.get('messages',[])),v
       index[i]=set(json.loads(next(m['data'][10:] for m in v['messages'] if m['data'].startswith('F53_INDEX:'))))
+     setup.append(dict(rep=rep,mode=mode,definitionAndIndexCPU=sum(x['cpuSeconds'] for x in records[setup_start:]),definitionAndIndexSeconds=sum(x['seconds'] for x in records[setup_start:]),calls=len(records)-setup_start))
+     (out/'setup.json').write_text(json.dumps(setup,indent=2))
      n=len(data['goals'])
      for t in EDGES:
       v=call({'cmd':f'theorem f53_negative : f53_goal_{n} ↔ f53_goal_{n+1} := by\n  unfold f53_goal_{n} f53_goal_{n+1}\n  {t}','env':env})
