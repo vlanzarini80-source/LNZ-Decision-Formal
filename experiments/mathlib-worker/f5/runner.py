@@ -15,7 +15,7 @@ DEV=[
 ]
 POOL=("intro","constructor","rfl","simp","omega","ring","linarith","aesop","tauto","norm_num")
 MODES=("fixed_root","semantic_root","fixed_reuse","semantic_reuse")
-BUDGET=12
+BUDGET=10
 def ranking(features,goals):
     heads={h for f in features for h in f.get("heads",[])}
     targets={f.get("target") for f in features}
@@ -42,6 +42,7 @@ def main():
             v=call({"cmd":"import Mathlib"});assert accepted(v);base=v["env"]
             # Install original instrument definitions in an isolated search environment.
             src="\n".join((p.parent/"c10"/f).read_text().split("import Mathlib",1)[1] for f in ("StateProbe.lean","Measure.lean"))
+            src=src.replace('throwError "C10_PROBE_ONLY"','pure ()')
             v=call({"cmd":src,"env":base});assert accepted(v),v;instrumented=v["env"]
             name=f"f5_dev_{i}"
             prefix=f"set_option maxHeartbeats 100000 in\ntheorem {name} {statement} := by\n"
@@ -49,40 +50,45 @@ def main():
             roots=v.get("sorries",[])
             assert len(roots)==1 and type(roots[0].get("proofState")) is int,v
             root=roots[0]["proofState"]
-            nodes=[(root,(),[roots[0]["goal"]])];visited=set();tried=0;solved=False;progress=[];audit=None
+            nodes=[(root,(),[roots[0]["goal"]])];visited=set();tried=0;solved=False;progress=[];audit=None;features_by_state={};reused=0;dedup=0
             while nodes and tried<BUDGET and not solved:
               state,path,goals=nodes.pop(0)
-              probe=call({"tactic":"c10_probe","proofState":state})
-              features=[]
-              for m in probe.get("messages",[]):
-                s=m.get("data","")
-                if s.startswith("C10STATE:"): features.append(dict(json.loads(s[9:])))
-              # Probe failure is diagnostic only; lack of features blocks semantic claims.
-              if "semantic" in mode: assert features,probe
+              if state not in features_by_state:
+                probe=call({"tactic":"c10_probe","proofState":state})
+                features=[]
+                for m in probe.get("messages",[]):
+                  s=m.get("data","")
+                  if s.startswith("C10STATE:"): features.append(dict(json.loads(s[9:])))
+                assert features,probe
+                features_by_state[state]=features
+              features=features_by_state[state]
               order=ranking(features,goals) if "semantic" in mode else POOL
-              for tac in order:
-                if tried>=BUDGET:break
-                key=(state,tac)
-                if key in visited:continue
-                visited.add(key);tried+=1
-                v=call({"tactic":"c10_step ("+tac+")","proofState":state})
-                if type(v.get("proofState")) is not int or "goals" not in v or any(m.get("severity")=="error" for m in v.get("messages",[])):continue
-                new=v["goals"];chain=path+(tac,)
-                progress.append(dict(before=len(goals),after=len(new),depth=len(chain),state=v["proofState"]))
-                if not new:
-                  final=call({"cmd":prefix+"\n".join("  "+x for x in chain),"env":base})
-                  if not candidate(final):continue
-                  ax=axioms(call({"cmd":"#print axioms "+name,"env":final["env"]}),name)
-                  dv=call(dep_cmd(name,final["env"]));assert accepted(dv)
-                  ds=[m["data"] for m in dv.get("messages",[]) if m["data"].startswith("C9DEPS:")]
-                  assert len(ds)==1
-                  deps=json.loads(ds[0][7:]);assert not any("sorryAx" in x or ("f5_dev_" in x and not (x==name or x.startswith(name+"."))) for x in deps)
-                  audit=dict(axioms=ax,dependencies=deps,script=chain);solved=True;break
-                if mode.endswith("reuse"):
-                  nodes.append((v["proofState"],chain,new))
+              remaining=[t for t in order if (state,t) not in visited]
+              dedup+=len(order)-len(remaining)
+              if not remaining:continue
+              tac=remaining[0];visited.add((state,tac));tried+=1
+              if path:reused+=1
+              if len(remaining)>1:nodes.append((state,path,goals))
+              v=call({"tactic":"c10_step "+tac,"proofState":state})
+              if type(v.get("proofState")) is not int or "goals" not in v or v.get("sorries") or any(m.get("severity")=="error" for m in v.get("messages",[])):continue
+              measures=[dict(json.loads(m["data"][12:])) for m in v.get("messages",[]) if m["data"].startswith("C10PROGRESS:")]
+              assert len(measures)==1,v
+              new=v["goals"];chain=path+(tac,)
+              progress.append(dict(before=len(goals),after=len(new),depth=len(chain),state=v["proofState"],measure=measures[0]))
+              if not new:
+                final=call({"cmd":prefix+"\n".join("  "+x for x in chain),"env":base})
+                if not candidate(final):continue
+                ax=axioms(call({"cmd":"#print axioms "+name,"env":final["env"]}),name)
+                dv=call(dep_cmd(name,final["env"]));assert accepted(dv)
+                ds=[m["data"] for m in dv.get("messages",[]) if m["data"].startswith("C9DEPS:")]
+                assert len(ds)==1
+                deps=json.loads(ds[0][7:]);assert not any("sorryAx" in x or ("f5_dev_" in x and not (x==name or x.startswith(name+"."))) for x in deps)
+                audit=dict(axioms=ax,dependencies=deps,script=chain);solved=True;break
               if mode.endswith("reuse"):
-                nodes.sort(key=lambda x:(len(x[2]),len(x[1]),x[0]))
-            results.append(dict(problem=i,mode=mode,solved=solved,attempts=tried,progress=progress,audit=audit,seconds=time.monotonic()-start,cpuSeconds=sum(c["cpuSeconds"] for c in calls),peakKiB=max(c["peakKiB"] or 0 for c in calls),leanCalls=len(calls)))
+                # No printed-goal equality is used to prune states.
+                # Prefer actual successor, then return to older alternatives.
+                nodes.insert(0,(v["proofState"],chain,new))
+            results.append(dict(problem=i,mode=mode,solved=solved,attempts=tried,reusedAttempts=reused,dedupSkips=dedup,progress=progress,audit=audit,seconds=time.monotonic()-start,cpuSeconds=sum(c["cpuSeconds"] for c in calls),peakKiB=max(c["peakKiB"] or 0 for c in calls),leanCalls=len(calls)))
             (out/"cases.json").write_text(json.dumps(results,indent=2))
           finally:
             proc.stdin.close();proc.wait(timeout=20)
