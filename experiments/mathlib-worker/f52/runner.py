@@ -70,7 +70,7 @@ run_cmd do
         units+=1;attempts+=1
         z=call({'cmd':f'theorem {name} : {goal} := {edge}.mp f52_proof_{j}','env':ee})
         if not valid(z):continue
-        proof=audit(name,z['env'],[goal,edge,f'f52_proof_{j}']);env=z['env'];kind='transport'
+        proof=audit(name,z['env'],[old,goal,edge,f'f52_proof_{j}']);env=z['env'];kind='transport'
         edges.append(dict(rep=rep,source=j,target=i,certificate=ea,transport=proof));break
       if proof is None:
        for t in POOL:

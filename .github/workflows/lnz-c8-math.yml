@@ -51,7 +51,7 @@ jobs:
         run: |
           set -o pipefail
           /usr/bin/time -v timeout 900 lake env python -u c10/replay.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/replay.log"
-      - name: F5.2 certified closed proposition graph
+      - name: F5.2 certified closed proposition graph (dependency binding fix)
         working-directory: experiments/mathlib-worker
         run: |
           set -o pipefail
