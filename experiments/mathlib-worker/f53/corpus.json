@@ -1,0 +1,76 @@
+{
+  "scope": "Historical synthetic F52 plus fixed first eight public C9 MiniF2F rows; previously seen, not blind",
+  "revision": "5746b7d6c47855ce1294bed87329618ff7f1bc31",
+  "goals": [
+    "∀ a b : ℤ, a + b = b + a",
+    "∀ a b : ℤ, b + a = a + b",
+    "∀ a b : ℤ, (a + b)^2 = a^2 + 2*a*b + b^2",
+    "∀ a b : ℤ, a^2 + 2*a*b + b^2 = (a+b)^2",
+    "∀ a b : ℤ, a = b → a+3 = b+3",
+    "∀ a b : ℤ, a = b → b+3 = a+3",
+    "∀ P Q : Prop, P ∧ Q → Q ∧ P",
+    "∀ P Q : Prop, Q ∧ P → P ∧ Q"
+  ],
+  "negative": [
+    "∀ a : ℤ, a > 0 → a ≠ 0",
+    "∀ a : ℤ, a ≠ 0"
+  ],
+  "public": [
+    {
+      "name": "MiniF2F.Test.mathd_algebra_329",
+      "statement": "(x y : ℝ)\n  (h₀ : 3 * y = x)\n  (h₁ : 2 * x + 5 * y = 11) :\n  x + y = 4",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_207",
+      "statement": ":\n  8 * 9^2 + 5 * 9 + 2 = 695",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.mathd_numbertheory_541",
+      "statement": "(m n : ℕ)\n  (h₀ : 1 < m)\n  (h₁ : 1 < n)\n  (h₂ : m * n = 2005) :\n  m + n = 406",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_44",
+      "statement": "(s t : ℝ)\n  (h₀ : s = 9 - 2 * t)\n  (h₁ : t = 3 * s + 1) :\n  s = 1 ∧ t = 4",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.imo_1959_p1",
+      "statement": "(n : ℕ)\n  (h₀ : 0 < n) :\n  Nat.gcd (21*n + 4) (14*n + 3) = 1",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.imo_1965_p2",
+      "statement": "(x y z : ℝ)\n  (a : ℕ → ℝ)\n  (h₀ : 0 < a 0 ∧ 0 < a 4 ∧ 0 < a 8)\n  (h₁ : a 1 < 0 ∧ a 2 < 0)\n  (h₂ : a 3 < 0 ∧ a 5 < 0)\n  (h₃ : a 6 < 0 ∧ a 7 < 0)\n  (h₄ : 0 < a 0 + a 1 + a 2)\n  (h₅ : 0 < a 3 + a 4 + a 5)\n  (h₆ : 0 < a 6 + a 7 + a 8)\n  (h₇ : a 0 * x + a 1 * y + a 2 * z = 0)\n  (h₈ : a 3 * x + a 4 * y + a 5 * z = 0)\n  (h₉ : a 6 * x + a 7 * y + a 8 * z = 0) :\n  x = 0 ∧ y = 0 ∧ z = 0",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.amc12b_2021_p1",
+      "statement": "(S : Finset ℤ)\n  (h₀ : ∀ (x : ℤ), x ∈ S ↔ ↑(abs x) < 3 * Real.pi):\n  S.card = 19",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    },
+    {
+      "name": "MiniF2F.Test.mathd_algebra_478",
+      "statement": "(b h v : ℝ)\n  (h₀ : 0 < b ∧ 0 < h ∧ 0 < v)\n  (h₁ : v = 1 / 3 * (b * h))\n  (h₂ : b = 30)\n  (h₃ : h = 13 / 2) :\n  v = 65",
+      "opens": [
+        "open BigOperators Real Nat Topology Rat"
+      ]
+    }
+  ]
+}

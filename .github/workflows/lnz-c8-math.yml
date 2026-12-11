@@ -51,18 +51,18 @@ jobs:
         run: |
           set -o pipefail
           /usr/bin/time -v timeout 900 lake env python -u c10/replay.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/replay.log"
-      - name: F5.2 certified closed proposition graph (dependency binding fix)
+      - name: F5.3 cost-aware indexed certified graph
         working-directory: experiments/mathlib-worker
         run: |
           set -o pipefail
-          python -m py_compile f52/runner.py
-          sha256sum f52/corpus.json
-          /usr/bin/time -v timeout 1200 lake env python -u f52/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" "$RUNNER_TEMP/f52-evidence" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/f52.log"
+          python -m py_compile f53/runner.py
+          sha256sum f53/corpus.json
+          /usr/bin/time -v timeout 1200 lake env python -u f53/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" "$RUNNER_TEMP/f53-evidence" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/f53.log"
       - name: F5 evidence manifest
         if: always()
         run: |
-          if test -d "$RUNNER_TEMP/f52-evidence"; then
-            cd "$RUNNER_TEMP/f52-evidence"
+          if test -d "$RUNNER_TEMP/f53-evidence"; then
+            cd "$RUNNER_TEMP/f53-evidence"
             find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           fi
       - name: Evidence manifest
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lnz-f52-state-evidence
+          name: lnz-f53-state-evidence
           path: |
             experiments/mathlib-worker/c10/*.lean
             experiments/mathlib-worker/c10/*.py
@@ -81,6 +81,6 @@ jobs:
             experiments/mathlib-worker/c10/SHA256SUMS
             experiments/mathlib-worker/c10/replay-evidence
             ${{ runner.temp }}/c10-evidence
-            experiments/mathlib-worker/f52/runner.py
-            experiments/mathlib-worker/f52/corpus.json
-            ${{ runner.temp }}/f52-evidence
+            experiments/mathlib-worker/f53/runner.py
+            experiments/mathlib-worker/f53/corpus.json
+            ${{ runner.temp }}/f53-evidence
