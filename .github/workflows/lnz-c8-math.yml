@@ -51,6 +51,19 @@ jobs:
         run: |
           set -o pipefail
           /usr/bin/time -v timeout 900 lake env python -u c10/replay.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/replay.log"
+      - name: F5 bounded semantic state search
+        working-directory: experiments/mathlib-worker
+        run: |
+          set -o pipefail
+          python -m py_compile f5/runner.py
+          /usr/bin/time -v timeout 1200 lake env python -u f5/runner.py "$RUNNER_TEMP/repl/.lake/build/bin/repl" "$RUNNER_TEMP/f5-evidence" 2>&1 | tee "$RUNNER_TEMP/c10-evidence/f5.log"
+      - name: F5 evidence manifest
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/f5-evidence"; then
+            cd "$RUNNER_TEMP/f5-evidence"
+            find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          fi
       - name: Evidence manifest
         if: always()
         run: |
@@ -67,3 +80,5 @@ jobs:
             experiments/mathlib-worker/c10/SHA256SUMS
             experiments/mathlib-worker/c10/replay-evidence
             ${{ runner.temp }}/c10-evidence
+            experiments/mathlib-worker/f5/runner.py
+            ${{ runner.temp }}/f5-evidence
