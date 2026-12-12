@@ -91,3 +91,45 @@ theorem real_probe : ∀ n : Nat, n = n := by
 
 #print axioms real_probe
 end AMS02c
+
+namespace AMS02cExtended
+open Lean Meta Elab Tactic
+
+elab "ams_context_checks" : tactic => do
+  let saved ← Tactic.saveState
+  let g ← getMainGoal
+  g.withContext do
+    let before ← getMCtx
+    let u ← mkFreshLevelMVar
+    match u with
+    | .mvar uid =>
+      let mc ← getMCtx
+      unless (mc.lDepth.find? uid).isSome do
+        throwError "missing universe depth"
+      assignLevelMVar uid .zero
+      unless (← isLevelMVarAssigned uid) do
+        throwError "missing universe assignment"
+      unless ( (← getMCtx).lAssignment.find? uid).isSome do
+        throwError "missing universe assignment table entry"
+    | _ => throwError "expected fresh universe metavariable"
+    let x ← mkFreshExprMVar (some (mkConst ``Nat)) (userName := `ams_probe_named)
+    let after ← getMCtx
+    unless after.mvarCounter > before.mvarCounter do
+      throwError "counter did not advance"
+    unless after.userNames.find? `ams_probe_named == some x.mvarId! do
+      throwError "user name index mismatch"
+    let localBefore ← getLCtx
+    withLocalDeclD `ams_extra (mkConst ``Nat) fun f => do
+      let localAfter ← getLCtx
+      unless (localAfter.find? f.fvarId!).isSome do
+        throwError "missing local declaration"
+      unless (localBefore.find? f.fvarId!).isNone do
+        throwError "local context failed to distinguish fresh variable"
+  saved.restore
+
+theorem context_probe (n : Nat) : n = n := by
+  ams_context_checks
+  rfl
+
+#print axioms context_probe
+end AMS02cExtended
