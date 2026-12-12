@@ -1,0 +1,47 @@
+name: AMS-02b isolated Lean probe
+on:
+  push:
+    branches: ['research/ams-02b']
+    paths: ['research/ams02b/**', '.github/workflows/ams-02b.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned toolchain
+        run: |
+          mkdir -p ams-evidence
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.24.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve and record environment
+        run: |
+          set -o pipefail
+          lean --version | tee ams-evidence/lean-version.txt
+          grep -F 'version 4.24.0' ams-evidence/lean-version.txt
+          lake update 2>&1 | tee ams-evidence/update.log
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ams-evidence/mathlib-head.txt
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$(git -C .lake/packages/mathlib rev-parse v4.24.0^{commit})"
+          cp lake-manifest.json ams-evidence/
+          lake exe cache get 2>&1 | tee ams-evidence/cache.log
+      - name: Compile real snapshot probe
+        run: |
+          set -o pipefail
+          /usr/bin/time -v timeout 120 lake env lean research/ams02b/Probe.lean 2>&1 | tee ams-evidence/probe.log
+          cp research/ams02b/Probe.lean ams-evidence/
+      - name: Hash evidence
+        if: always()
+        run: |
+          mkdir -p ams-evidence
+          git rev-parse HEAD > ams-evidence/commit.txt
+          cd ams-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ams02b-probe-evidence
+          path: ams-evidence/
