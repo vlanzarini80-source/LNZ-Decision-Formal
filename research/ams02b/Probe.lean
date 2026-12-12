@@ -44,3 +44,50 @@ def base : Key := ⟨1,2,3,4,5⟩
 
 #print axioms reusable_sound
 end AMS02b
+
+namespace AMS02c
+open Lean Meta Elab Tactic
+
+-- Deliberately conservative: only explicit immutable snapshot identity
+-- authorizes reuse. Diagnostic observations below never authorize a merge.
+def lookup (bucket : List AMS02b.Key) (k : AMS02b.Key) : Bool :=
+  bucket.any (fun x => AMS02b.reusable x k)
+
+example : lookup [AMS02b.base] {AMS02b.base with budget := 0} = false := by decide
+example : lookup [AMS02b.base] {AMS02b.base with snapshot := 99} = false := by decide
+example : lookup [AMS02b.base] AMS02b.base = true := by decide
+
+elab "ams_real_mvars" : tactic => do
+  let saved ← Tactic.saveState
+  let goal ← getMainGoal
+  goal.withContext do
+    let a ← mkFreshExprMVar (some (mkConst ``Nat))
+    let b ← mkFreshExprMVar (some (mkConst ``Nat))
+    let ai := a.mvarId!
+    let bi := b.mvarId!
+    let m0 ← getMCtx
+    unless (m0.decls.find? ai).isSome do
+      throwError "missing declaration"
+    unless !(← ai.isAssigned) do
+      throwError "unexpected initial assignment"
+    ai.assign (mkNatLit 17)
+    unless (← ai.isAssigned) do
+      throwError "assignment not recorded"
+    let m1 ← getMCtx
+    unless (m1.eAssignment.find? ai).isSome do
+      throwError "expression assignment missing"
+    let c ← mkFreshExprMVar (some (mkConst ``Nat))
+    assignDelayedMVar c.mvarId! #[] bi
+    let some d ← getDelayedMVarAssignment? c.mvarId! | throwError "delayed assignment missing"
+    unless d.mvarIdPending == bi && d.fvars.isEmpty do
+      throwError "delayed assignment mismatch"
+    logInfo "AMS02c real declaration/expression/delayed assignment probes accepted"
+  saved.restore
+
+theorem real_probe : ∀ n : Nat, n = n := by
+  intro n
+  ams_real_mvars
+  rfl
+
+#print axioms real_probe
+end AMS02c
